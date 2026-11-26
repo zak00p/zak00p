@@ -238,27 +238,34 @@
     --line: rgba(255,255,255,.12);
   }
 
-  /* Colourful, slowly drifting light behind the glass. One layer per theme so they can cross-fade. */
+  /* Colourful light behind the glass. Each glow wanders on its own path; one layer per theme so they can cross-fade. */
+  @property --x1 { syntax: "<percentage>"; inherits: false; initial-value: 20%; }
+  @property --y1 { syntax: "<percentage>"; inherits: false; initial-value: 25%; }
+  @property --x2 { syntax: "<percentage>"; inherits: false; initial-value: 80%; }
+  @property --y2 { syntax: "<percentage>"; inherits: false; initial-value: 20%; }
+  @property --x3 { syntax: "<percentage>"; inherits: false; initial-value: 70%; }
+  @property --y3 { syntax: "<percentage>"; inherits: false; initial-value: 80%; }
+  @property --x4 { syntax: "<percentage>"; inherits: false; initial-value: 15%; }
+  @property --y4 { syntax: "<percentage>"; inherits: false; initial-value: 85%; }
   body::before, body::after {
     content: ""; position: fixed; inset: -25%; z-index: -1; pointer-events: none;
     transition: opacity .55s ease-in-out;
-    animation: drift 40s ease-in-out infinite alternate;
-    will-change: transform;
+    animation: glow1 26s ease-in-out infinite, glow2 31s ease-in-out infinite, glow3 37s ease-in-out infinite, glow4 29s ease-in-out infinite;
   }
   body::before {
     background:
-      radial-gradient(40% 35% at 20% 25%, rgba(96,150,255,.55), transparent 70%),
-      radial-gradient(35% 40% at 80% 20%, rgba(180,140,255,.45), transparent 70%),
-      radial-gradient(40% 40% at 70% 80%, rgba(90,220,200,.40), transparent 70%),
-      radial-gradient(35% 35% at 15% 85%, rgba(255,190,150,.40), transparent 70%);
+      radial-gradient(40% 35% at var(--x1) var(--y1), rgba(96,150,255,.55), transparent 70%),
+      radial-gradient(35% 40% at var(--x2) var(--y2), rgba(180,140,255,.45), transparent 70%),
+      radial-gradient(40% 40% at var(--x3) var(--y3), rgba(90,220,200,.40), transparent 70%),
+      radial-gradient(35% 35% at var(--x4) var(--y4), rgba(255,190,150,.40), transparent 70%);
   }
   body::after {
     opacity: 0;
     background:
-      radial-gradient(40% 35% at 20% 25%, rgba(46,100,235,.55), transparent 70%),
-      radial-gradient(35% 40% at 80% 20%, rgba(130,80,230,.45), transparent 70%),
-      radial-gradient(40% 40% at 70% 80%, rgba(20,150,160,.38), transparent 70%),
-      radial-gradient(35% 35% at 15% 85%, rgba(200,90,120,.28), transparent 70%);
+      radial-gradient(40% 35% at var(--x1) var(--y1), rgba(46,100,235,.55), transparent 70%),
+      radial-gradient(35% 40% at var(--x2) var(--y2), rgba(130,80,230,.45), transparent 70%),
+      radial-gradient(40% 40% at var(--x3) var(--y3), rgba(20,150,160,.38), transparent 70%),
+      radial-gradient(35% 35% at var(--x4) var(--y4), rgba(200,90,120,.28), transparent 70%);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) body::before { opacity: 0; }
@@ -266,10 +273,10 @@
   }
   :root[data-theme="dark"] body::before { opacity: 0; }
   :root[data-theme="dark"] body::after { opacity: 1; }
-  @keyframes drift {
-    from { transform: translate3d(-3%, -2%, 0) rotate(0deg) scale(1); }
-    to   { transform: translate3d(3%, 3%, 0) rotate(8deg) scale(1.08); }
-  }
+  @keyframes glow1 { 0%, 100% { --x1: 20%; --y1: 25%; } 33% { --x1: 58%; --y1: 18%; } 66% { --x1: 40%; --y1: 62%; } }
+  @keyframes glow2 { 0%, 100% { --x2: 80%; --y2: 20%; } 33% { --x2: 52%; --y2: 48%; } 66% { --x2: 88%; --y2: 58%; } }
+  @keyframes glow3 { 0%, 100% { --x3: 70%; --y3: 80%; } 33% { --x3: 30%; --y3: 70%; } 66% { --x3: 62%; --y3: 40%; } }
+  @keyframes glow4 { 0%, 100% { --x4: 15%; --y4: 85%; } 33% { --x4: 45%; --y4: 90%; } 66% { --x4: 10%; --y4: 45%; } }
 
   /* The glass itself: translucent, blurred, bright rim on top, soft shadow */
   nav, .result, .project, .skills div, .icon-link, .theme {
