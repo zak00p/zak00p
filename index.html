@@ -250,7 +250,7 @@
   body::before, body::after {
     content: ""; position: fixed; inset: -25%; z-index: -1; pointer-events: none;
     transition: opacity .55s ease-in-out;
-    animation: glow1 26s ease-in-out infinite, glow2 31s ease-in-out infinite, glow3 37s ease-in-out infinite, glow4 29s ease-in-out infinite;
+    animation: glow1 26s ease-in-out infinite, glow2 31s ease-in-out infinite, glow3 37s ease-in-out infinite, glow4 29s ease-in-out infinite, hueShift 48s ease-in-out infinite alternate;
   }
   body::before {
     background:
@@ -273,6 +273,7 @@
   }
   :root[data-theme="dark"] body::before { opacity: 0; }
   :root[data-theme="dark"] body::after { opacity: 1; }
+  @keyframes hueShift { from { filter: hue-rotate(-55deg); } to { filter: hue-rotate(75deg); } }
   @keyframes glow1 { 0%, 100% { --x1: 20%; --y1: 25%; } 33% { --x1: 58%; --y1: 18%; } 66% { --x1: 40%; --y1: 62%; } }
   @keyframes glow2 { 0%, 100% { --x2: 80%; --y2: 20%; } 33% { --x2: 52%; --y2: 48%; } 66% { --x2: 88%; --y2: 58%; } }
   @keyframes glow3 { 0%, 100% { --x3: 70%; --y3: 80%; } 33% { --x3: 30%; --y3: 70%; } 66% { --x3: 62%; --y3: 40%; } }
