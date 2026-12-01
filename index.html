@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zain Khan | Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Zilla+Slab:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
   document.documentElement.classList.add('js');
   // Dark mode only
@@ -449,6 +449,9 @@
   .track i { transition: filter .2s ease; transform-origin: left; }
   .track:hover i { filter: brightness(1.12) saturate(1.2); }
   /* hidden start state (set by script) */
+  .fig svg .bar.s1, .fig svg .lg.s1 { fill: var(--accent); }
+  .fig svg .bar.s2, .fig svg .lg.s2 { fill: var(--warm); }
+  .fig svg .bar.s3, .fig svg .lg.s3 { fill: #6fd3a5; }
   .anim:not(.play) svg .bar { transform: scaleY(0); }
   .anim:not(.play) svg .line { stroke-dasharray: 1; stroke-dashoffset: 1; }
   .anim:not(.play) svg .dot, .anim:not(.play) svg circle.pt1:not(.dot), .anim:not(.play) svg .diag { opacity: 0; }
@@ -555,9 +558,261 @@
   .ai-tip { position: absolute; right: 0; bottom: calc(100% + .6rem); width: max-content; max-width: min(18rem, 80vw); padding: .6rem .85rem; border-radius: 12px; font-size: .85rem; line-height: 1.4; text-decoration: none; text-align: left; color: var(--ink); background: var(--panel); border: 1px solid var(--glass-line); box-shadow: 0 8px 28px rgba(20,30,60,.18); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity .18s ease, transform .18s ease, visibility .18s; pointer-events: none; z-index: 5; }
   .ai-note:hover .ai-tip, .ai-note:focus .ai-tip, .ai-note:focus-visible .ai-tip { opacity: 1; visibility: visible; transform: none; }
   @media (max-width: 40rem) { .foot { grid-template-columns: 1fr; justify-items: start; } .foot-c, .ai-note { justify-self: start; } .ai-tip { right: auto; left: 0; } }
+  /* ===== RAW BRUTALIST LAYER ===== */
+  :root, :root[data-theme="dark"] {
+    --ink: #eef0ea; --muted: #b4c0cc;
+    --accent: #e6a84b; --accent-hover: #ffd9a0; --accent-soft: #e6a84b; --on-accent: #0b0d10;
+    --warm: #c4513a; --acid: #e6a84b; --blk: #0f1a26; --sky: #8fb3c9; --bd: rgba(238,240,234,.9);
+    --glass: rgba(14,16,24,.38); --glass-strong: rgba(14,16,24,.55); --glass-edge: rgba(238,240,234,.9); --glass-line: rgba(238,240,234,.9);
+    --glass-th: rgba(255,255,255,.07);
+    --kw: #e6a84b; --str: #8fb3c9;
+  }
+  ::selection { background: var(--acid); color: #0b0d10; }
+  html { font-size: clamp(16px, 0.75rem + 0.4vw, 20px); }
+  html, body { overflow-x: clip; }
+  body { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 1rem; counter-reset: sec; }
+  main { counter-reset: sec; }
+  a { color: var(--acid); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--acid); outline-offset: 3px; }
+  h1, h2, h3, .stat b, .r2row b { font-family: "Alfa Slab One", "Rockwell", "Roboto Slab", Georgia, serif; font-weight: 400; letter-spacing: 0; }
+  .meta, .cat-tag, th, .bar span, nav ul a, .more, .run, .clock, footer { font-family: "Zilla Slab", "Rockwell", Georgia, serif; font-weight: 500; }
+
+  /* every glass surface: hard bright edge, no rounding, hard offset block */
+  nav, .result, .project, .skills div, .icon-link, .theme, .editor, .fig, .stat, .output, .ai-tip {
+    border: 2px solid var(--bd); border-radius: 0;
+    box-shadow: 8px 8px 0 rgba(230,168,75,.95), inset 0 1px 0 rgba(238,240,234,.25);
+  }
+
+  /* menu bar: full-width glass strip, hard underline */
+  nav { top: 0; margin: 0; border-width: 0 0 2px 0; box-shadow: none; background: rgba(14,16,24,.5); }
+  nav .wrap { max-width: none; padding: .35rem clamp(.8rem, 3vw, 2rem); }
+  nav a.brand strong { font: 400 1.05rem "Alfa Slab One", "Rockwell", Georgia, serif; text-transform: uppercase; letter-spacing: .02em; }
+  nav a.brand strong::before { content: ""; display: inline-block; width: .8rem; height: .8rem; margin-right: .6rem; background: var(--acid); }
+  nav a.brand:hover strong { color: var(--acid); }
+  nav ul { counter-reset: n; gap: .1rem; }
+  nav ul li { counter-increment: n; }
+  nav ul a { display: inline-block; padding: .2rem .7rem; font-size: .76rem; text-transform: uppercase; letter-spacing: .08em; background: none; color: var(--ink); border: 2px solid transparent; transition: background .12s, color .12s; }
+  nav ul a::before { content: "0" counter(n) " "; color: var(--acid); }
+  nav ul a:hover { background: var(--acid); color: #0b0d10; border-color: var(--acid); }
+  nav ul a:hover::before { color: #0b0d10; }
+  .clock { font-size: .72rem; letter-spacing: .1em; color: var(--ink); white-space: nowrap; }
+
+  /* hero: gigantic stacked name, second word outlined so the glow shows through */
+  .hero { padding: 3.5rem 0 3rem; min-height: 0; }
+  .hero h1 { display: block; font-size: clamp(3rem, 12.5vw, 11rem); line-height: .9; margin: 0 0 1.6rem; text-transform: uppercase; letter-spacing: -.01em; color: var(--ink); }
+  .hero h1 span { display: block; }
+  .hero h1 .o { color: transparent; -webkit-text-stroke: 2.5px var(--ink); }
+  .hero p.lead { color: var(--ink); max-width: 46rem; margin: 0 0 2.4rem; font-size: clamp(1rem, 2vw, 1.2rem); background: var(--glass); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border: 2px solid var(--bd); padding: .7rem 1.1rem; display: inline-block; box-shadow: 6px 6px 0 var(--warm); }
+
+  /* mac windows */
+  .editor { overflow: visible; position: relative; background: rgba(8,10,16,.62); }
+  .bar { background: rgba(238,240,234,.1); border-bottom: 2px solid var(--bd); padding: .55rem .9rem; }
+  .bar i { width: 13px; height: 13px; border: 2px solid #0b0d10; box-shadow: 0 0 0 1px rgba(238,240,234,.6); }
+  .bar span { color: var(--ink); font-size: .76rem; text-transform: uppercase; letter-spacing: .1em; }
+  #typed { font-family: "IBM Plex Mono", monospace; }
+  .cursor { background: var(--acid); }
+  .result { margin-top: 2.2rem; box-shadow: 8px 8px 0 var(--warm); overflow: hidden; }
+  th { color: var(--acid); background: rgba(238,240,234,.08); font-size: .72rem; text-transform: uppercase; letter-spacing: .16em; border-bottom: 2px solid var(--bd); }
+  td { border-bottom: 1px solid rgba(238,240,234,.25); } tr:last-child td { border-bottom: 0; }
+
+  /* sections */
+  section { padding: 4.5rem 0 3rem; }
+  section .wrap > h2 { counter-increment: sec; position: relative; display: block; margin: 0 0 2.4rem; padding-top: 1rem; border-top: 6px solid var(--ink); font-size: clamp(2.2rem, 8vw, 6rem); line-height: 1; text-transform: uppercase; color: var(--ink); }
+  section .wrap > h2::before { content: "0" counter(sec); position: absolute; top: .6rem; right: 0; font: 400 clamp(1.6rem, 4vw, 3rem) "Alfa Slab One", "Rockwell", Georgia, serif; color: transparent; -webkit-text-stroke: 2px var(--acid); }
+  p { max-width: 64ch; }
+  .about-grid p { background: var(--glass); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); border: 2px solid var(--bd); padding: 1.5rem 1.7rem; box-shadow: 8px 8px 0 var(--warm); }
+  .profile-win { box-shadow: 10px 10px 0 var(--acid); }
+
+  /* projects: numbered glass slabs that press down on hover */
+  .project-grid { gap: 2.2rem; counter-reset: proj; }
+  .project.summary { counter-increment: proj; position: relative; transition: transform .15s, box-shadow .15s; padding: 2.4rem 1.7rem 1.7rem; }
+  .project.summary::before { content: "0" counter(proj); position: absolute; top: .5rem; right: 1rem; font: 400 1.5rem "Alfa Slab One", "Rockwell", Georgia, serif; color: transparent; -webkit-text-stroke: 1.5px rgba(238,240,234,.8); }
+  .project.summary:hover { transform: translate(-4px,-4px); box-shadow: 12px 12px 0 var(--acid), inset 0 1px 0 rgba(238,240,234,.25); border-color: var(--bd); }
+  .project h3 { font-size: 1.45rem; line-height: 1; text-transform: uppercase; margin-top: .4rem; }
+  .meta { color: var(--muted); font-size: .72rem; letter-spacing: .03em; }
+  .cat-tag { background: var(--acid); color: #0b0d10; border: 0; border-radius: 0; font-size: .68rem; font-weight: 500; text-transform: uppercase; letter-spacing: .14em; padding: .2rem .7rem; }
+  .more, .run { display: inline-block; background: var(--acid); color: #0b0d10; border: 2px solid var(--bd); border-radius: 0; box-shadow: 4px 4px 0 var(--bd); padding: .45rem 1.1rem; font-size: .74rem; font-weight: 500; text-transform: uppercase; letter-spacing: .12em; cursor: pointer; transition: transform .1s, box-shadow .1s; align-self: flex-start; margin-top: 1.1rem; }
+  .run { margin-top: 0; }
+  .run::before { border-left-color: #0b0d10; }
+  .more:hover, .run:hover { background: var(--acid); color: #0b0d10; transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--bd); }
+  .more:active, .run:active { transform: translate(4px,4px); box-shadow: 0 0 0 var(--bd); }
+
+  /* skills */
+  .skills div { box-shadow: 6px 6px 0 var(--sky); }
+  .skills div:nth-child(even) { box-shadow: 6px 6px 0 var(--warm); }
+  .skills div:hover { transform: translate(-3px,-3px); box-shadow: 10px 10px 0 var(--acid); border-color: var(--bd); }
+  .skills h3 { font-size: 1.05rem; text-transform: uppercase; display: inline-block; border-bottom: 4px solid var(--acid); padding-bottom: .15rem; }
+
+  /* contact */
+  .icon-link { width: 3.6rem; height: 3.6rem; color: var(--ink); box-shadow: 5px 5px 0 var(--acid); transition: transform .1s, box-shadow .1s, background .1s; }
+  .icon-link:hover { background: var(--acid); color: #0b0d10; transform: translate(-2px,-2px); box-shadow: 8px 8px 0 var(--bd); border-color: var(--bd); }
+  .icon-link:active { transform: translate(4px,4px); box-shadow: 0 0 0 var(--bd); }
+
+  footer { border-top: 2px solid var(--bd); font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; margin-top: 3rem; }
+  .ai-tip { box-shadow: 4px 4px 0 var(--acid); background: rgba(14,16,24,.85); }
+
+  /* detail windows */
+  dialog.detail::backdrop { background: rgba(6,8,14,.6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  dialog.detail .project { background: rgba(12,14,22,.8); -webkit-backdrop-filter: blur(30px) saturate(170%); backdrop-filter: blur(30px) saturate(170%); box-shadow: 12px 12px 0 var(--acid); }
+  dialog.detail .project::before { display: none; }
+  dialog.detail h4 { font: 400 1.3rem "Alfa Slab One", "Rockwell", Georgia, serif; text-transform: uppercase; display: block; border-top: 3px solid var(--bd); padding-top: .7rem; margin-top: 2.2rem; color: var(--ink); }
+  .detail-close { border: 2px solid var(--bd); border-radius: 0; background: var(--acid); color: #0b0d10; box-shadow: 3px 3px 0 var(--bd); }
+  .detail-close:hover { background: var(--acid); transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--bd); }
+  .fig, .stat { background: rgba(238,240,234,.06); box-shadow: 5px 5px 0 rgba(238,240,234,.9); }
+  .stat b { color: var(--acid); font-size: 1.8rem; }
+  .stat span { color: var(--muted); }
+  .fig:hover, .stat:hover { transform: none; box-shadow: 5px 5px 0 rgba(238,240,234,.9); }
+  .track { height: 1.1rem; border: 2px solid var(--bd); border-radius: 0; background: rgba(238,240,234,.06); box-shadow: none; }
+  .track i, .track i.b1, .track i.b2 { border-radius: 0; }
+  .track i.b1 { background: var(--sky); opacity: 1; } .track i.b2 { background: var(--acid); }
+  .output { background: rgba(238,240,234,.05); box-shadow: 5px 5px 0 rgba(238,240,234,.9); }
+  .project pre { background: rgba(5,7,12,.85); border: 2px solid var(--bd); border-radius: 0; }
+  .fig svg text { fill: var(--ink); }
+  .fig svg .gr { stroke: #eef0ea; stroke-opacity: .16; }
+  .fig svg .ax { stroke: #eef0ea; stroke-opacity: .95; stroke-width: 1.5; }
+  .fig svg .bar, .fig svg .bar.s2, .fig svg .lg.s2 { fill: var(--acid); fill-opacity: 1; stroke: none; }
+  .fig svg .bar.s1, .fig svg .lg.s1 { fill: var(--sky); }
+  .fig svg .bar.s3, .fig svg .lg.s3 { fill: var(--warm); }
+  .fig svg .pt1 { fill: var(--sky); } .fig svg .pt2 { fill: var(--acid); }
+  .fig svg .diag { stroke: var(--warm); }
+
+  @media (max-width: 40rem) { .clock { display: none; } .hero h1 .o { -webkit-text-stroke-width: 2px; } nav ul a::before { display: none; } .project.summary { padding: 2.2rem 1.2rem 1.4rem; } }
+
+  /* --- strip all glass: flat, solid, exposed grid --- */
+  * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  body::before, body::after { display: none !important; }
+  body { background-color: #0f1a26; background-image: none; }
+  nav, .result, .project, .skills div, .icon-link, .editor, .fig, .stat, .output, .ai-tip { background: #172536; }
+  nav { background: #0f1a26; }
+  .hero p.lead, .about-grid p { background: #172536; }
+  dialog.detail .project { background: #0f1a26; }
+  dialog.detail::backdrop { background: rgba(0,0,0,.82); }
+  .fig, .stat, .output { background: #1c2d42; }
+  .editor { background: #172536; }
+  .bar { background: #eef0ea; border-bottom: 3px solid #eef0ea; }
+  .bar span { color: #0f1a26; font-weight: 500; }
+  .bar i { box-shadow: none; border: 2px solid #0f1a26; }
+  th { background: #243a52; }
+  nav, .result, .project, .skills div, .icon-link, .editor, .fig, .stat, .output, .ai-tip { border-width: 3px; }
+  nav { border-width: 0 0 3px 0; }
+  .project.summary:hover { box-shadow: 12px 12px 0 var(--acid); }
+
+  dialog.detail { border-radius: 0; }
+
+  /* ticker */
+  .ticker { background: var(--acid); color: #0f1a26; border-block: 3px solid #eef0ea; overflow: hidden; white-space: nowrap; margin: 2rem 0 0; }
+  .ticker div { display: inline-block; padding: .6rem 0; font: 400 1.2rem "Alfa Slab One", "Rockwell", Georgia, serif; text-transform: uppercase; letter-spacing: .05em; animation: tick 30s linear infinite; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  /* projects: full-bleed acid band, black slabs */
+  #projects { background: #e3e6dc; color: #0f1a26; border-block: 3px solid #eef0ea; margin: 3rem 0 1rem; background-image: none; }
+  #projects > .wrap > h2 { border-top-color: #0f1a26; color: #0f1a26; }
+  #projects > .wrap > h2::before { -webkit-text-stroke-color: #0f1a26; }
+  #projects > .wrap > p { color: #0f1a26; font-weight: 500; }
+  #projects .project.summary { background: #0f1a26; border-color: #0f1a26; box-shadow: 8px 8px 0 #0f1a26; }
+  #projects .project.summary:hover { border-color: #0f1a26; box-shadow: 14px 14px 0 #0f1a26; transform: translate(-5px,-5px); }
+  #projects .project, #projects .project h3, #projects .project .blurb { color: #eef0ea; }
+  #projects .project .meta { color: #b4c0cc; }
+  #projects .cat-tag { background: var(--acid); color: #0f1a26; }
+  #projects .more { color: #0f1a26; }
+  #projects .more { box-shadow: 4px 4px 0 #eef0ea; }
+
+  /* skills / contact */
+  .skills div { box-shadow: 8px 8px 0 var(--acid); }
+  .skills div:nth-child(even) { box-shadow: 8px 8px 0 #c4513a; }
+  .profile-win { box-shadow: 10px 10px 0 var(--acid); }
+  .about-grid p { box-shadow: 8px 8px 0 #eef0ea; }
+  .result { box-shadow: 8px 8px 0 var(--acid); }
+  .hero p.lead { box-shadow: 6px 6px 0 var(--acid); }
+  footer { background: #eef0ea; color: #0f1a26; border-top: 3px solid #eef0ea; margin-top: 4rem; }
+  footer a, .foot-c { color: #0f1a26; background: none; font-weight: 500; }
+  footer .ai-note { color: #0f1a26; }
+
+  /* --- rustic touches: leather stitching, muted window dots, kraft band --- */
+  .project.summary, .skills div, .result, .about-grid p, .editor, .profile-win { outline: none; }
+  .project.summary:focus-visible, .more:focus-visible, a:focus-visible { outline: 3px solid var(--acid); outline-offset: 3px; }
+  .bar { background: #e3e6dc; border-bottom-color: #e3e6dc; }
+  .bar i:nth-child(1) { background: #c4513a; } .bar i:nth-child(2) { background: #e6a84b; } .bar i:nth-child(3) { background: #6f9fb8; }
+  .bar span { color: #0f1a26; font-weight: 600; }
+  .cat-tag { background: #e6a84b; color: #0f1a26; }
+  #projects { color: #0f1a26; background-image: none; }
+  #projects .cat-tag { background: #e3e6dc; }
+  .ticker { margin-top: 3rem; background: #c4513a; color: #eef0ea; }
+  .ticker div { font-size: 1.1rem; }
+  nav a.brand strong::before { background: #c4513a; }
+  .ridge { display: block; width: 100%; height: auto; margin: 3rem 0 -1px; color: #172536; }
+  .stamp { position: absolute; top: 4.5rem; right: clamp(1rem, 6vw, 7rem); width: 9.5rem; height: 9.5rem; color: var(--acid); transform: rotate(12deg); opacity: .95; }
+  .stamp text { fill: currentColor; font: 500 9.5px "Zilla Slab", Georgia, serif; letter-spacing: .09em; text-transform: uppercase; }
+  .stamp .ring { fill: none; stroke: currentColor; stroke-width: 2; }
+  .stamp .mid { font: 400 26px "Alfa Slab One", Georgia, serif; letter-spacing: 0; }
+  .hero { position: relative; }
+  @media (max-width: 40rem) { .stamp { display: none; } }
+
+  /* --- cabin: forest green, flannel red, buffalo plaid --- */
+  #projects { position: relative; }
+  #projects::before, #projects::after { content: ""; position: absolute; left: 0; right: 0; height: 26px; background: repeating-linear-gradient(90deg, rgba(8,14,22,.5) 0 26px, transparent 26px 52px), repeating-linear-gradient(0deg, rgba(8,14,22,.5) 0 13px, transparent 13px 26px), #c4513a; z-index: 1; }
+  #projects::before { top: 0; border-bottom: 3px solid #eef0ea; }
+  #projects::after { bottom: 0; border-top: 3px solid #eef0ea; }
+  #projects .wrap { position: relative; z-index: 2; }
+  #projects { padding-block: 6rem; }
+  #projects .cat-tag { background: #e6a84b; color: #0f1a26; }
+  #projects .more { background: #e6a84b; color: #0f1a26; }
+  .cat-tag { background: #e6a84b; color: #0f1a26; }
+  .more, .run { color: #0f1a26; }
+  .stamp { color: #e6a84b; }
+  .skills h3 { border-bottom-color: #c4513a; }
+  nav a.brand strong::before { background: #c4513a; }
+  ::selection { background: #c4513a; color: #eef0ea; }
+
+  /* --- slow drifting forest-and-firelight gradients behind everything --- */
+  body::after { display: none !important; }
+  body::before { display: block !important; opacity: 1 !important; filter: none; inset: -20%;
+    background:
+      radial-gradient(42% 38% at var(--x1) var(--y1), rgba(90,140,170,.55), transparent 70%),
+      radial-gradient(36% 42% at var(--x2) var(--y2), rgba(32,104,96,.5), transparent 70%),
+      radial-gradient(34% 36% at var(--x3) var(--y3), rgba(230,168,75,.28), transparent 70%),
+      radial-gradient(32% 34% at var(--x4) var(--y4), rgba(196,81,58,.3), transparent 70%);
+    animation: glow1 24s ease-in-out infinite, glow2 29s ease-in-out infinite, glow3 35s ease-in-out infinite, glow4 27s ease-in-out infinite !important; }
+
+  /* --- flat, slowly shifting tonal gradient (no glow) --- */
+  body::before { inset: 0 !important; background: linear-gradient(115deg, #0e1b2b 0%, #14335a 14%, #1a4a74 24%, #17415f 34%, #123349 44%, #14505f 56%, #123e4d 66%, #0f2a3b 76%, #0d1f31 88%, #0e1b2b 100%); background-size: 300% 300%;
+    animation: flatShift 22s ease-in-out infinite alternate !important; }
+  @keyframes flatShift { from { background-position: 0% 30%; } to { background-position: 100% 70%; } }
+
+  /* projects blends into the page */
+  #projects { background: transparent !important; color: #eef0ea !important; border-block: 0 !important; }
+  #projects::before, #projects::after { display: none !important; }
+  #projects > .wrap > h2 { border-top-color: #eef0ea; color: #eef0ea; }
+  #projects > .wrap > h2::before { -webkit-text-stroke-color: #eef0ea; }
+  #projects > .wrap > p { color: #b4c0cc; }
+  #projects .project.summary { background: #172536; border-color: rgba(238,240,234,.9); box-shadow: 8px 8px 0 #070d15; }
+  #projects .project.summary:hover { border-color: rgba(238,240,234,.9); box-shadow: 14px 14px 0 #070d15; }
+
+  /* correlation heatmap in the page palette */
+  table.hm { border-spacing: 2px; font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  table.hm th, table.hm td { border-radius: 0; }
+  table.hm td { color: #eef0ea; background-clip: padding-box; outline: 1px solid rgba(238,240,234,.18); outline-offset: -1px; text-shadow: 0 1px 0 rgba(8,14,22,.45); }
+  table.hm th { color: #b4c0cc; text-transform: uppercase; letter-spacing: .06em; }
+  table.hm { min-width: 0 !important; border-spacing: 2px; font-size: .66rem; } table.hm th { font-size: .58rem; padding-inline: .05rem; letter-spacing: .02em; } table.hm td { padding-inline: .05rem; }
+  table.hm td:hover { box-shadow: 3px 3px 0 #070d15; outline-color: #eef0ea; }
+
+  /* outlined last name: space the letters so the outlines don't merge at the serifs */
+  .hero h1 .o { letter-spacing: .035em; -webkit-text-stroke: 2.5px #eef0ea; paint-order: stroke fill; stroke-linejoin: round; font-kerning: none; }
+
+  /* rounded corners test */
+  .project.summary, .skills div, .result, .about-grid p, .editor, .profile-win, .tagline, .fig, .stat, .output, .detail, .detail-body, .contact a, .icon-link { border-radius: 16px !important; }
+  .editor, .profile-win, .output, .fig, .stat { overflow: hidden; }
+  .more, .run, .cat-tag, .detail-close { border-radius: 10px !important; }
+  .hero .lede, .hero p, .hero .tag { border-radius: 14px; }
+  nav ul a { border-radius: 10px; }
+  table.hm td { border-radius: 6px !important; }
+
+  /* last name outline drawn as a filter so overlapping glyph parts leave no extra lines */
+  .hero h1 .o { color: #eef0ea; -webkit-text-stroke: 0; paint-order: normal; filter: url(#khOutline); letter-spacing: .03em; }
 </style>
 </head>
 <body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="khOutline" x="-2%" y="-5%" width="104%" height="110%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="1.9" result="inner"/><feComposite in="SourceGraphic" in2="inner" operator="out"/></filter></svg>
 
 <nav>
   <div class="wrap">
@@ -574,8 +829,8 @@
 </nav>
 
 <header class="hero">
-  <div class="wrap">
-    <h1>Zain Khan</h1>
+    <div class="wrap">
+    <h1 aria-label="Zain Khan"><span>Zain</span> <span class="o">Khan</span></h1>
     <p class="lead">Information Science &amp; Computer Science Student at CU Boulder.</p>
     <div class="editor">
       <div class="bar"><i></i><i></i><i></i><span>portfolio.sql</span></div>
@@ -809,10 +1064,12 @@
 
     <h4>PivotTable 1: average MPG by origin and cylinders</h4>
     <div class="output static"><table><thead><tr><th>Origin</th><th class="n">3 cyl</th><th class="n">4 cyl</th><th class="n">5 cyl</th><th class="n">6 cyl</th><th class="n">8 cyl</th><th class="n">All</th></tr></thead><tbody><tr><td>Europe</td><td class="n"></td><td class="n">28.4</td><td class="n">27.4</td><td class="n">20.1</td><td class="n"></td><td class="n">27.9</td></tr><tr><td>Japan</td><td class="n">20.6</td><td class="n">31.6</td><td class="n"></td><td class="n">23.9</td><td class="n"></td><td class="n">30.5</td></tr><tr><td>USA</td><td class="n"></td><td class="n">27.8</td><td class="n"></td><td class="n">19.7</td><td class="n">15.0</td><td class="n">20.1</td></tr><tr class="tot"><td>Grand Total</td><td class="n">20.6</td><td class="n">29.3</td><td class="n">27.4</td><td class="n">20.0</td><td class="n">15.0</td><td class="n">23.5</td></tr></tbody></table></div>
-    <p>Fewer cylinders means better fuel economy, and Japanese cars average the most MPG at 4 and 6 cylinders.</p>
+    <figure class="fig solo"><svg viewBox="0 0 460 262" role="img" aria-label="Grouped bars of average MPG by cylinders and origin: Japan is highest at 4 and 6 cylinders, and only the USA has 8-cylinder cars" xmlns="http://www.w3.org/2000/svg"><line class="gr" x1="44" x2="448" y1="204.0" y2="204.0"/><text x="38" y="208.0" text-anchor="end">0</text><line class="gr" x1="44" x2="448" y1="178.3" y2="178.3"/><text x="38" y="182.3" text-anchor="end">5</text><line class="gr" x1="44" x2="448" y1="152.6" y2="152.6"/><text x="38" y="156.6" text-anchor="end">10</text><line class="gr" x1="44" x2="448" y1="126.9" y2="126.9"/><text x="38" y="130.9" text-anchor="end">15</text><line class="gr" x1="44" x2="448" y1="101.1" y2="101.1"/><text x="38" y="105.1" text-anchor="end">20</text><line class="gr" x1="44" x2="448" y1="75.4" y2="75.4"/><text x="38" y="79.4" text-anchor="end">25</text><line class="gr" x1="44" x2="448" y1="49.7" y2="49.7"/><text x="38" y="53.7" text-anchor="end">30</text><line class="gr" x1="44" x2="448" y1="24.0" y2="24.0"/><text x="38" y="28.0" text-anchor="end">35</text><rect class="bar s1" x="58.5" y="57.9" width="33.9" height="146.1"/><rect class="bar s2" x="94.4" y="41.5" width="33.9" height="162.5"/><rect class="bar s3" x="130.3" y="61.0" width="33.9" height="143.0"/><rect class="bar s1" x="193.1" y="100.6" width="33.9" height="103.4"/><rect class="bar s2" x="229.0" y="81.1" width="33.9" height="122.9"/><rect class="bar s3" x="265.0" y="102.7" width="33.9" height="101.3"/><rect class="bar s3" x="399.6" y="126.9" width="33.9" height="77.1"/><text x="75.4" y="53.9" text-anchor="middle" style="font-size:10px">28.4</text><text x="111.3" y="37.5" text-anchor="middle" style="font-size:10px">31.6</text><text x="147.2" y="57.0" text-anchor="middle" style="font-size:10px">27.8</text><text x="210.1" y="96.6" text-anchor="middle" style="font-size:10px">20.1</text><text x="246.0" y="77.1" text-anchor="middle" style="font-size:10px">23.9</text><text x="281.9" y="98.7" text-anchor="middle" style="font-size:10px">19.7</text><text x="416.6" y="122.9" text-anchor="middle" style="font-size:10px">15.0</text><text x="111.3" y="220" text-anchor="middle">4 cylinders</text><text x="246.0" y="220" text-anchor="middle">6 cylinders</text><text x="380.7" y="220" text-anchor="middle">8 cylinders</text><line class="ax" x1="44" x2="448" y1="204" y2="204"/><line class="ax" x1="44" x2="44" y1="24" y2="204"/><text class="lab" x="246" y="240" text-anchor="middle">number of cylinders</text><text class="lab" transform="translate(12 114) rotate(-90)" text-anchor="middle">average MPG</text><rect class="lg s1" x="54" y="4" width="10" height="10" rx="2"/><text x="69" y="13">Europe</text><rect class="lg s2" x="134" y="4" width="10" height="10" rx="2"/><text x="149" y="13">Japan</text><rect class="lg s3" x="214" y="4" width="10" height="10" rx="2"/><text x="229" y="13">USA</text></svg></figure>
+    <p>Fewer cylinders means better fuel economy, and Japanese cars average the most MPG at 4 and 6 cylinders. The chart leaves out 3 and 5 cylinder cars because there are so few.</p>
 
     <h4>PivotTable 2: cars per MPG class</h4>
     <div class="output static"><table><thead><tr><th>MPG class</th><th class="n">Europe</th><th class="n">Japan</th><th class="n">USA</th><th class="n">All</th></tr></thead><tbody><tr><td>High (30+)</td><td class="n">22</td><td class="n">47</td><td class="n">23</td><td class="n">92</td></tr><tr><td>Medium (20-29.9)</td><td class="n">42</td><td class="n">29</td><td class="n">84</td><td class="n">155</td></tr><tr><td>Low (under 20)</td><td class="n">6</td><td class="n">3</td><td class="n">142</td><td class="n">151</td></tr><tr class="tot"><td>Grand Total</td><td class="n">70</td><td class="n">79</td><td class="n">249</td><td class="n">398</td></tr></tbody></table></div>
+    <figure class="fig solo"><svg viewBox="0 0 460 262" role="img" aria-label="Grouped bars of the number of cars in each MPG class by origin: most low-MPG cars are from the USA and most high-MPG cars are from Japan" xmlns="http://www.w3.org/2000/svg"><line class="gr" x1="44" x2="448" y1="204.0" y2="204.0"/><text x="38" y="208.0" text-anchor="end">0</text><line class="gr" x1="44" x2="448" y1="159.0" y2="159.0"/><text x="38" y="163.0" text-anchor="end">40</text><line class="gr" x1="44" x2="448" y1="114.0" y2="114.0"/><text x="38" y="118.0" text-anchor="end">80</text><line class="gr" x1="44" x2="448" y1="69.0" y2="69.0"/><text x="38" y="73.0" text-anchor="end">120</text><line class="gr" x1="44" x2="448" y1="24.0" y2="24.0"/><text x="38" y="28.0" text-anchor="end">160</text><rect class="bar s1" x="58.5" y="179.2" width="33.9" height="24.8"/><rect class="bar s2" x="94.4" y="151.1" width="33.9" height="52.9"/><rect class="bar s3" x="130.3" y="178.1" width="33.9" height="25.9"/><rect class="bar s1" x="193.1" y="156.8" width="33.9" height="47.2"/><rect class="bar s2" x="229.0" y="171.4" width="33.9" height="32.6"/><rect class="bar s3" x="265.0" y="109.5" width="33.9" height="94.5"/><rect class="bar s1" x="327.8" y="197.2" width="33.9" height="6.8"/><rect class="bar s2" x="363.7" y="200.6" width="33.9" height="3.4"/><rect class="bar s3" x="399.6" y="44.2" width="33.9" height="159.8"/><text x="75.4" y="175.2" text-anchor="middle" style="font-size:10px">22</text><text x="111.3" y="147.1" text-anchor="middle" style="font-size:10px">47</text><text x="147.2" y="174.1" text-anchor="middle" style="font-size:10px">23</text><text x="210.1" y="152.8" text-anchor="middle" style="font-size:10px">42</text><text x="246.0" y="167.4" text-anchor="middle" style="font-size:10px">29</text><text x="281.9" y="105.5" text-anchor="middle" style="font-size:10px">84</text><text x="344.8" y="193.2" text-anchor="middle" style="font-size:10px">6</text><text x="380.7" y="196.6" text-anchor="middle" style="font-size:10px">3</text><text x="416.6" y="40.2" text-anchor="middle" style="font-size:10px">142</text><text x="111.3" y="220" text-anchor="middle">High (30+)</text><text x="246.0" y="220" text-anchor="middle">Medium (20-29.9)</text><text x="380.7" y="220" text-anchor="middle">Low (under 20)</text><line class="ax" x1="44" x2="448" y1="204" y2="204"/><line class="ax" x1="44" x2="44" y1="24" y2="204"/><text class="lab" x="246" y="240" text-anchor="middle">MPG class</text><text class="lab" transform="translate(12 114) rotate(-90)" text-anchor="middle">number of cars</text><rect class="lg s1" x="54" y="4" width="10" height="10" rx="2"/><text x="69" y="13">Europe</text><rect class="lg s2" x="134" y="4" width="10" height="10" rx="2"/><text x="149" y="13">Japan</text><rect class="lg s3" x="214" y="4" width="10" height="10" rx="2"/><text x="229" y="13">USA</text></svg></figure>
     <p>142 of the 151 low-MPG cars are American.</p>
 
   </div>
@@ -842,7 +1099,7 @@
     </ol>
     <div class="figs">
       <figure class="fig"><svg viewBox="0 0 460 350" role="img" aria-label="Histogram of fuel economy: most cars fall between 13 and 30 mpg, with a tail toward higher values" xmlns="http://www.w3.org/2000/svg"><line class="gr" x1="44" x2="448" y1="304.0" y2="304.0"/><text x="38" y="308.0" text-anchor="end">0</text><line class="gr" x1="44" x2="448" y1="262.3" y2="262.3"/><text x="38" y="266.3" text-anchor="end">10</text><line class="gr" x1="44" x2="448" y1="220.6" y2="220.6"/><text x="38" y="224.6" text-anchor="end">20</text><line class="gr" x1="44" x2="448" y1="178.9" y2="178.9"/><text x="38" y="182.9" text-anchor="end">30</text><line class="gr" x1="44" x2="448" y1="137.1" y2="137.1"/><text x="38" y="141.1" text-anchor="end">40</text><line class="gr" x1="44" x2="448" y1="95.4" y2="95.4"/><text x="38" y="99.4" text-anchor="end">50</text><line class="gr" x1="44" x2="448" y1="53.7" y2="53.7"/><text x="38" y="57.7" text-anchor="end">60</text><line class="gr" x1="44" x2="448" y1="12.0" y2="12.0"/><text x="38" y="16.0" text-anchor="end">70</text><text x="44.0" y="320" text-anchor="middle">9</text><text x="106.2" y="320" text-anchor="middle">15</text><text x="168.3" y="320" text-anchor="middle">21</text><text x="230.5" y="320" text-anchor="middle">27</text><text x="292.6" y="320" text-anchor="middle">33</text><text x="354.8" y="320" text-anchor="middle">39</text><text x="416.9" y="320" text-anchor="middle">45</text><line class="ax" x1="44" x2="448" y1="304" y2="304"/><line class="ax" x1="44" x2="44" y1="12" y2="304"/><text class="lab" x="246.0" y="344" text-anchor="middle">fuel economy (mpg)</text><text class="lab" transform="translate(12 158.0) rotate(-90)" text-anchor="middle">number of cars</text><rect class="bar" x="45.0" y="274.8" width="29.1" height="29.2" rx="2"/><rect class="bar" x="76.1" y="112.1" width="29.1" height="191.9" rx="2"/><rect class="bar" x="107.2" y="78.7" width="29.1" height="225.3" rx="2"/><rect class="bar" x="138.2" y="37.0" width="29.1" height="267.0" rx="2"/><rect class="bar" x="169.3" y="124.6" width="29.1" height="179.4" rx="2"/><rect class="bar" x="200.4" y="91.3" width="29.1" height="212.7" rx="2"/><rect class="bar" x="231.5" y="133.0" width="29.1" height="171.0" rx="2"/><rect class="bar" x="262.5" y="145.5" width="29.1" height="158.5" rx="2"/><rect class="bar" x="293.6" y="212.2" width="29.1" height="91.8" rx="2"/><rect class="bar" x="324.7" y="220.6" width="29.1" height="83.4" rx="2"/><rect class="bar" x="355.8" y="279.0" width="29.1" height="25.0" rx="2"/><rect class="bar" x="386.8" y="283.1" width="29.1" height="20.9" rx="2"/><rect class="bar" x="417.9" y="299.8" width="29.1" height="4.2" rx="2"/></svg><figcaption class="cap">Most cars fall between about 13 and 30 mpg, with a smaller group of really efficient ones.</figcaption></figure>
-      <figure class="fig"><div class="hmwrap"><table class="hm" aria-label="Correlation between numeric columns"><thead><tr><th></th><th>mpg</th><th>cyl</th><th>disp</th><th>hp</th><th>weight</th><th>accel</th><th>year</th></tr></thead><tbody><tr><th>mpg</th><td style="background:rgba(224,86,60,0.72)">1.00</td><td style="background:rgba(70,120,235,0.56)">-0.78</td><td style="background:rgba(70,120,235,0.58)">-0.80</td><td style="background:rgba(70,120,235,0.56)">-0.77</td><td style="background:rgba(70,120,235,0.60)">-0.83</td><td style="background:rgba(224,86,60,0.30)">0.42</td><td style="background:rgba(224,86,60,0.42)">0.58</td></tr><tr><th>cyl</th><td style="background:rgba(70,120,235,0.56)">-0.78</td><td style="background:rgba(224,86,60,0.72)">1.00</td><td style="background:rgba(224,86,60,0.68)">0.95</td><td style="background:rgba(224,86,60,0.61)">0.84</td><td style="background:rgba(224,86,60,0.65)">0.90</td><td style="background:rgba(70,120,235,0.36)">-0.51</td><td style="background:rgba(70,120,235,0.25)">-0.35</td></tr><tr><th>disp</th><td style="background:rgba(70,120,235,0.58)">-0.80</td><td style="background:rgba(224,86,60,0.68)">0.95</td><td style="background:rgba(224,86,60,0.72)">1.00</td><td style="background:rgba(224,86,60,0.64)">0.90</td><td style="background:rgba(224,86,60,0.67)">0.93</td><td style="background:rgba(70,120,235,0.39)">-0.54</td><td style="background:rgba(70,120,235,0.27)">-0.37</td></tr><tr><th>hp</th><td style="background:rgba(70,120,235,0.56)">-0.77</td><td style="background:rgba(224,86,60,0.61)">0.84</td><td style="background:rgba(224,86,60,0.64)">0.90</td><td style="background:rgba(224,86,60,0.72)">1.00</td><td style="background:rgba(224,86,60,0.62)">0.86</td><td style="background:rgba(70,120,235,0.49)">-0.69</td><td style="background:rgba(70,120,235,0.30)">-0.41</td></tr><tr><th>weight</th><td style="background:rgba(70,120,235,0.60)">-0.83</td><td style="background:rgba(224,86,60,0.65)">0.90</td><td style="background:rgba(224,86,60,0.67)">0.93</td><td style="background:rgba(224,86,60,0.62)">0.86</td><td style="background:rgba(224,86,60,0.72)">1.00</td><td style="background:rgba(70,120,235,0.30)">-0.42</td><td style="background:rgba(70,120,235,0.22)">-0.31</td></tr><tr><th>accel</th><td style="background:rgba(224,86,60,0.30)">0.42</td><td style="background:rgba(70,120,235,0.36)">-0.51</td><td style="background:rgba(70,120,235,0.39)">-0.54</td><td style="background:rgba(70,120,235,0.49)">-0.69</td><td style="background:rgba(70,120,235,0.30)">-0.42</td><td style="background:rgba(224,86,60,0.72)">1.00</td><td style="background:rgba(224,86,60,0.21)">0.29</td></tr><tr><th>year</th><td style="background:rgba(224,86,60,0.42)">0.58</td><td style="background:rgba(70,120,235,0.25)">-0.35</td><td style="background:rgba(70,120,235,0.27)">-0.37</td><td style="background:rgba(70,120,235,0.30)">-0.41</td><td style="background:rgba(70,120,235,0.22)">-0.31</td><td style="background:rgba(224,86,60,0.21)">0.29</td><td style="background:rgba(224,86,60,0.72)">1.00</td></tr></tbody></table></div><figcaption class="cap">Correlation between columns. Red means they go up together and blue means one goes up as the other goes down. Weight has the strongest link to fuel economy, at -0.83.</figcaption></figure>
+      <figure class="fig"><div class="hmwrap"><table class="hm" aria-label="Correlation between numeric columns"><thead><tr><th></th><th>mpg</th><th>cyl</th><th>disp</th><th>hp</th><th>weight</th><th>accel</th><th>year</th></tr></thead><tbody><tr><th>mpg</th><td style="background:rgba(230,168,75,0.72)">1.00</td><td style="background:rgba(96,160,200,0.56)">-0.78</td><td style="background:rgba(96,160,200,0.58)">-0.80</td><td style="background:rgba(96,160,200,0.56)">-0.77</td><td style="background:rgba(96,160,200,0.60)">-0.83</td><td style="background:rgba(230,168,75,0.30)">0.42</td><td style="background:rgba(230,168,75,0.42)">0.58</td></tr><tr><th>cyl</th><td style="background:rgba(96,160,200,0.56)">-0.78</td><td style="background:rgba(230,168,75,0.72)">1.00</td><td style="background:rgba(230,168,75,0.68)">0.95</td><td style="background:rgba(230,168,75,0.61)">0.84</td><td style="background:rgba(230,168,75,0.65)">0.90</td><td style="background:rgba(96,160,200,0.36)">-0.51</td><td style="background:rgba(96,160,200,0.25)">-0.35</td></tr><tr><th>disp</th><td style="background:rgba(96,160,200,0.58)">-0.80</td><td style="background:rgba(230,168,75,0.68)">0.95</td><td style="background:rgba(230,168,75,0.72)">1.00</td><td style="background:rgba(230,168,75,0.64)">0.90</td><td style="background:rgba(230,168,75,0.67)">0.93</td><td style="background:rgba(96,160,200,0.39)">-0.54</td><td style="background:rgba(96,160,200,0.27)">-0.37</td></tr><tr><th>hp</th><td style="background:rgba(96,160,200,0.56)">-0.77</td><td style="background:rgba(230,168,75,0.61)">0.84</td><td style="background:rgba(230,168,75,0.64)">0.90</td><td style="background:rgba(230,168,75,0.72)">1.00</td><td style="background:rgba(230,168,75,0.62)">0.86</td><td style="background:rgba(96,160,200,0.49)">-0.69</td><td style="background:rgba(96,160,200,0.30)">-0.41</td></tr><tr><th>weight</th><td style="background:rgba(96,160,200,0.60)">-0.83</td><td style="background:rgba(230,168,75,0.65)">0.90</td><td style="background:rgba(230,168,75,0.67)">0.93</td><td style="background:rgba(230,168,75,0.62)">0.86</td><td style="background:rgba(230,168,75,0.72)">1.00</td><td style="background:rgba(96,160,200,0.30)">-0.42</td><td style="background:rgba(96,160,200,0.22)">-0.31</td></tr><tr><th>accel</th><td style="background:rgba(230,168,75,0.30)">0.42</td><td style="background:rgba(96,160,200,0.36)">-0.51</td><td style="background:rgba(96,160,200,0.39)">-0.54</td><td style="background:rgba(96,160,200,0.49)">-0.69</td><td style="background:rgba(96,160,200,0.30)">-0.42</td><td style="background:rgba(230,168,75,0.72)">1.00</td><td style="background:rgba(230,168,75,0.21)">0.29</td></tr><tr><th>year</th><td style="background:rgba(230,168,75,0.42)">0.58</td><td style="background:rgba(96,160,200,0.25)">-0.35</td><td style="background:rgba(96,160,200,0.27)">-0.37</td><td style="background:rgba(96,160,200,0.30)">-0.41</td><td style="background:rgba(96,160,200,0.22)">-0.31</td><td style="background:rgba(230,168,75,0.21)">0.29</td><td style="background:rgba(230,168,75,0.72)">1.00</td></tr></tbody></table></div><figcaption class="cap">Correlation between columns. Gold means they go up together and blue means one goes up as the other goes down. Weight has the strongest link to fuel economy, at -0.83.</figcaption></figure>
     </div>
 
     <h4>Finding clusters without using mpg</h4>
@@ -972,7 +1229,7 @@
 <script>
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  ['d-ml', 'd-nn'].forEach(function (id) {
+  ['d-ml', 'd-nn', 'd-xl'].forEach(function (id) {
     var dlg = document.getElementById(id);
     if (!dlg) return;
     var items = dlg.querySelectorAll('.fig, .ml-stats, .r2');
