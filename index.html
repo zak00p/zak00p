@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zain Khan | Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@1,900&family=Space+Mono:wght@700&family=Archivo+Black&family=Rubik+Mono+One&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Zilla+Slab:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
   document.documentElement.classList.add('js');
@@ -829,6 +830,13 @@
   @keyframes auroraDrift {
     from { background-position: 0 0, 0% 0, 100% 0, 10% 0, 0 0; }
     to   { background-position: 0 0, 100% 0, 0% 0, 90% 0, 0 0; } }
+
+  /* name glitch */
+  .hero h1 span { white-space: nowrap; }
+  .hero h1.glitch span:first-child { text-shadow: 3px 0 rgba(255,70,90,.8), -3px 0 rgba(70,230,255,.8); animation: glJit .09s steps(2) infinite; }
+  .hero h1.glitch .o { animation: glJit2 .09s steps(2) infinite; }
+  @keyframes glJit { 0% { transform: translate(0,0) skewX(0); } 50% { transform: translate(-4px,1px) skewX(-6deg); } 100% { transform: translate(4px,-1px) skewX(5deg); } }
+  @keyframes glJit2 { 0% { transform: translate(0,0); } 50% { transform: translate(5px,0) skewX(4deg); } 100% { transform: translate(-4px,1px) skewX(-5deg); } }
 </style>
 </head>
 <body id="top">
@@ -1261,6 +1269,33 @@
     arm();
     dlg.addEventListener('close', arm);
   });
+})();
+</script>
+
+<script>
+(function () {
+  var h1 = document.querySelector('.hero h1');
+  if (!h1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var spans = h1.querySelectorAll('span');
+  var fonts = ['"Alfa Slab One", Georgia, serif', '"Bebas Neue", Impact, sans-serif', '"Playfair Display", Georgia, serif', '"Space Mono", ui-monospace, monospace', '"Archivo Black", Arial Black, sans-serif', '"Rubik Mono One", Impact, sans-serif'];
+  var cur = 0, busy = false;
+  var wants = ['400 1em "Alfa Slab One"', '400 1em "Bebas Neue"', 'italic 900 1em "Playfair Display"', '700 1em "Space Mono"', '400 1em "Archivo Black"', '400 1em "Rubik Mono One"'];
+  function setFont(i) { spans.forEach(function (sp) { sp.style.setProperty('font-family', fonts[i], 'important'); }); }
+  function glitch() {
+    if (busy || document.hidden) { schedule(); return; }
+    busy = true;
+    var target; do { target = Math.floor(Math.random() * fonts.length); } while (target === cur);
+    var steps = 9 + Math.floor(Math.random() * 5), n = 0;
+    h1.classList.add('glitch');
+    var t = setInterval(function () {
+      n++;
+      if (n >= steps) { clearInterval(t); setFont(target); cur = target; h1.classList.remove('glitch'); busy = false; schedule(); return; }
+      setFont(Math.floor(Math.random() * fonts.length));
+    }, 60);
+  }
+  function schedule() { setTimeout(glitch, 5000 + Math.random() * 5000); }
+  if (document.fonts && document.fonts.load) { Promise.all(wants.map(function (w) { return document.fonts.load(w, 'ZAIN KHAN'); })).catch(function () {}); }
+  schedule();
 })();
 </script>
 </body>
