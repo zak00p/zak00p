@@ -144,6 +144,13 @@
   .run::before { content: ""; border-left: 9px solid var(--on-accent); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
   .output { display: none; margin-top: .8rem; border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; }
   .output.open { display: block; }
+  .output.static { display: block; margin: .8rem 0 1rem; }
+  .output.static tbody tr { opacity: 1; }
+  .output.static td.n, .output.static th.n { text-align: right; }
+  .output.static tr.tot td { font-weight: 600; }
+  .dl-row { margin: 1.2rem 0 .2rem; }
+  .dl-row a.run { text-decoration: none; }
+  .dl-row a.run::before { display: none; }
   .output tbody tr { opacity: 0; }
   .output tbody tr.in { animation: rowIn .45s ease forwards; }
   @keyframes rowIn { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
@@ -606,6 +613,14 @@
         <button class="more" type="button" aria-haspopup="dialog">View details <span aria-hidden="true">&rarr;</span></button>
       </article>
 
+      <article class="project summary reveal" data-open="d-xl">
+        <span class="cat-tag">Excel</span>
+        <h3>Auto MPG: Tables and Pivot Tables</h3>
+        <p class="meta">Dataset: Auto MPG &nbsp;|&nbsp; Tools: Excel Tables, PivotTables</p>
+        <p class="blurb">Cleaned 398 cars from the 1970s and 80s and summarized them with an Excel Table and two PivotTables.</p>
+        <button class="more" type="button" aria-haspopup="dialog">View details <span aria-hidden="true">&rarr;</span></button>
+      </article>
+
       <article class="project summary reveal">
           <span class="cat-tag">AI Product</span>
           <h3>BridgeforgeAI</h3>
@@ -696,6 +711,45 @@
     </div>
     <p>It starts at camera_bodies, joins mounts to get the mount name, then finds the lenses that use the same mount as that camera, and filters down to the two I own.</p>
 
+  </div>
+</dialog>
+
+<dialog class="detail" id="d-xl" aria-labelledby="d-xl-t">
+  <div class="project">
+    <button class="detail-close" type="button" aria-label="Close details"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <span class="cat-tag">Excel</span>
+    <div class="top"><div><h3 id="d-xl-t">Auto MPG: Tables and Pivot Tables</h3><p class="meta">Dataset: Auto MPG, 398 cars from 1970&ndash;82<br>Tools: Excel Tables, PivotTables</p></div></div>
+
+    <div class="ml-stats">
+      <div class="stat"><b>398</b><span>cars in the Excel Table</span></div>
+      <div class="stat"><b>2</b><span>PivotTables built from it</span></div>
+      <div class="stat"><b>6</b><span>missing horsepower values, left blank</span></div>
+    </div>
+
+    <h4>The dataset</h4>
+    <p>The same Auto MPG data from my machine learning project. This time I summarized it instead of predicting from it.</p>
+
+    <h4>Cleaning the data</h4>
+    <ol>
+      <li>Changed the origin codes 1, 2 and 3 to USA, Europe and Japan.</li>
+      <li>Made the two-digit model years four digits.</li>
+      <li>Six cars had a "?" for horsepower. I left those blank instead of guessing.</li>
+    </ol>
+
+    <h4>The Excel Table</h4>
+    <p>I turned the data into an Excel Table named AutoMPG and added a calculated column, MPG Class: High is 30 MPG or more, Medium is 20 to 29.9, and Low is under 20. Those cutoffs are my own.</p>
+<pre><code>=IF([@MPG]&gt;=30,"High (30+)",IF([@MPG]&gt;=20,"Medium (20-29.9)","Low (under 20)"))</code></pre>
+    <div class="output static"><table><thead><tr><th>Car Name</th><th class="n">MPG</th><th class="n">Cyl</th><th class="n">Horsepower</th><th class="n">Weight (lb)</th><th class="n">Model Year</th><th class="n">Origin</th><th class="n">MPG Class</th></tr></thead><tbody><tr><td>Chevrolet Chevelle Malibu</td><td class="n">18.0</td><td class="n">8</td><td class="n">130</td><td class="n">3,504</td><td class="n">1970</td><td class="n">USA</td><td class="n">Low (under 20)</td></tr><tr><td>Toyota Corolla 1200</td><td class="n">32.0</td><td class="n">4</td><td class="n">65</td><td class="n">1,836</td><td class="n">1971</td><td class="n">Japan</td><td class="n">High (30+)</td></tr><tr><td>Volkswagen 1131 Deluxe Sedan</td><td class="n">26.0</td><td class="n">4</td><td class="n">46</td><td class="n">1,835</td><td class="n">1970</td><td class="n">Europe</td><td class="n">Medium (20-29.9)</td></tr></tbody></table></div>
+
+    <h4>PivotTable 1: average MPG by origin and cylinders</h4>
+    <div class="output static"><table><thead><tr><th>Origin</th><th class="n">3 cyl</th><th class="n">4 cyl</th><th class="n">5 cyl</th><th class="n">6 cyl</th><th class="n">8 cyl</th><th class="n">All</th></tr></thead><tbody><tr><td>Europe</td><td class="n"></td><td class="n">28.4</td><td class="n">27.4</td><td class="n">20.1</td><td class="n"></td><td class="n">27.9</td></tr><tr><td>Japan</td><td class="n">20.6</td><td class="n">31.6</td><td class="n"></td><td class="n">23.9</td><td class="n"></td><td class="n">30.5</td></tr><tr><td>USA</td><td class="n"></td><td class="n">27.8</td><td class="n"></td><td class="n">19.7</td><td class="n">15.0</td><td class="n">20.1</td></tr><tr class="tot"><td>Grand Total</td><td class="n">20.6</td><td class="n">29.3</td><td class="n">27.4</td><td class="n">20.0</td><td class="n">15.0</td><td class="n">23.5</td></tr></tbody></table></div>
+    <p>Fewer cylinders means better fuel economy, and Japanese cars average the most MPG at 4 and 6 cylinders.</p>
+
+    <h4>PivotTable 2: cars per MPG class</h4>
+    <div class="output static"><table><thead><tr><th>MPG class</th><th class="n">Europe</th><th class="n">Japan</th><th class="n">USA</th><th class="n">All</th></tr></thead><tbody><tr><td>High (30+)</td><td class="n">22</td><td class="n">47</td><td class="n">23</td><td class="n">92</td></tr><tr><td>Medium (20-29.9)</td><td class="n">42</td><td class="n">29</td><td class="n">84</td><td class="n">155</td></tr><tr><td>Low (under 20)</td><td class="n">6</td><td class="n">3</td><td class="n">142</td><td class="n">151</td></tr><tr class="tot"><td>Grand Total</td><td class="n">70</td><td class="n">79</td><td class="n">249</td><td class="n">398</td></tr></tbody></table></div>
+    <p>142 of the 151 low-MPG cars are American.</p>
+
+    <p class="dl-row"><a class="run" href="Auto_MPG_Table_and_PivotTables.xlsx" download>Download the workbook</a></p>
   </div>
 </dialog>
 
