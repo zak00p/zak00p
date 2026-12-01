@@ -809,6 +809,12 @@
 
   /* last name outline drawn as a filter so overlapping glyph parts leave no extra lines */
   .hero h1 .o { color: #eef0ea; -webkit-text-stroke: 0; paint-order: normal; filter: url(#khOutline); letter-spacing: .03em; }
+
+  /* floating nav rectangle */
+  nav { top: .9rem !important; margin: .9rem clamp(.75rem, 3vw, 2.5rem) 0 !important; border: 2px solid rgba(238,240,234,.9) !important; border-radius: 16px !important; background: rgba(15,26,38,.88) !important; backdrop-filter: blur(6px); box-shadow: 6px 6px 0 #070d15 !important; }
+  nav .wrap { padding: .45rem 1.1rem !important; }
+  nav ul a { border-radius: 8px; }
+  html { scroll-padding-top: 5.5rem; }
 </style>
 </head>
 <body id="top">
