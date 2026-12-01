@@ -848,6 +848,15 @@
   footer { background: transparent !important; color: #b4c0cc !important; border-top: 1px solid rgba(238,240,234,.9) !important; margin-top: 2rem !important; }
   footer a, footer .foot-c, footer .ai-note { color: #b4c0cc !important; }
   footer .foot-c:hover, footer .foot-c:focus-visible { color: #e6a84b !important; }
+
+  /* pixel gradient: low-res dithered canvas scaled up */
+  body::before { display: none !important; }
+  #pxBg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; image-rendering: pixelated; image-rendering: crisp-edges; }
+
+  /* project details window: rounded white border */
+  dialog.detail, dialog.detail .project { border-radius: 16px !important; }
+  dialog.detail .project { overflow: hidden; }
+  .project.summary:focus-visible { border-radius: 16px; outline-offset: 4px; }
 </style>
 </head>
 <body id="top">
@@ -1307,6 +1316,37 @@
   function schedule() { setTimeout(glitch, 12000 + Math.random() * 3000); }
   if (document.fonts && document.fonts.load) { Promise.all(wants.map(function (w) { return document.fonts.load(w, 'ZAIN KHAN'); })).catch(function () {}); }
   schedule();
+})();
+</script>
+
+<canvas id="pxBg" aria-hidden="true"></canvas>
+<script>
+(function () {
+  var c = document.getElementById('pxBg'), x = c.getContext('2d');
+  var W = 200, H = 112, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  c.width = W; c.height = H;
+  var pal = [[8,17,29],[11,29,45],[13,42,60],[15,58,74],[20,76,88]];
+  var B = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+  var img = x.createImageData(W, H);
+  function draw(t) {
+    for (var j = 0; j < H; j++) for (var i = 0; i < W; i++) {
+      var u = i / W, v = j / H;
+      var f = Math.sin(u * 5 + t * .35 + Math.sin(v * 3 + t * .2) * 1.4) * .5 + Math.sin(u * 9 - t * .25 + v * 2) * .25;
+      var g = (f + .75) / 1.5;
+      g = g * (1 - v * .75) * .95 + .02;
+      var lv = Math.max(0, Math.min(.999, g)) * (pal.length - 1);
+      var base = Math.floor(lv), frac = lv - base;
+      var th = (B[j & 3][i & 3] + .5) / 16;
+      var k = base + (frac > th ? 1 : 0), p = pal[k], o = (j * W + i) * 4;
+      img.data[o] = p[0]; img.data[o + 1] = p[1]; img.data[o + 2] = p[2]; img.data[o + 3] = 255;
+    }
+    x.putImageData(img, 0, 0);
+  }
+  draw(0);
+  if (reduce) return;
+  var last = 0;
+  function loop(ms) { if (ms - last > 90) { last = ms; draw(ms / 1000); } requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
 })();
 </script>
 </body>
