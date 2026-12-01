@@ -837,6 +837,12 @@
   .hero h1.glitch .o { animation: glJit2 .09s steps(2) infinite; }
   @keyframes glJit { 0% { transform: translate(0,0) skewX(0); } 50% { transform: translate(-4px,1px) skewX(-6deg); } 100% { transform: translate(4px,-1px) skewX(5deg); } }
   @keyframes glJit2 { 0% { transform: translate(0,0); } 50% { transform: translate(5px,0) skewX(4deg); } 100% { transform: translate(-4px,1px) skewX(-5deg); } }
+
+  /* no divider lines between categories, more room instead */
+  section .wrap > h2, #projects > .wrap > h2 { border-top: 1px solid rgba(238,240,234,.9) !important; padding-top: 1.4rem !important; margin-bottom: 3rem; }
+  section .wrap > h2::before { top: 1.2rem; }
+  section { padding: 7rem 0 5rem !important; }
+  #projects { padding-block: 8rem 7rem !important; }
 </style>
 </head>
 <body id="top">
