@@ -815,6 +815,20 @@
   nav .wrap { padding: .45rem 1.1rem !important; }
   nav ul a { border-radius: 8px; }
   html { scroll-padding-top: 5.5rem; }
+
+  /* aurora background: soft green and teal curtains drifting over a deep night-blue sky */
+  body::before { inset: 0 !important; background:
+      linear-gradient(180deg, rgba(7,16,28,0) 0%, rgba(7,16,28,0) 30%, rgba(7,16,28,.8) 100%),
+      linear-gradient(98deg, transparent 0%, transparent 24%, rgba(46,204,150,.30) 36%, rgba(120,240,200,.46) 44%, rgba(46,204,150,.26) 54%, transparent 66%, transparent 100%),
+      linear-gradient(82deg, transparent 0%, transparent 38%, rgba(30,160,190,.34) 50%, rgba(80,210,220,.30) 58%, transparent 72%, transparent 100%),
+      linear-gradient(105deg, transparent 0%, transparent 10%, rgba(90,225,170,.22) 22%, transparent 36%, transparent 100%),
+      linear-gradient(180deg, #06101c 0%, #0b2236 55%, #0a1a2a 100%);
+    background-size: 100% 100%, 230% 100%, 280% 100%, 200% 100%, 100% 100% !important;
+    background-position: 0 0, 0% 0, 100% 0, 40% 0, 0 0;
+    animation: auroraDrift 26s ease-in-out infinite alternate !important; }
+  @keyframes auroraDrift {
+    from { background-position: 0 0, 0% 0, 100% 0, 10% 0, 0 0; }
+    to   { background-position: 0 0, 100% 0, 0% 0, 90% 0, 0 0; } }
 </style>
 </head>
 <body id="top">
