@@ -343,6 +343,12 @@
     .js .reveal, .result, .output tbody tr { opacity: 1; transform: none; }
   }
 
+  /* Profile photo in a window, like the code editor above */
+  .about-grid { display: grid; grid-template-columns: minmax(0, 20rem) 1fr; gap: 2.4rem; align-items: center; }
+  .about-grid p { margin: 0; }
+  .profile-win img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+  @media (max-width: 40rem) { .about-grid { grid-template-columns: 1fr; gap: 1.6rem; } .profile-win { max-width: 22rem; } }
+
   /* ===== Machine learning project page ===== */
   :root { --warm: #d9622b; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --warm: #ff9b62; } }
@@ -568,7 +574,13 @@
   <section id="about" class="reveal">
     <div class="wrap">
       <h2>About me</h2>
-      <p>I am an Information Science and Computer Science student at CU Boulder. I am extremely passionate about working with data and creating ways to understand it. Outside of school and work I’m a photographer. It’s a big reason I love exploring new places and meeting new people, and it’s the main way I do both. Currently open to data and analytics roles.</p>
+      <div class="about-grid">
+        <div class="editor profile-win">
+          <div class="bar"><i></i><i></i><i></i><span>zain.jpg</span></div>
+          <img src="profile.jpg" width="695" height="695" alt="Zain Khan standing next to a red car in front of pine trees and mountains" draggable="false">
+        </div>
+        <p>I am an Information Science and Computer Science student at CU Boulder. I am extremely passionate about working with data and creating ways to understand it. Outside of school and work I’m a photographer. It’s a big reason I love exploring new places and meeting new people, and it’s the main way I do both. Currently open to data and analytics roles.</p>
+      </div>
     </div>
   </section>
 
