@@ -353,7 +353,8 @@
   /* Profile photo in a window, like the code editor above */
   .about-grid { display: grid; grid-template-columns: minmax(0, 20rem) 1fr; gap: 2.4rem; align-items: center; }
   .about-grid p { margin: 0; }
-  .profile-win img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+  .profile-win img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; pointer-events: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .profile-win { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
   @media (max-width: 40rem) { .about-grid { grid-template-columns: 1fr; gap: 1.6rem; } .profile-win { max-width: 22rem; } }
 
   /* ===== Machine learning project page ===== */
@@ -857,6 +858,10 @@
       btn.textContent = 'Run again';
     });
   });
+
+  // Profile photo: block right-click menu and dragging
+  var pw = document.querySelector('.profile-win');
+  if (pw) ['contextmenu', 'dragstart'].forEach(function (ev) { pw.addEventListener(ev, function (e) { e.preventDefault(); }); });
 
   // Project cards open a detailed view
   document.querySelectorAll('[data-open]').forEach(function (card) {
