@@ -478,6 +478,18 @@
   .fig svg rect.bar:nth-of-type(11) { --k: 10; }
   .fig svg rect.bar:nth-of-type(12) { --k: 11; }
   .fig svg rect.bar:nth-of-type(13) { --k: 12; }
+  .fig svg rect.bar:nth-of-type(14) { --k: 13; }
+  .fig svg rect.bar:nth-of-type(15) { --k: 14; }
+  .fig svg rect.bar:nth-of-type(16) { --k: 15; }
+  .fig svg rect.bar:nth-of-type(17) { --k: 16; }
+  .fig svg rect.bar:nth-of-type(18) { --k: 17; }
+  .fig svg rect.bar:nth-of-type(19) { --k: 18; }
+  .fig svg rect.bar:nth-of-type(20) { --k: 19; }
+  .fig svg rect.bar:nth-of-type(21) { --k: 20; }
+  .fig svg rect.bar:nth-of-type(22) { --k: 21; }
+  .fig svg rect.bar:nth-of-type(23) { --k: 22; }
+  .fig svg rect.bar:nth-of-type(24) { --k: 23; }
+  .fig svg rect.bar:nth-of-type(25) { --k: 24; }
   .fig svg .dot:nth-of-type(24n+1) { --k: 0; }
   .fig svg .dot:nth-of-type(24n+2) { --k: 1; }
   .fig svg .dot:nth-of-type(24n+3) { --k: 2; }
@@ -960,16 +972,19 @@
 </script>
 <script>
 (function () {
-  var dlg = document.getElementById('d-ml');
-  if (!dlg || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  var items = dlg.querySelectorAll('.fig, .ml-stats, .r2');
-  items.forEach(function (el) { el.classList.add('anim'); });
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('play'); io.unobserve(e.target); } });
-  }, { threshold: 0.25 });
-  function arm() { items.forEach(function (el) { el.classList.remove('play'); io.observe(el); }); }
-  arm();
-  dlg.addEventListener('close', arm);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  ['d-ml', 'd-nn'].forEach(function (id) {
+    var dlg = document.getElementById(id);
+    if (!dlg) return;
+    var items = dlg.querySelectorAll('.fig, .ml-stats, .r2');
+    items.forEach(function (el) { el.classList.add('anim'); });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('play'); io.unobserve(e.target); } });
+    }, { threshold: 0.25 });
+    function arm() { items.forEach(function (el) { el.classList.remove('play'); io.observe(el); }); }
+    arm();
+    dlg.addEventListener('close', arm);
+  });
 })();
 </script>
 </body>
