@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){var u=navigator.userAgent,ios=/iP(hone|ad|od)/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),saf=/Safari/.test(u)&&!/Chrome|Chromium|Edg|OPR|Android/.test(u);if(ios||saf)document.documentElement.classList.add('safari');})();</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zain Khan | Portfolio</title>
@@ -960,6 +962,12 @@
     .hero h1 .khfill, .hero h1 .spk { display: none !important; }
     .hero h1 > span:first-child { animation: none; }
   }
+  section .wrap > h2, #projects > .wrap > h2, #contact .wrap > h2 { border-top: 0 !important; border-image: none !important; }
+  /* Safari / iOS WebKit: SVG filters and animated filters render badly there, so use simple, reliable styling */
+  html.safari .hero h1 .o { filter: none !important; color: transparent !important; -webkit-text-fill-color: transparent; -webkit-text-stroke: clamp(1.1px, .012em, 2px) #eef0ea; paint-order: normal; }
+  html.safari .hero h1 .khfill, html.safari .hero h1 .spk { display: none !important; }
+  html.safari .hero h1 > span:first-child { animation: none; }
+  html.safari nav, html.safari header.hero, html.safari main, html.safari footer, html.safari dialog.detail, html.safari #pxBg, html.safari .profile-win img { animation: none !important; filter: none !important; }
 </style>
 </head>
 <body id="top">
