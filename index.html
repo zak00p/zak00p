@@ -954,7 +954,12 @@
   footer .foot-c:hover, footer .foot-c:focus-visible { color: #efc65c !important; }
   .skills h3 { border-bottom: 0 !important; padding-bottom: 0 !important; }
   /* small screens: the letters are much thinner, so use a thinner outline to avoid a slit/bar inside the strokes */
-  @media (max-width: 760px) { .hero h1 .o { filter: url(#khOutlineSm) !important; } }
+  @media (max-width: 760px) {
+    /* phones: no SVG filter, no wipe layer, no glints on the name; a plain thin text outline renders reliably on every mobile browser */
+    .hero h1 .o { filter: none !important; color: transparent !important; -webkit-text-fill-color: transparent; -webkit-text-stroke: 1.2px #eef0ea; paint-order: normal; }
+    .hero h1 .khfill, .hero h1 .spk { display: none !important; }
+    .hero h1 > span:first-child { animation: none; }
+  }
 </style>
 </head>
 <body id="top">
