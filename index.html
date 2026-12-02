@@ -1397,6 +1397,32 @@
   var B = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
   var img = x.createImageData(W, H);
   var tx = .5, ty = .35, mx = .5, my = .35, asp = 1.6;
+  /* faint stars + occasional shooting stars, drawn as single low-res pixels over the gradient */
+  var stars = [], shoots = [], nextShoot = 3, seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  for (var si = 0; si < 150; si++) { var sy = Math.pow(rnd(), 1.5) * H * .82; stars.push({ x: Math.floor(rnd() * W), y: Math.floor(sy), b: .22 + rnd() * .38, p: rnd() * 6.28, s: .6 + rnd() * 1.4, w: rnd() < .12 }); }
+  function drawSky(t) {
+    for (var q = 0; q < stars.length; q++) {
+      var st = stars[q], tw = .55 + .45 * Math.sin(t * st.s * 2.2 + st.p), a = st.b * tw * (1 - st.y / H * .6);
+      x.fillStyle = 'rgba(' + (st.w ? '255,236,200' : '225,240,255') + ',' + a.toFixed(3) + ')';
+      x.fillRect(st.x, st.y, 1, 1);
+    }
+    if (t > nextShoot) {
+      var ang = .35 + rnd() * .45, dir = rnd() < .5 ? 1 : -1;
+      shoots.push({ x: dir > 0 ? rnd() * W * .6 : W * .4 + rnd() * W * .6, y: rnd() * H * .35, vx: Math.cos(ang) * dir * 95, vy: Math.sin(ang) * 95, t0: t, life: 1.5 });
+      nextShoot = t + 28 + rnd() * 22;
+    }
+    for (var k = shoots.length - 1; k >= 0; k--) {
+      var s2 = shoots[k], age = t - s2.t0;
+      if (age > s2.life) { shoots.splice(k, 1); continue; }
+      var fade = Math.sin(Math.PI * age / s2.life);
+      for (var n = 0; n < 7; n++) {
+        var back = n * .012, px = Math.round(s2.x + s2.vx * (age - back)), py = Math.round(s2.y + s2.vy * (age - back));
+        x.fillStyle = 'rgba(235,248,255,' + (fade * (1 - n / 7) * .15).toFixed(3) + ')';
+        x.fillRect(px, py, 1, 1);
+      }
+    }
+  }
   function draw(t) {
     for (var j = 0; j < H; j++) for (var i = 0; i < W; i++) {
       var u = i / W, v = j / H;
@@ -1409,12 +1435,18 @@
       var base = Math.floor(lv), frac = lv - base;
       var th = (B[j & 3][i & 3] + .5) / 16, k2 = lv * 3, kb = Math.floor(k2), kq = (kb + (k2 - kb > th ? 1 : 0)) / 3;
       var bi = Math.min(Math.floor(kq), pal.length - 2), fr = kq - bi, p0 = pal[bi], p1 = pal[bi + 1], o = (j * W + i) * 4;
-      img.data[o] = p0[0] + (p1[0] - p0[0]) * fr;
-      img.data[o + 1] = p0[1] + (p1[1] - p0[1]) * fr;
-      img.data[o + 2] = p0[2] + (p1[2] - p0[2]) * fr;
+      var R = p0[0] + (p1[0] - p0[0]) * fr, G = p0[1] + (p1[1] - p0[1]) * fr, Bl = p0[2] + (p1[2] - p0[2]) * fr;
+      /* aurora curtains: emerald and mint ribbons with a faint violet fringe, brightest near the top */
+      var vf = Math.pow(1 - v, 1.6), c1 = .28 + .16 * Math.sin(t * .22 + v * 2.6) + .05 * Math.sin(t * .4 + v * 7), c2 = .68 + .13 * Math.sin(t * .18 + 1.7 + v * 2.2);
+      var d1 = u - c1, d2 = u - c2, d3 = u - (c1 - .11);
+      var ag = Math.floor((Math.exp(-d1 * d1 * 55) * .24 + Math.exp(-d2 * d2 * 42) * .18) * vf * 16 + th) / 16;
+      var av = Math.floor(Math.exp(-d3 * d3 * 80) * Math.pow(1 - v, 2.4) * .18 * 16 + th) / 16;
+      R += (70 - R) * ag + (140 - R) * av; G += (220 - G) * ag + (80 - G) * av; Bl += (150 - Bl) * ag + (185 - Bl) * av;
+      img.data[o] = R; img.data[o + 1] = G; img.data[o + 2] = Bl;
       img.data[o + 3] = 255;
     }
     x.putImageData(img, 0, 0);
+    drawSky(t);
   }
   draw(0);
   if (reduce) return;
