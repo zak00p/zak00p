@@ -939,6 +939,10 @@
   .flatirons { margin-top: 0 !important; width: 100% !important; height: calc(40 * 100vh / 288) !important; }
   footer { padding: 1.4rem 0 .8rem !important; }
   .webring { margin-top: 1rem !important; }
+  /* phones and tall windows: keep the slabs' proportions instead of stretching them */
+  @media (max-width: 760px), (max-aspect-ratio: 1/1) {
+    .flatirons { height: 96px !important; object-fit: cover; object-position: 80% 100%; }
+  }
 </style>
 </head>
 <body id="top">
