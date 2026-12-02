@@ -918,6 +918,13 @@
   /* name starts in Bungee, then glitches through the other fonts */
   .hero h1, .hero h1 span { font-family: "Bungee", Impact, "Arial Black", sans-serif !important; font-weight: 400 !important; font-synthesis: none; }
 
+
+  /* slow, gentle color drift across the whole site (hue only moves a few degrees) */
+  nav, header.hero, main, footer, dialog.detail, #pxBg { animation: siteHue 60s ease-in-out infinite alternate; }
+  .profile-win img { animation: siteHueBack 60s ease-in-out infinite alternate; }
+  @keyframes siteHue { from { filter: hue-rotate(-9deg); } to { filter: hue-rotate(10deg); } }
+  @keyframes siteHueBack { from { filter: hue-rotate(9deg); } to { filter: hue-rotate(-10deg); } }
+  @media (prefers-reduced-motion: reduce) { nav, header.hero, main, footer, dialog.detail, #pxBg, .profile-win img { animation: none; filter: none; } }
 </style>
 </head>
 <body id="top">
@@ -1384,7 +1391,7 @@
 <script>
 (function () {
   var c = document.getElementById('pxBg'), x = c.getContext('2d');
-  var W = 640, H = 360, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 512, H = 288, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   c.width = W; c.height = H;
   var pal = [[8,17,29],[11,29,45],[13,42,60],[15,58,74],[20,76,88]];
   var B = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
@@ -1417,7 +1424,7 @@
   addEventListener('mousemove', function (e) { tx = e.clientX / innerWidth; ty = e.clientY / innerHeight; }, { passive: true });
   function loop(ms) {
     mx += (tx - mx) * .05; my += (ty - my) * .05;
-    if (ms - last > 66) { last = ms; draw(ms / 1000); }
+    if (ms - last > 66) { last = ms; draw(ms / 1000 * .85); }
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
