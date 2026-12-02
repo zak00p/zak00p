@@ -931,6 +931,14 @@
   @keyframes siteHue { from { filter: hue-rotate(-9deg); } to { filter: hue-rotate(10deg); } }
   @keyframes siteHueBack { from { filter: hue-rotate(9deg); } to { filter: hue-rotate(-10deg); } }
   @media (prefers-reduced-motion: reduce) { nav, header.hero, main, footer, dialog.detail, #pxBg, .profile-win img { animation: none; filter: none; } }
+  /* flatirons silhouette sits right above the footer */
+  .flatirons { display: block; width: 100%; height: auto; margin: 3rem 0 -1px; pointer-events: none; position: relative; z-index: 0; image-rendering: pixelated; image-rendering: crisp-edges; image-rendering: pixelated; }
+  footer { background: #070f1a !important; border-top: 0 !important; margin-top: 0 !important; position: relative; }
+  /* tighter spacing around the flatirons and footer */
+  section#contact { padding-bottom: .4rem !important; }
+  .flatirons { margin-top: 0 !important; }
+  footer { padding: 1.4rem 0 .8rem !important; }
+  .webring { margin-top: 1rem !important; }
 </style>
 </head>
 <body id="top">
@@ -1072,6 +1080,7 @@
   </section>
 </main>
 
+<img class="flatirons" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUAAAAAeCAYAAABdY8eZAAAEmklEQVR42u2cXU8aQRSGZ2EDwQsh9SMqiTXGcNX4M/zR/RmmV00vrEnTD7W1JCBQcHs122E6H2e+YJd938SAyp49886chzO7KGMQBEEQBEEQBEEQBEEQBEEQBEEQBEFV1+n1TQEXIAhqHGxOr2+K3sEFAEhUCxZAkD9snr98RD4AIAQBftvOZ/LrO7pjABCCmgUbnk+70yt/tu1tcF260Zz6wr3jK62h0x+fMpQF1CT4tTs99mf6u1L5rBYvxprdVJ3WaSue+ULPpJRGb2tSIUiGjQjAl6e7LDT219v3WUg+7U6PzZ6//Svudr7xOj29vilmk3GZh48vvt2rz7nyWNCzxXAx2yWH0HNBzYWZC3BUsInVAfp0TKp85A6QWjuqevEF8mwyJucRe5tOiSdDMosJvqoJIIRMwKF2DDrYxOgARfjZYvAa7Z9cMlU+rh2grl5c/ZHhJ+fx8nSXVfWjOfkugo/yDtdUucz3Lvrm2m3p4BejA+TQoMxXsVqyYrVkg+FICz+58ypWS21cFRz3jq+K/skl8+lGRfjJeVT5c4l5k4q+qSD0fZMTj9sF71zv3prgp9vmUT1TbRd7BxeF3C2JEHOBn00qOPL4MrjETlCG2WA4YjL8qnKDCABsOAhjdvd19E4sVhEevDg5cEwxqLBRea3zv39yuQYNERa2bikG/FRS+WPLSQe/GPkAgDUHoQ0+qc6d+pJGlbpC6tZK7pxiFLdPh8O3sKbtomkMqWBj8semOsOPMcYyU8GYriFYA7frwdaQMYrdQwzw+AKlCnOYIvcYY1FtG8UL9L6w8QGgLm6MfHzz8vHHtB0P8WdrHWBIkfgs1k3DMcX45O5BPIfv+CgfNte9ZttzGLvzjDkelw4l9bbONe4mtpmucW3wq5PyVHDwWdwhYOQxX5cL1so7le0qQ+DI7wTatAkPYsxh6rVHuUAverXJbSblhkFq+L0uF2w2GbPp4z3bOzxfi6tbQ7sEP8aIfwv8ulwEG00tiNV8Wt7yt30vPhfPIz9S8godo0vR68Zm+3Lx2uaBabzy7yje8NeEjidGvip4TB/vyw5M5ZErbFzWlgkauvjUfObjh6Ca5L7wR9PaGQxH7OfnD5WBX0jN8mNbtoCmQqIUChVGpuJVPVILXAc5Uyzbsa7FGssXXyjp8qHkpfLJF7qunlDmwwSz6eP9Gvzm44cSGPL5ZVjy4hYBw5/rYuhyMXVM4j8wsMFPHIfp0bYOB8ORdl50QOXw47AU80kFMcrvTOuScmzW7Z8VrbyzFkRsfak/dz3eNmBVTF/ix4zlMl7Vca6+2PJ2OTff1qhi8jgUn8TXmrxUjcs3/1hzZ7zMcHjuXNQq30R194+sHZzogapzdc0r9np/8/ZdCT/dGJnlZoxqS22qAVt96Nal7jy6ecq6/bPCdVJtBlOKwpRU7a4jOALQNnmu3qSEQsj5TIuautbqMv+2/Pk1tvn4oQSG2G218s5a5+oD41QAtKm7f/TfuHTzaquBGG+SLuNWAhBKB4WmerMLb3QpoEHtsppeJ6nqCwCEIAj/Eh+CIAgAhCAIAgAhCIJ2W38BxmZiF0rl3f4AAAAASUVORK5CYII=" alt="" aria-hidden="true" width="320" height="30">
 <footer><div class="wrap foot"><span class="foot-l">&copy; 2026 Zain Khan</span><a class="foot-c" href="photography.html">Photography</a><span class="ai-note" tabindex="0" aria-describedby="ai-tip">AI Disclosure<span class="ai-tip" id="ai-tip" role="tooltip">Some visuals for this site were assisted with AI.</span></span></div><div class="wrap webring" aria-label="Web ring"><span>web ring</span><a href="https://leastr.io/ring/zpashakhan.com/prev" rel="noopener">&larr; prev</a><a href="https://leastr.io/ring/zpashakhan.com/next" rel="noopener">next &rarr;</a></div></footer>
 
 <dialog class="detail" id="d-sql1" aria-labelledby="d-sql1-t">
@@ -1444,10 +1453,10 @@
       var R = p0[0] + (p1[0] - p0[0]) * fr, G = p0[1] + (p1[1] - p0[1]) * fr, Bl = p0[2] + (p1[2] - p0[2]) * fr;
       /* aurora curtains: emerald and mint ribbons with a faint violet fringe, brightest near the top */
       var vf = Math.pow(1 - v, 1.6), c1 = .28 + .16 * Math.sin(t * .22 + v * 2.6) + .05 * Math.sin(t * .4 + v * 7), c2 = .68 + .13 * Math.sin(t * .18 + 1.7 + v * 2.2);
-      var d1 = u - c1, d2 = u - c2, d3 = u - (c1 - .11);
+      var d1 = u - c1, d2 = u - c2, d3 = u - (c1 - .12), d4 = u - (c2 + .11);
       var ag = Math.floor((Math.exp(-d1 * d1 * 55) * .24 + Math.exp(-d2 * d2 * 42) * .18) * vf * 16 + th) / 16;
-      var av = Math.floor(Math.exp(-d3 * d3 * 80) * Math.pow(1 - v, 2.4) * .18 * 16 + th) / 16;
-      R += (70 - R) * ag + (140 - R) * av; G += (220 - G) * ag + (80 - G) * av; Bl += (150 - Bl) * ag + (185 - Bl) * av;
+      var av = Math.floor((Math.exp(-d3 * d3 * 60) * .17 + Math.exp(-d4 * d4 * 65) * .12) * Math.pow(1 - v, 2.1) * 16 + th) / 16;
+      R += (70 - R) * ag + (150 - R) * av; G += (220 - G) * ag + (82 - G) * av; Bl += (150 - Bl) * ag + (200 - Bl) * av;
       img.data[o] = R; img.data[o + 1] = G; img.data[o + 2] = Bl;
       img.data[o + 3] = 255;
     }
