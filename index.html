@@ -562,11 +562,11 @@
   /* ===== RAW BRUTALIST LAYER ===== */
   :root, :root[data-theme="dark"] {
     --ink: #eef0ea; --muted: #b4c0cc;
-    --accent: #e6a84b; --accent-hover: #ffd9a0; --accent-soft: #e6a84b; --on-accent: #0b0d10;
-    --warm: #c4513a; --acid: #e6a84b; --blk: #0f1a26; --sky: #8fb3c9; --bd: rgba(238,240,234,.9);
+    --accent: #efc65c; --accent-hover: #fbe8aa; --accent-soft: #efc65c; --on-accent: #0b0d10;
+    --warm: #c4513a; --acid: #efc65c; --blk: #0f1a26; --sky: #8fb3c9; --bd: rgba(238,240,234,.9);
     --glass: rgba(14,16,24,.38); --glass-strong: rgba(14,16,24,.55); --glass-edge: rgba(238,240,234,.9); --glass-line: rgba(238,240,234,.9);
     --glass-th: rgba(255,255,255,.07);
-    --kw: #e6a84b; --str: #8fb3c9;
+    --kw: #efc65c; --str: #8fb3c9;
   }
   ::selection { background: var(--acid); color: #0b0d10; }
   html { font-size: clamp(16px, 0.75rem + 0.4vw, 20px); }
@@ -581,7 +581,7 @@
   /* every glass surface: hard bright edge, no rounding, hard offset block */
   nav, .result, .project, .skills div, .icon-link, .theme, .editor, .fig, .stat, .output, .ai-tip {
     border: 2px solid var(--bd); border-radius: 0;
-    box-shadow: 8px 8px 0 rgba(230,168,75,.95), inset 0 1px 0 rgba(238,240,234,.25);
+    box-shadow: 8px 8px 0 rgba(239,198,92,.95), inset 0 1px 0 rgba(238,240,234,.25);
   }
 
   /* menu bar: full-width glass strip, hard underline */
@@ -733,9 +733,9 @@
   .project.summary, .skills div, .result, .about-grid p, .editor, .profile-win { outline: none; }
   .project.summary:focus-visible, .more:focus-visible, a:focus-visible { outline: 3px solid var(--acid); outline-offset: 3px; }
   .bar { background: #e3e6dc; border-bottom-color: #e3e6dc; }
-  .bar i:nth-child(1) { background: #c4513a; } .bar i:nth-child(2) { background: #e6a84b; } .bar i:nth-child(3) { background: #6f9fb8; }
+  .bar i:nth-child(1) { background: #c4513a; } .bar i:nth-child(2) { background: #efc65c; } .bar i:nth-child(3) { background: #6f9fb8; }
   .bar span { color: #0f1a26; font-weight: 600; }
-  .cat-tag { background: #e6a84b; color: #0f1a26; }
+  .cat-tag { background: #efc65c; color: #0f1a26; }
   #projects { color: #0f1a26; background-image: none; }
   #projects .cat-tag { background: #e3e6dc; }
   .ticker { margin-top: 3rem; background: #c4513a; color: #eef0ea; }
@@ -756,11 +756,11 @@
   #projects::after { bottom: 0; border-top: 3px solid #eef0ea; }
   #projects .wrap { position: relative; z-index: 2; }
   #projects { padding-block: 6rem; }
-  #projects .cat-tag { background: #e6a84b; color: #0f1a26; }
-  #projects .more { background: #e6a84b; color: #0f1a26; }
-  .cat-tag { background: #e6a84b; color: #0f1a26; }
+  #projects .cat-tag { background: #efc65c; color: #0f1a26; }
+  #projects .more { background: #efc65c; color: #0f1a26; }
+  .cat-tag { background: #efc65c; color: #0f1a26; }
   .more, .run { color: #0f1a26; }
-  .stamp { color: #e6a84b; }
+  .stamp { color: #efc65c; }
   .skills h3 { border-bottom-color: #c4513a; }
   nav a.brand strong::before { background: #c4513a; }
   ::selection { background: #c4513a; color: #eef0ea; }
@@ -771,7 +771,7 @@
     background:
       radial-gradient(42% 38% at var(--x1) var(--y1), rgba(90,140,170,.55), transparent 70%),
       radial-gradient(36% 42% at var(--x2) var(--y2), rgba(32,104,96,.5), transparent 70%),
-      radial-gradient(34% 36% at var(--x3) var(--y3), rgba(230,168,75,.28), transparent 70%),
+      radial-gradient(34% 36% at var(--x3) var(--y3), rgba(239,198,92,.28), transparent 70%),
       radial-gradient(32% 34% at var(--x4) var(--y4), rgba(196,81,58,.3), transparent 70%);
     animation: glow1 24s ease-in-out infinite, glow2 29s ease-in-out infinite, glow3 35s ease-in-out infinite, glow4 27s ease-in-out infinite !important; }
 
@@ -831,12 +831,18 @@
     from { background-position: 0 0, 0% 0, 100% 0, 10% 0, 0 0; }
     to   { background-position: 0 0, 100% 0, 0% 0, 90% 0, 0 0; } }
 
-  /* name glitch */
+  /* name twinkle: a faint breathing glow and rare tiny glints */
   .hero h1 span { white-space: nowrap; }
-  .hero h1.glitch span:first-child { text-shadow: 3px 0 rgba(255,70,90,.8), -3px 0 rgba(70,230,255,.8); animation: glJit .055s steps(2) infinite; }
-  .hero h1.glitch .o { animation: glJit2 .055s steps(2) infinite; }
-  @keyframes glJit { 0% { transform: translate(0,0) skewX(0); } 50% { transform: translate(-4px,1px) skewX(-6deg); } 100% { transform: translate(4px,-1px) skewX(5deg); } }
-  @keyframes glJit2 { 0% { transform: translate(0,0); } 50% { transform: translate(5px,0) skewX(4deg); } 100% { transform: translate(-4px,1px) skewX(-5deg); } }
+  .hero h1 { position: relative; }
+  .hero h1 > span:first-child { animation: nameGlow 8s ease-in-out infinite; }
+  @keyframes nameGlow { 0%, 100% { text-shadow: 0 0 0 rgba(200,230,255,0); } 50% { text-shadow: 0 0 .32em rgba(200,230,255,.16); } }
+  .hero h1 .spk { position: absolute; pointer-events: none; z-index: 2; background: #eaf6ff; clip-path: polygon(50% 0, 56% 44%, 100% 50%, 56% 56%, 50% 100%, 44% 56%, 0 50%, 44% 44%); opacity: 0; animation: spkPop 2.4s ease-in-out forwards; }
+  @keyframes spkPop { 0% { opacity: 0; transform: scale(.4); } 45% { opacity: .6; transform: scale(1); } 100% { opacity: 0; transform: scale(.6); } }
+  /* last name: the inside of the letters very softly wipes between clearer and slightly filled */
+  .hero h1 .o-wrap { position: relative; display: inline-block; }
+  .hero h1 .khfill { letter-spacing: .03em !important; font-kerning: none; position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; color: transparent !important; -webkit-text-fill-color: transparent; background-image: linear-gradient(100deg, rgba(238,240,234,.035) 0%, rgba(238,240,234,.035) 30%, rgba(238,240,234,.11) 50%, rgba(238,240,234,.035) 70%, rgba(238,240,234,.035) 100%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; animation: khWipe 20s ease-in-out infinite; }
+  .hero h1 .o { position: relative; z-index: 1; }
+  @keyframes khWipe { 0% { background-position: 100% 0; } 70%, 100% { background-position: 0% 0; } }
 
   /* no divider lines between categories, more room instead */
   section .wrap > h2, #projects > .wrap > h2 { border-top: 1px solid rgba(238,240,234,.9) !important; padding-top: 1.4rem !important; margin-bottom: 3rem; }
@@ -847,7 +853,7 @@
   /* footer blends into the page */
   footer { background: transparent !important; color: #b4c0cc !important; border-top: 1px solid rgba(238,240,234,.9) !important; margin-top: 2rem !important; }
   footer a, footer .foot-c, footer .ai-note { color: #b4c0cc !important; }
-  footer .foot-c:hover, footer .foot-c:focus-visible { color: #e6a84b !important; }
+  footer .foot-c:hover, footer .foot-c:focus-visible { color: #efc65c !important; }
 
   /* pixel gradient: low-res dithered canvas scaled up */
   body::before { display: none !important; }
@@ -886,7 +892,7 @@
   .run svg { flex: none; width: .9rem; height: .9rem; }
 
   /* dashed reference line in the predicted-vs-actual plots uses the site gold */
-  .fig svg .diag { stroke: #e6a84b; }
+  .fig svg .diag { stroke: #efc65c; }
 
   /* no numbering */
   nav ul a::before, section .wrap > h2::before, #contact .wrap > h2::before, .project.summary::before { content: none !important; display: none !important; }
@@ -910,7 +916,7 @@
   .webring:hover, .webring:focus-within { opacity: 1; }
   .webring span { opacity: .8; }
   .webring a { color: inherit !important; text-decoration: none; }
-  .webring a:hover, .webring a:focus-visible { color: #e6a84b !important; text-decoration: underline; outline: none; }
+  .webring a:hover, .webring a:focus-visible { color: #efc65c !important; text-decoration: underline; outline: none; }
 
   /* name in caps */
   .hero h1, .hero h1 span { text-transform: uppercase !important; }
@@ -1215,7 +1221,7 @@
     </ol>
     <div class="figs">
       <figure class="fig"><svg viewBox="0 0 460 350" role="img" aria-label="Histogram of fuel economy: most cars fall between 13 and 30 mpg, with a tail toward higher values" xmlns="http://www.w3.org/2000/svg"><line class="gr" x1="44" x2="448" y1="304.0" y2="304.0"/><text x="38" y="308.0" text-anchor="end">0</text><line class="gr" x1="44" x2="448" y1="262.3" y2="262.3"/><text x="38" y="266.3" text-anchor="end">10</text><line class="gr" x1="44" x2="448" y1="220.6" y2="220.6"/><text x="38" y="224.6" text-anchor="end">20</text><line class="gr" x1="44" x2="448" y1="178.9" y2="178.9"/><text x="38" y="182.9" text-anchor="end">30</text><line class="gr" x1="44" x2="448" y1="137.1" y2="137.1"/><text x="38" y="141.1" text-anchor="end">40</text><line class="gr" x1="44" x2="448" y1="95.4" y2="95.4"/><text x="38" y="99.4" text-anchor="end">50</text><line class="gr" x1="44" x2="448" y1="53.7" y2="53.7"/><text x="38" y="57.7" text-anchor="end">60</text><line class="gr" x1="44" x2="448" y1="12.0" y2="12.0"/><text x="38" y="16.0" text-anchor="end">70</text><text x="44.0" y="320" text-anchor="middle">9</text><text x="106.2" y="320" text-anchor="middle">15</text><text x="168.3" y="320" text-anchor="middle">21</text><text x="230.5" y="320" text-anchor="middle">27</text><text x="292.6" y="320" text-anchor="middle">33</text><text x="354.8" y="320" text-anchor="middle">39</text><text x="416.9" y="320" text-anchor="middle">45</text><line class="ax" x1="44" x2="448" y1="304" y2="304"/><line class="ax" x1="44" x2="44" y1="12" y2="304"/><text class="lab" x="246.0" y="344" text-anchor="middle">fuel economy (mpg)</text><text class="lab" transform="translate(12 158.0) rotate(-90)" text-anchor="middle">number of cars</text><rect class="bar" x="45.0" y="274.8" width="29.1" height="29.2" rx="2"/><rect class="bar" x="76.1" y="112.1" width="29.1" height="191.9" rx="2"/><rect class="bar" x="107.2" y="78.7" width="29.1" height="225.3" rx="2"/><rect class="bar" x="138.2" y="37.0" width="29.1" height="267.0" rx="2"/><rect class="bar" x="169.3" y="124.6" width="29.1" height="179.4" rx="2"/><rect class="bar" x="200.4" y="91.3" width="29.1" height="212.7" rx="2"/><rect class="bar" x="231.5" y="133.0" width="29.1" height="171.0" rx="2"/><rect class="bar" x="262.5" y="145.5" width="29.1" height="158.5" rx="2"/><rect class="bar" x="293.6" y="212.2" width="29.1" height="91.8" rx="2"/><rect class="bar" x="324.7" y="220.6" width="29.1" height="83.4" rx="2"/><rect class="bar" x="355.8" y="279.0" width="29.1" height="25.0" rx="2"/><rect class="bar" x="386.8" y="283.1" width="29.1" height="20.9" rx="2"/><rect class="bar" x="417.9" y="299.8" width="29.1" height="4.2" rx="2"/></svg><figcaption class="cap">Most cars fall between about 13 and 30 mpg, with a smaller group of really efficient ones.</figcaption></figure>
-      <figure class="fig"><div class="hmwrap"><table class="hm" aria-label="Correlation between numeric columns"><thead><tr><th></th><th>mpg</th><th>cyl</th><th>disp</th><th>hp</th><th>weight</th><th>accel</th><th>year</th></tr></thead><tbody><tr><th>mpg</th><td style="background:rgba(230,168,75,0.72)">1.00</td><td style="background:rgba(96,160,200,0.56)">-0.78</td><td style="background:rgba(96,160,200,0.58)">-0.80</td><td style="background:rgba(96,160,200,0.56)">-0.77</td><td style="background:rgba(96,160,200,0.60)">-0.83</td><td style="background:rgba(230,168,75,0.30)">0.42</td><td style="background:rgba(230,168,75,0.42)">0.58</td></tr><tr><th>cyl</th><td style="background:rgba(96,160,200,0.56)">-0.78</td><td style="background:rgba(230,168,75,0.72)">1.00</td><td style="background:rgba(230,168,75,0.68)">0.95</td><td style="background:rgba(230,168,75,0.61)">0.84</td><td style="background:rgba(230,168,75,0.65)">0.90</td><td style="background:rgba(96,160,200,0.36)">-0.51</td><td style="background:rgba(96,160,200,0.25)">-0.35</td></tr><tr><th>disp</th><td style="background:rgba(96,160,200,0.58)">-0.80</td><td style="background:rgba(230,168,75,0.68)">0.95</td><td style="background:rgba(230,168,75,0.72)">1.00</td><td style="background:rgba(230,168,75,0.64)">0.90</td><td style="background:rgba(230,168,75,0.67)">0.93</td><td style="background:rgba(96,160,200,0.39)">-0.54</td><td style="background:rgba(96,160,200,0.27)">-0.37</td></tr><tr><th>hp</th><td style="background:rgba(96,160,200,0.56)">-0.77</td><td style="background:rgba(230,168,75,0.61)">0.84</td><td style="background:rgba(230,168,75,0.64)">0.90</td><td style="background:rgba(230,168,75,0.72)">1.00</td><td style="background:rgba(230,168,75,0.62)">0.86</td><td style="background:rgba(96,160,200,0.49)">-0.69</td><td style="background:rgba(96,160,200,0.30)">-0.41</td></tr><tr><th>weight</th><td style="background:rgba(96,160,200,0.60)">-0.83</td><td style="background:rgba(230,168,75,0.65)">0.90</td><td style="background:rgba(230,168,75,0.67)">0.93</td><td style="background:rgba(230,168,75,0.62)">0.86</td><td style="background:rgba(230,168,75,0.72)">1.00</td><td style="background:rgba(96,160,200,0.30)">-0.42</td><td style="background:rgba(96,160,200,0.22)">-0.31</td></tr><tr><th>accel</th><td style="background:rgba(230,168,75,0.30)">0.42</td><td style="background:rgba(96,160,200,0.36)">-0.51</td><td style="background:rgba(96,160,200,0.39)">-0.54</td><td style="background:rgba(96,160,200,0.49)">-0.69</td><td style="background:rgba(96,160,200,0.30)">-0.42</td><td style="background:rgba(230,168,75,0.72)">1.00</td><td style="background:rgba(230,168,75,0.21)">0.29</td></tr><tr><th>year</th><td style="background:rgba(230,168,75,0.42)">0.58</td><td style="background:rgba(96,160,200,0.25)">-0.35</td><td style="background:rgba(96,160,200,0.27)">-0.37</td><td style="background:rgba(96,160,200,0.30)">-0.41</td><td style="background:rgba(96,160,200,0.22)">-0.31</td><td style="background:rgba(230,168,75,0.21)">0.29</td><td style="background:rgba(230,168,75,0.72)">1.00</td></tr></tbody></table></div><figcaption class="cap">Correlation between columns. Gold means they go up together and blue means one goes up as the other goes down. Weight has the strongest link to fuel economy, at -0.83.</figcaption></figure>
+      <figure class="fig"><div class="hmwrap"><table class="hm" aria-label="Correlation between numeric columns"><thead><tr><th></th><th>mpg</th><th>cyl</th><th>disp</th><th>hp</th><th>weight</th><th>accel</th><th>year</th></tr></thead><tbody><tr><th>mpg</th><td style="background:rgba(239,198,92,0.72)">1.00</td><td style="background:rgba(96,160,200,0.56)">-0.78</td><td style="background:rgba(96,160,200,0.58)">-0.80</td><td style="background:rgba(96,160,200,0.56)">-0.77</td><td style="background:rgba(96,160,200,0.60)">-0.83</td><td style="background:rgba(239,198,92,0.30)">0.42</td><td style="background:rgba(239,198,92,0.42)">0.58</td></tr><tr><th>cyl</th><td style="background:rgba(96,160,200,0.56)">-0.78</td><td style="background:rgba(239,198,92,0.72)">1.00</td><td style="background:rgba(239,198,92,0.68)">0.95</td><td style="background:rgba(239,198,92,0.61)">0.84</td><td style="background:rgba(239,198,92,0.65)">0.90</td><td style="background:rgba(96,160,200,0.36)">-0.51</td><td style="background:rgba(96,160,200,0.25)">-0.35</td></tr><tr><th>disp</th><td style="background:rgba(96,160,200,0.58)">-0.80</td><td style="background:rgba(239,198,92,0.68)">0.95</td><td style="background:rgba(239,198,92,0.72)">1.00</td><td style="background:rgba(239,198,92,0.64)">0.90</td><td style="background:rgba(239,198,92,0.67)">0.93</td><td style="background:rgba(96,160,200,0.39)">-0.54</td><td style="background:rgba(96,160,200,0.27)">-0.37</td></tr><tr><th>hp</th><td style="background:rgba(96,160,200,0.56)">-0.77</td><td style="background:rgba(239,198,92,0.61)">0.84</td><td style="background:rgba(239,198,92,0.64)">0.90</td><td style="background:rgba(239,198,92,0.72)">1.00</td><td style="background:rgba(239,198,92,0.62)">0.86</td><td style="background:rgba(96,160,200,0.49)">-0.69</td><td style="background:rgba(96,160,200,0.30)">-0.41</td></tr><tr><th>weight</th><td style="background:rgba(96,160,200,0.60)">-0.83</td><td style="background:rgba(239,198,92,0.65)">0.90</td><td style="background:rgba(239,198,92,0.67)">0.93</td><td style="background:rgba(239,198,92,0.62)">0.86</td><td style="background:rgba(239,198,92,0.72)">1.00</td><td style="background:rgba(96,160,200,0.30)">-0.42</td><td style="background:rgba(96,160,200,0.22)">-0.31</td></tr><tr><th>accel</th><td style="background:rgba(239,198,92,0.30)">0.42</td><td style="background:rgba(96,160,200,0.36)">-0.51</td><td style="background:rgba(96,160,200,0.39)">-0.54</td><td style="background:rgba(96,160,200,0.49)">-0.69</td><td style="background:rgba(96,160,200,0.30)">-0.42</td><td style="background:rgba(239,198,92,0.72)">1.00</td><td style="background:rgba(239,198,92,0.21)">0.29</td></tr><tr><th>year</th><td style="background:rgba(239,198,92,0.42)">0.58</td><td style="background:rgba(96,160,200,0.25)">-0.35</td><td style="background:rgba(96,160,200,0.27)">-0.37</td><td style="background:rgba(96,160,200,0.30)">-0.41</td><td style="background:rgba(96,160,200,0.22)">-0.31</td><td style="background:rgba(239,198,92,0.21)">0.29</td><td style="background:rgba(239,198,92,0.72)">1.00</td></tr></tbody></table></div><figcaption class="cap">Correlation between columns. Gold means they go up together and blue means one goes up as the other goes down. Weight has the strongest link to fuel economy, at -0.83.</figcaption></figure>
     </div>
 
     <h4>Finding clusters without using mpg</h4>
@@ -1364,26 +1370,26 @@
 (function () {
   var h1 = document.querySelector('.hero h1');
   if (!h1 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  /* rare, faint glints on the name, like the stars in the sky behind it */
   var spans = h1.querySelectorAll('span');
-  var fonts = ['"Bungee", Impact, "Arial Black", sans-serif', '"Archivo Black", "Arial Black", sans-serif', '"Rubik Mono One", Impact, sans-serif', '"Alfa Slab One", Georgia, serif'];
-  var cur = 0, busy = false;
-  var wants = ['400 1em "Bungee"', '400 1em "Archivo Black"', '400 1em "Rubik Mono One"', '400 1em "Alfa Slab One"'];
-  function setFont(i) { spans.forEach(function (sp) { sp.style.setProperty('font-family', fonts[i], 'important'); }); }
-  function glitch() {
-    if (busy || document.hidden) { schedule(); return; }
-    busy = true;
-    var target; do { target = Math.floor(Math.random() * fonts.length); } while (target === cur);
-    var steps = 10 + Math.floor(Math.random() * 6), n = 0;
-    h1.classList.add('glitch');
-    var t = setInterval(function () {
-      n++;
-      if (n >= steps) { clearInterval(t); setFont(target); cur = target; h1.classList.remove('glitch'); busy = false; schedule(); return; }
-      setFont(Math.floor(Math.random() * fonts.length));
-    }, 32);
+  function glint() {
+    if (!document.hidden) {
+      var sp = spans[Math.floor(Math.random() * spans.length)], r = sp.getBoundingClientRect(), hr = h1.getBoundingClientRect();
+      var s = document.createElement('i'), size = 9 + Math.random() * 6;
+      s.className = 'spk'; s.style.width = s.style.height = size + 'px';
+      s.style.left = (r.left - hr.left + r.width * (.05 + Math.random() * .9) - size / 2) + 'px';
+      s.style.top = (r.top - hr.top + r.height * (.08 + Math.random() * .84) - size / 2) + 'px';
+      h1.appendChild(s); setTimeout(function () { s.remove(); }, 2600);
+    }
+    setTimeout(glint, 3500 + Math.random() * 4500);
   }
-  function schedule() { setTimeout(glitch, 12000 + Math.random() * 3000); }
-  if (document.fonts && document.fonts.load) { Promise.all(wants.map(function (w) { return document.fonts.load(w, 'ZAIN KHAN'); })).catch(function () {}); }
-  schedule();
+  setTimeout(glint, 2500);
+  var o = h1.querySelector('.o');
+  if (o) {
+    var wrap = document.createElement('span'); wrap.className = 'o-wrap';
+    var fill = document.createElement('span'); fill.className = 'khfill'; fill.setAttribute('aria-hidden', 'true'); fill.textContent = o.textContent;
+    o.parentNode.insertBefore(wrap, o); wrap.appendChild(fill); wrap.appendChild(o);
+  }
 })();
 </script>
 
