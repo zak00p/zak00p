@@ -952,10 +952,13 @@
   footer .ai-note .ai-tip { color: #eef0ea !important; }
   footer .foot-l, footer .foot-c { color: rgba(140,160,178,.55) !important; text-decoration: none !important; border-bottom: 0 !important; font-size: .78rem; transition: color .2s; }
   footer .foot-c:hover, footer .foot-c:focus-visible { color: #efc65c !important; }
+  .skills h3 { border-bottom: 0 !important; padding-bottom: 0 !important; }
+  /* small screens: the letters are much thinner, so use a thinner outline to avoid a slit/bar inside the strokes */
+  @media (max-width: 760px) { .hero h1 .o { filter: url(#khOutlineSm) !important; } }
 </style>
 </head>
 <body id="top">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="khOutline" x="-2%" y="-5%" width="104%" height="110%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="1.9" result="inner"/><feComposite in="SourceGraphic" in2="inner" operator="out"/></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="khOutline" x="-2%" y="-5%" width="104%" height="110%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="1.9" result="inner"/><feComposite in="SourceGraphic" in2="inner" operator="out"/></filter><filter id="khOutlineSm" x="-2%" y="-5%" width="104%" height="110%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="0.7" result="inner"/><feComposite in="SourceGraphic" in2="inner" operator="out"/></filter></svg>
 
 <nav>
   <div class="wrap">
