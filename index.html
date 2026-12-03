@@ -986,6 +986,67 @@
     background-image: linear-gradient(var(--pc), var(--pc)), repeating-linear-gradient(135deg, #f7f6f1 0 7px, #d3283c 7px 14px) !important;
     background-origin: border-box !important; background-clip: padding-box, border-box !important; }
   html.xmas .icon-link { border-width: 3px !important; }
+  /* projects: one featured project, the rest as compact tiles */
+  .project-grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 1.25rem !important; }
+  .project-grid .project.summary { padding: 1.15rem 1.3rem 1.2rem !important; }
+  .project-grid .project.summary h3 { font-size: 1.12rem !important; margin: .5rem 0 .2rem !important; }
+  .project-grid .project.summary .meta { font-size: .76rem !important; margin: 0 0 .5rem !important; }
+  .project-grid .project.summary .blurb { font-size: .9rem !important; line-height: 1.5 !important; margin: 0 0 .8rem !important; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .project-grid .project.summary .more { padding: .35rem .8rem !important; font-size: .85rem !important; }
+  .project-grid .project.summary .cat-tag { font-size: .72rem !important; padding: .15rem .6rem !important; }
+  .project-grid .project.summary:not(.featured) { box-shadow: 5px 5px 0 #070d15 !important; }
+  .project-grid .project.summary:not(.featured):hover { box-shadow: 9px 9px 0 #070d15 !important; transform: translate(-3px, -3px); }
+  .project-grid .project.featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 2.4rem; align-content: start; padding: 1.7rem 2rem 1.8rem !important; }
+  .project-grid .project.featured > * { grid-column: 1; }
+  .project-grid .project.featured .cat-tag { justify-self: start; }
+  .project-grid .project.featured .more { justify-self: start; }
+  .project-grid .project.featured h3 { font-size: 2rem !important; margin: .7rem 0 .3rem !important; }
+  .project-grid .project.featured .meta { font-size: .85rem !important; }
+  .project-grid .project.featured .blurb { font-size: 1.02rem !important; -webkit-line-clamp: unset; display: block; margin-bottom: 1.1rem !important; }
+  .project-grid .project.featured .feat-stats { grid-column: 2; grid-row: 1 / span 5; align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 1.1rem; border-left: 1px solid rgba(238,240,234,.22); padding-left: 2rem; }
+  .feat-stats div { display: flex; align-items: baseline; gap: .9rem; }
+  .feat-stats b { font: 500 2.3rem/1 "Zilla Slab", Georgia, serif; color: #efc65c; min-width: 4.4rem; }
+  .feat-stats span { font-size: .88rem; line-height: 1.35; color: #b4c0cc; }
+  .project-grid .project.summary:not(.featured) .more { margin-top: .25rem !important; }
+  .project-grid .project.summary:nth-child(6) { align-self: start; }
+  .project-grid .project.summary:nth-child(6) .blurb { margin-bottom: 0 !important; }
+  .project-grid .project.summary:nth-child(5) { grid-column: span 2; }
+  .project-grid .project.summary:nth-child(5) .blurb { -webkit-line-clamp: 4; }
+  @media (max-width: 62rem) { .project-grid .project.summary:nth-child(5) { grid-column: span 1; } }
+  @media (max-width: 62rem) { .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+  @media (max-width: 40rem) {
+    .project-grid { grid-template-columns: 1fr !important; }
+    .project-grid .project.featured { display: block; padding: 1.3rem 1.3rem 1.4rem !important; }
+    .project-grid .project.featured h3 { font-size: 1.6rem !important; }
+    .project-grid .project.featured .feat-stats { border-left: 0; padding-left: 0; border-top: 1px solid rgba(238,240,234,.22); margin-top: 1.2rem; padding-top: 1.1rem; }
+  }
+  /* smaller tiles: four across, tighter inside, and a slim "more to come" strip */
+  .project-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 1rem !important; }
+  .project-grid .project.summary:not(.featured) { padding: .95rem 1.05rem 1rem !important; }
+  .project-grid .project.summary:not(.featured) h3 { font-size: 1rem !important; margin: .4rem 0 .15rem !important; }
+  .project-grid .project.summary:not(.featured) .meta { font-size: .7rem !important; margin: 0 0 .4rem !important; }
+  .project-grid .project.summary:not(.featured) .blurb { font-size: .83rem !important; line-height: 1.45 !important; -webkit-line-clamp: 4; margin: 0 0 .55rem !important; }
+  .project-grid .project.summary:not(.featured) .more { padding: .28rem .7rem !important; font-size: .8rem !important; }
+  .project-grid .project.summary:not(.featured) .cat-tag { font-size: .68rem !important; padding: .1rem .5rem !important; }
+  .project-grid .project.summary:nth-child(5) { grid-column: span 1 !important; }
+  .project-grid .project.summary:nth-child(5) .blurb { -webkit-line-clamp: 4; }
+  .project-grid .project.summary:nth-child(6) { grid-column: 1 / -1 !important; display: flex; align-items: center; gap: .9rem; padding: .6rem 1.1rem !important; box-shadow: 4px 4px 0 #070d15 !important; }
+  .project-grid .project.summary:nth-child(6) > * { margin: 0 !important; }
+  .project-grid .project.summary:nth-child(6) h3 { font-size: .95rem !important; }
+  .project-grid .project.summary:nth-child(6) .blurb { font-size: .83rem !important; display: block; }
+  @media (max-width: 70rem) { .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .project-grid .project.summary:nth-child(5) { grid-column: span 1 !important; } }
+  @media (max-width: 40rem) { .project-grid { grid-template-columns: 1fr !important; } .project-grid .project.summary:nth-child(6) { flex-wrap: wrap; gap: .3rem .8rem; } }
+  .project-grid .project.summary:nth-child(6) { flex-direction: row !important; justify-content: flex-start !important; text-align: left !important; flex-wrap: wrap; }
+  .project-grid .project.summary:nth-child(6) .blurb { margin: 0 !important; }
+  .project-grid .project.summary:nth-child(6) { justify-content: center !important; align-items: center !important; text-align: center !important; }
+  .project-grid .project.summary:nth-child(6) .cat-tag { align-self: center !important; position: static !important; transform: none !important; line-height: 1.3 !important; }
+  .project-grid .project.summary:nth-child(6) h3, .project-grid .project.summary:nth-child(6) .blurb { line-height: 1.3 !important; }
+  .project-grid .project.summary:nth-child(6) { flex-direction: column !important; flex-wrap: nowrap !important; justify-content: center !important; align-items: center !important; gap: .3rem !important; padding: .7rem 1.1rem .8rem !important; }
+  .project-grid .project.summary:nth-child(6) h3 { margin: 0 !important; }
+  .project-grid .project.summary:nth-child(6) { flex-direction: row !important; flex-wrap: nowrap !important; justify-content: center !important; align-items: center !important; gap: .9rem !important; padding: .6rem 1.1rem !important; }
+  .project-grid .project.summary:nth-child(6) > * { margin: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; line-height: 1.5 !important; display: block; }
+  .project-grid .project.summary:nth-child(6) .cat-tag { display: inline-flex !important; align-items: center; padding: .15rem .55rem !important; line-height: 1.3 !important; }
+  @media (max-width: 40rem) { .project-grid .project.summary:nth-child(6) { flex-wrap: wrap !important; gap: .3rem .8rem !important; } }
 </style>
 </head>
 <body id="top">
@@ -1042,12 +1103,17 @@
       <p class="reveal">Select a project to see the full breakdown.</p>
 
       <div class="project-grid">
-      <article class="project summary reveal" data-open="d-ml">
-        <span class="cat-tag">Machine Learning</span>
+      <article class="project summary featured reveal" data-open="d-ml">
+        <span class="cat-tag">Featured &middot; Machine Learning</span>
         <h3>Predicting Car Fuel Economy</h3>
         <p class="meta">Dataset: Auto MPG &nbsp;|&nbsp; Tools: Python, scikit-learn</p>
         <p class="blurb">Trained linear and polynomial regression models on 398 cars from the 1970s and 80s to predict miles per gallon. The polynomial model explained about 89% of the variation in fuel economy on cars it had never seen.</p>
         <button class="more" type="button" aria-haspopup="dialog">View details <span aria-hidden="true">&rarr;</span></button>
+        <div class="feat-stats" aria-label="Key results">
+          <div><b>89%</b><span>of fuel economy variation explained on unseen cars</span></div>
+          <div><b>398</b><span>cars from the 1970s and 80s</span></div>
+          <div><b>2</b><span>models compared: linear and polynomial</span></div>
+        </div>
       </article>
 
       <article class="project summary reveal" data-open="d-sql1">
