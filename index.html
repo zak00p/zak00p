@@ -1217,7 +1217,7 @@
 </main>
 
 <img class="flatirons" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAAoCAYAAACIGEKIAAAD6ElEQVR42u3dO25bMRCF4StBRpAqRbo03v+ysoDUKRIkqQwogqTLS3L40vdXNmyQnBly5vAhe9sAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADPx+ev7X15YlzMXAICieGuj4r8+Fy4AAIXfrt8JAABA8ScICAAAUPzZyVYCAAAUf3aylQAAgFcsFKsUkVd77Kf4/8+phWN//vh+4moAKxWJ2fNarWI4ix/u2fvqtenUU0ERBgBmLYot89fnr+9/a/YXuRMeMa8/srf1WEfbKJ9GOzbp4YQS+4gYoG9ir7UGj+aBFmv/eky97GyV02uLnBRba/TX+1qhxIbLaEZFKbUoe27bJQiA+e5yR7wbXsXGFBETMbaabY78dqDk1Ooyi6GzPN6IUOwAFP8VbPsYz3VuHKn4r/5I8Na+k5eR27JXG+iTTMR6nhPCEa//Su+JZ8/no572rsiFs/opX6y5u3QtZOdv5+qkeAZOHOZUQNIY81EU4h5z1fwIXI2PDR5pQ84GAUAIYIGdgtjXidWRl+Y8ChAAhIBCIv5iABAAUAwiE3Uve2ad3zOLATkFIAAwSZHpOQda/+EPglCRBkAAYPKiZ+5i27btz+9f2/nyxhETxCUlVuJJAEhUEDskxeUD8Rk7LimxEs9tvH8HfB2U6697TKZWbdW286O9vXZvf37v93vEoFU8U+xv3W9q7CLWyoixbj2mo/1FzqGV1tqK+SLSFyvm3fORwnWbCHMWWu5irplM98adY19Ood7r9944avqj54JNsS069nv9lcTvWX/RojEy+bWef8/6u+f/nFi2LCLRRWkvV6TmvtpjytnYPFpHJcI8dz3u9TW6OHg0/nPpDjlnobXa5eVOjNIC8qgYpE7smjaXJL6cyV66KHsviFyRVisBRYiEnCJY4wSk1g6+dsI9YlsN8b3Xdq4tR3NwquBtuR57Fc4WG8sZTnrOqQVtFIWfOrFzTyty+4xQzSkqOsXmnJOEiCRRcvRfknRriqJax5Q5orHVGqwljnJ2oSk+yL3GOyq8c+Z6xJgj8klUwcndVR+NR8ma7nGlVPu0PFfE3n5/jjyGikzCEQWpVBQcmcytVXANP5W8X2ghlFoJ2NoJJVLYRI+19MRihFOglLWbK3ZSc8TR64voopYyz3q8Davxhio1Z+fGMXfOpwrnmtdap09fvoV/CuB8eXvphzizcO+1bmpsH8U4KvavPqf2/P0slnsx623DCvEote1ee9efRmnht2djGD2GuePKyYHP2tibFyk+jcyhTQQA5i8sxgnIDXtrbpR12VMAzJLLCAAAAPwdAAAAQAAAAAACAAAAEAAAAGBi/gF/DBqy6qU8IQAAAABJRU5ErkJggg==" alt="" aria-hidden="true" width="512" height="40">
-<footer><div class="wrap foot"><span class="foot-l">&copy; 2026 Zain Khan</span><a class="foot-c" href="photography.html">Photography</a><span class="ai-note" tabindex="0" aria-describedby="ai-tip">AI Disclosure<span class="ai-tip" id="ai-tip" role="tooltip">Some visuals for this site were assisted with AI.</span></span></div><div class="wrap webring" aria-label="Web ring"><span>webring</span><a href="https://leastr.io/ring/zpashakhan.com/prev" rel="noopener">&larr; prev</a><a href="https://leastr.io/ring/zpashakhan.com/rand" rel="noopener">rand</a><a href="https://leastr.io/ring/zpashakhan.com/next" rel="noopener">next &rarr;</a></div></footer>
+<footer><div class="wrap foot"><span class="foot-l">&copy; 2026 Zain Khan</span><a class="foot-c" href="photography.html">Photography</a><span class="ai-note" tabindex="0" aria-describedby="ai-tip">AI Disclosure<span class="ai-tip" id="ai-tip" role="tooltip">Some visuals for this site were assisted with AI.</span></span></div><div class="wrap webring" aria-label="Webring"><span>webring</span><a href="https://leastr.io/ring/zpashakhan.com/prev" rel="noopener">&larr; prev</a><a href="https://leastr.io/ring/zpashakhan.com/rand" rel="noopener">rand</a><a href="https://leastr.io/ring/zpashakhan.com/next" rel="noopener">next &rarr;</a></div></footer>
 
 <dialog class="resume-win" id="d-resume" aria-label="Resume preview">
   <div class="editor">
@@ -1645,11 +1645,12 @@
     }
   }
   function draw(t) {
+    var ta = t * 1.35; /* aurora drift speed (sky effects keep t) */
     for (var j = 0; j < H; j++) for (var i = 0; i < W; i++) {
       var u = i / W, v = j / H;
       var dx = (u - mx) * asp, dy = v - my, glow = Math.exp(-(dx * dx + dy * dy) * 14);
       u += (mx - .5) * .07;
-      var f = Math.sin(u * 5 + t * .35 + Math.sin(v * 3 + t * .2) * 1.4) * .5 + Math.sin(u * 9 - t * .25 + v * 2) * .25;
+      var f = Math.sin(u * 5 + ta * .35 + Math.sin(v * 3 + ta * .2) * 1.4) * .5 + Math.sin(u * 9 - ta * .25 + v * 2) * .25;
       var g = (f + .75) / 1.5;
       g = g * (1 - v * .75) * .95 + .02 + glow * .16;
       var lv = Math.max(0, Math.min(.999, g)) * (pal.length - 1);
@@ -1658,11 +1659,11 @@
       var bi = Math.min(Math.floor(kq), pal.length - 2), fr = kq - bi, p0 = pal[bi], p1 = pal[bi + 1], o = (j * W + i) * 4;
       var R = p0[0] + (p1[0] - p0[0]) * fr, G = p0[1] + (p1[1] - p0[1]) * fr, Bl = p0[2] + (p1[2] - p0[2]) * fr;
       /* aurora curtains: emerald and mint ribbons with a faint violet fringe, brightest near the top */
-      var vf = Math.pow(1 - v, 1.6), c1 = .28 + .16 * Math.sin(t * .22 + v * 2.6) + .05 * Math.sin(t * .4 + v * 7), c2 = .68 + .13 * Math.sin(t * .18 + 1.7 + v * 2.2);
+      var vf = Math.pow(1 - v, 1.6), c1 = .28 + .16 * Math.sin(ta * .22 + v * 2.6) + .05 * Math.sin(ta * .4 + v * 7), c2 = .68 + .13 * Math.sin(ta * .18 + 1.7 + v * 2.2);
       var d1 = u - c1, d2 = u - c2, d3 = u - (c1 - .12), d4 = u - (c2 + .11);
       var ag = Math.floor((Math.exp(-d1 * d1 * 55) * .24 + Math.exp(-d2 * d2 * 42) * .18) * vf * 16 + th) / 16;
-      var av = Math.floor((Math.exp(-d3 * d3 * 60) * .17 + Math.exp(-d4 * d4 * 65) * .12) * Math.pow(1 - v, 2.1) * 16 + th) / 16;
-      R += (70 - R) * ag + (150 - R) * av; G += (220 - G) * ag + (82 - G) * av; Bl += (150 - Bl) * ag + (200 - Bl) * av;
+      var av = Math.floor((Math.exp(-d3 * d3 * 50) * .24 + Math.exp(-d4 * d4 * 55) * .17) * Math.pow(1 - v, 1.8) * 16 + th) / 16;
+      R += (70 - R) * ag + (98 - R) * av; G += (220 - G) * ag + (46 - G) * av; Bl += (150 - Bl) * ag + (146 - Bl) * av;
       img.data[o] = R; img.data[o + 1] = G; img.data[o + 2] = Bl;
       img.data[o + 3] = 255;
     }
