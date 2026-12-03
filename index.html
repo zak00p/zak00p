@@ -974,6 +974,18 @@
   .webring, .webring span, .webring a { color: rgba(140,160,178,.38) !important; transition: color .2s; }
   .webring:hover a, .webring a:focus-visible { color: rgba(180,192,204,.85) !important; }
   .webring a:hover { color: #efc65c !important; }
+  /* ===== CHRISTMAS EVE + DAY ONLY (html.xmas is added by script on Dec 24-25, or with ?xmas in the address) ===== */
+  html.xmas nav, html.xmas .project.summary, html.xmas .skills div, html.xmas .result, html.xmas .about-grid p, html.xmas .hero p.lead, html.xmas .icon-link, html.xmas .editor {
+    --pc: #172536; border: 4px solid transparent !important;
+    background-image: linear-gradient(var(--pc), var(--pc)), repeating-linear-gradient(135deg, #f7f6f1 0 7px, #d3283c 7px 14px) !important;
+    background-origin: border-box !important; background-clip: padding-box, border-box !important; }
+  html.xmas .fig, html.xmas .stat, html.xmas .output { --pc: #1c2d42; border: 3px solid transparent !important;
+    background-image: linear-gradient(var(--pc), var(--pc)), repeating-linear-gradient(135deg, #f7f6f1 0 6px, #d3283c 6px 12px) !important;
+    background-origin: border-box !important; background-clip: padding-box, border-box !important; }
+  html.xmas dialog.detail .project { --pc: #0f1a26; border: 4px solid transparent !important;
+    background-image: linear-gradient(var(--pc), var(--pc)), repeating-linear-gradient(135deg, #f7f6f1 0 7px, #d3283c 7px 14px) !important;
+    background-origin: border-box !important; background-clip: padding-box, border-box !important; }
+  html.xmas .icon-link { border-width: 3px !important; }
 </style>
 </head>
 <body id="top">
@@ -1452,9 +1464,11 @@
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
   for (var si = 0; si < 150; si++) { var sy = Math.pow(rnd(), 1.5) * H * .82; stars.push({ x: Math.floor(rnd() * W), y: Math.floor(sy), b: .22 + rnd() * .38, p: rnd() * 6.28, s: .6 + rnd() * 1.4, w: rnd() < .12 }); }
   function drawSky(t) {
+    var xm = document.documentElement.classList.contains('xmas');
     for (var q = 0; q < stars.length; q++) {
-      var st = stars[q], tw = .55 + .45 * Math.sin(t * st.s * 2.2 + st.p), a = st.b * tw * (1 - st.y / H * .6);
-      x.fillStyle = 'rgba(' + (st.w ? '255,236,200' : '225,240,255') + ',' + a.toFixed(3) + ')';
+      var st = stars[q], tw = .55 + .45 * Math.sin(t * st.s * 2.2 + st.p), a = st.b * tw * (1 - st.y / H * .6), col = st.w ? '255,236,200' : '225,240,255';
+      if (xm && q % 3 < 2) { col = q % 3 === 0 ? '255,86,86' : '86,240,130'; tw = .3 + .7 * Math.abs(Math.sin(t * st.s * 3 + st.p)); a = Math.min(.95, st.b * 2.1 * tw * (1 - st.y / H * .45)); }
+      x.fillStyle = 'rgba(' + col + ',' + a.toFixed(3) + ')';
       x.fillRect(st.x, st.y, 1, 1);
     }
     if (t > nextShoot) {
@@ -1510,6 +1524,14 @@
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
+})();
+</script>
+<script>
+(function () {
+  var d = new Date(), FORCE = /[?&]xmas(=1|&|$)/.test(location.search);
+  var on = FORCE || (d.getMonth() === 11 && (d.getDate() === 24 || d.getDate() === 25));
+  if (!on) return;
+  document.documentElement.classList.add('xmas');
 })();
 </script>
 </body>
