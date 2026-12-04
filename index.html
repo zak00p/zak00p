@@ -1196,6 +1196,20 @@
   .resume-btn { padding: 0; width: 2.4rem; height: 2.4rem; justify-content: center; gap: 0; }
   .resume-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .resume-btn svg { width: 1.15rem; height: 1.15rem; }
+
+  /* buttons in the constellation style: gold hairline, gold text, corner nodes */
+  main .project.summary .more, .project-grid .project.summary:not(.featured) .more, dialog.detail .run, dialog.detail a.run, main .run {
+    background: linear-gradient(#efc65c,#efc65c) left 0 top 0/4px 4px no-repeat, linear-gradient(#efc65c,#efc65c) right 0 bottom 0/4px 4px no-repeat, rgba(8,19,31,.5) !important; background-origin: border-box !important; background-clip: border-box !important;
+    color: #efc65c !important; border: 1px solid rgba(239,198,92,.45) !important; border-radius: 3px !important; box-shadow: none !important;
+    font: 500 .88rem "Zilla Slab", Georgia, serif !important; letter-spacing: .015em !important; text-transform: none !important; text-shadow: none !important;
+    padding: .38rem .85rem !important; transition: border-color .3s, color .3s, transform .3s !important; transform: none !important;
+  }
+  main .project.summary .more:hover, .project-grid .project.summary:not(.featured) .more:hover, dialog.detail .run:hover, dialog.detail a.run:hover, main .run:hover, main .project.summary:hover .more, main .project.summary .more:focus-visible, .project-grid .project.summary:not(.featured) .more:focus-visible, dialog.detail .run:focus-visible, dialog.detail a.run:focus-visible, main .run:focus-visible {
+    border-color: rgba(239,198,92,.9) !important; color: #f6e3a8 !important; box-shadow: none !important; transform: none !important;
+  }
+  dialog.detail .run::before { border-left-color: #efc65c !important; }
+  .more span { display: inline-block; transition: transform .25s; }
+  html.xmas main .project.summary .more, html.xmas .project-grid .project.summary:not(.featured) .more, html.xmas dialog.detail .run, html.xmas dialog.detail a.run, html.xmas main .run { background: linear-gradient(#ff5656,#ff5656) left 0 top 0/4px 4px no-repeat, linear-gradient(#56f082,#56f082) right 0 bottom 0/4px 4px no-repeat, rgba(8,19,31,.5) !important; background-origin: border-box !important; border: 1px solid transparent !important; border-image: repeating-linear-gradient(135deg,#f7f6f1 0 4px,#d3283c 4px 8px) 1 !important; color: #f4f1e8 !important; }
 </style>
 </head>
 <body id="top">
