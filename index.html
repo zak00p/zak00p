@@ -1210,6 +1210,16 @@
   dialog.detail .run::before { border-left-color: #efc65c !important; }
   .more span { display: inline-block; transition: transform .25s; }
   html.xmas main .project.summary .more, html.xmas .project-grid .project.summary:not(.featured) .more, html.xmas dialog.detail .run, html.xmas dialog.detail a.run, html.xmas main .run { background: linear-gradient(#ff5656,#ff5656) left 0 top 0/4px 4px no-repeat, linear-gradient(#56f082,#56f082) right 0 bottom 0/4px 4px no-repeat, rgba(8,19,31,.5) !important; background-origin: border-box !important; border: 1px solid transparent !important; border-image: repeating-linear-gradient(135deg,#f7f6f1 0 4px,#d3283c 4px 8px) 1 !important; color: #f4f1e8 !important; }
+
+  /* category tags: outlined labels with a small gold node instead of filled pills */
+  .cat-tag, main .project.summary .cat-tag, .project-grid .project.summary:not(.featured) .cat-tag, dialog.detail .cat-tag, .project-grid .project.summary:nth-child(6) .cat-tag {
+    display: inline-flex !important; align-items: center; gap: .5rem; background: none !important; color: #efc65c !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+    padding: 0 !important; font: 400 .72rem "IBM Plex Mono", ui-monospace, Menlo, monospace !important; letter-spacing: .04em !important; text-transform: none !important;
+  }
+  .cat-tag::before { content: ""; flex: none; width: 5px; height: 5px; background: #efc65c; box-shadow: 0 0 7px 1px rgba(239,198,92,.35); }
+  html.xmas .cat-tag { color: #f4f1e8 !important; }
+  html.xmas .cat-tag::before { background: #ff5656; box-shadow: 0 0 7px 1px rgba(255,86,86,.35); }
+  main .project.summary.featured .cat-tag, .project-grid .project.summary.featured .cat-tag { padding: 0 !important; margin-left: 0 !important; }
 </style>
 </head>
 <body id="top">
