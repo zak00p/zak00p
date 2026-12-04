@@ -1071,6 +1071,119 @@
   dialog.resume-win .bar > i:nth-of-type(1) { background: #febc2e !important; }
   dialog.resume-win .bar > i:nth-of-type(2) { background: #28c840 !important; }
   dialog.resume-win .bar > span:not(.rw-dl) { color: #a9b8c6 !important; opacity: 1 !important; font: 400 .85rem "IBM Plex Mono", monospace; }
+
+  /* hero SQL as a constellation: each line of the query is a star, joined by thin lines */
+  .sqlstars { position: relative; margin-top: 1.4rem; padding: .4rem 0 1.2rem; max-width: 100%; }
+  .sqlstars #typed { padding: 0 !important; min-height: 9rem !important; overflow: visible !important; background: none !important; border: 0 !important; box-shadow: none !important; font: 400 1.05rem/1 "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace !important; color: #b9c8d6 !important; text-shadow: 0 1px 8px rgba(5,12,22,.75); }
+  .sqlstars .ln { position: relative; display: block; height: 2.9rem; line-height: 2.9rem; padding-left: calc(2.2rem + var(--dx) * 1ch); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .sqlstars .ln .st { position: absolute; left: calc(.9rem + var(--dx) * 1ch); top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; background: rgba(226,238,250,.75); box-shadow: 0 0 6px 1px rgba(180,215,240,.22); opacity: 0; transform: scale(.4); transition: opacity .5s, transform .5s; }
+  .sqlstars .ln .st.on { opacity: 1; transform: none; animation: sTw 5s ease-in-out infinite .6s; }
+  .sqlstars .ln .st.gold { background: rgba(239,198,92,.8); box-shadow: 0 0 7px 1px rgba(239,198,92,.28); }
+  @keyframes sTw { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
+  .sqlstars .kw { color: #d9b657 !important; font-weight: 400; }
+  .sqlstars .str { color: #d8c78f !important; }
+  .sqlstars .cursor { background: #efc65c !important; }
+  .sqlstars.done .cursor { animation: blink 1s steps(1) infinite; }
+  .sqlstars .sl { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .sqlstars .sl path { fill: none; stroke: rgba(190,214,232,.17); stroke-width: 1px; stroke-dasharray: 3000; stroke-dashoffset: 3000; }
+  .sqlstars .sl path.on { animation: sDraw .7s ease forwards; }
+  @keyframes sDraw { to { stroke-dashoffset: 0; } }
+  .sqlstars .ds { position: absolute; width: 2px; height: 2px; background: rgba(230,242,255,.4); box-shadow: 0 0 4px rgba(190,214,232,.25); animation: sTw 4s ease-in-out infinite; }
+  .sqlstars .ds:nth-of-type(2n) { animation-delay: 1.3s; } .sqlstars .ds:nth-of-type(3n) { animation-delay: 2.4s; }
+  @media (prefers-reduced-motion: reduce) { .sqlstars .st, .sqlstars .ds { animation: none !important; transition: none !important; } .sqlstars .sl path { animation: none !important; stroke-dashoffset: 0 !important; } }
+  @media (max-width: 760px) {
+    .sqlstars #typed { font-size: .86rem !important; }
+    .sqlstars .ln { height: 2.4rem; line-height: 2.4rem; padding-left: calc(1.8rem + var(--dx) * .5ch); }
+    .sqlstars .ln .st { left: calc(.7rem + var(--dx) * .5ch); }
+  }
+
+  /* ===== constellation theme across the page (experiment) ===== */
+  main .project.summary, main .skills > div, main .about-grid p, header .hero p.lead, header p.lead, main .editor.profile-win, #contact .icon-link {
+    background: linear-gradient(rgba(226,238,250,.8),rgba(226,238,250,.8)) left 0 top 0/5px 5px no-repeat, linear-gradient(rgba(226,238,250,.8),rgba(226,238,250,.8)) right 0 bottom 0/5px 5px no-repeat, rgba(8,19,31,.58) !important; background-origin: border-box !important; background-clip: border-box !important;
+    border: 1px solid rgba(190,214,232,.2) !important; border-radius: 3px !important; box-shadow: none !important; outline: 0 !important;
+    -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); transition: border-color .3s, background .3s !important;
+  }
+  main .project.summary:hover, main .skills > div:hover, #contact .icon-link:hover {
+    background: linear-gradient(#efc65c,#efc65c) left 0 top 0/5px 5px no-repeat, linear-gradient(#efc65c,#efc65c) right 0 bottom 0/5px 5px no-repeat, rgba(8,19,31,.58) !important; background-origin: border-box !important; background-clip: border-box !important;
+    border-color: rgba(239,198,92,.5) !important; transform: none !important; box-shadow: none !important;
+  }
+  main .editor.profile-win { overflow: hidden; }
+  main .project.summary.featured { border-color: rgba(239,198,92,.28) !important; }
+  .project-grid .project.summary:nth-child(6) { box-shadow: none !important; }
+  /* headings get a star and a faint trailing line */
+  main section .wrap > h2, #contact .wrap > h2 { display: flex !important; align-items: center; gap: 1rem; }
+  main section .wrap > h2::before, #contact .wrap > h2::before { content: "" !important; display: block !important; position: static !important; inset: auto !important; transform: none !important; order: -1; flex: none; width: 6px; height: 6px; margin-top: .1em; background: #efc65c; box-shadow: 0 0 9px 2px rgba(239,198,92,.35); }
+  main section .wrap > h2::after, #contact .wrap > h2::after { content: ""; display: block; flex: 1; height: 1px; margin-top: .1em; background: linear-gradient(90deg, rgba(190,214,232,.22), rgba(190,214,232,0)); }
+  .skills h3 { display: flex; align-items: center; gap: .6rem; }
+  .skills h3::before { content: ""; flex: none; width: 4px; height: 4px; background: rgba(239,198,92,.85); box-shadow: 0 0 6px 1px rgba(239,198,92,.3); }
+
+  /* ===== constellation styling for project details + resume window ===== */
+  dialog.detail::backdrop, dialog.resume-win::backdrop { background: rgba(3,9,16,.72) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  dialog.detail, dialog.detail .project, dialog.resume-win .editor { border-radius: 3px !important; }
+  dialog.detail .project, dialog.resume-win .editor {
+    background: linear-gradient(#e2eefa,#e2eefa) left 0 top 0/5px 5px no-repeat, linear-gradient(#e2eefa,#e2eefa) right 0 bottom 0/5px 5px no-repeat, rgba(8,18,30,.96) !important; background-origin: border-box !important; background-clip: border-box !important;
+    border: 1px solid rgba(190,214,232,.24) !important; box-shadow: 0 0 60px rgba(0,0,0,.45) !important;
+  }
+  dialog.detail h4 { display: flex !important; align-items: center; gap: .8rem; border-top: 0 !important; padding-top: 0 !important; margin-top: 2rem !important; font: 400 1.3rem/1.2 "Zilla Slab", Georgia, serif !important; text-transform: none !important; letter-spacing: 0 !important; color: #eef0ea !important; }
+  dialog.detail h4::before { content: ""; flex: none; width: 5px; height: 5px; background: #efc65c; box-shadow: 0 0 8px 2px rgba(239,198,92,.3); }
+  dialog.detail h4::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(190,214,232,.22), rgba(190,214,232,0)); }
+  dialog.detail .stat, dialog.detail .fig, dialog.detail .output, dialog.detail .r2, dialog.detail .r2row, dialog.detail pre {
+    background: rgba(255,255,255,.025) !important; border: 1px solid rgba(190,214,232,.18) !important; border-radius: 3px !important; box-shadow: none !important;
+  }
+  dialog.detail .r2row { border: 0 !important; background: none !important; }
+  dialog.detail .stat b { color: #efc65c !important; font-weight: 400 !important; }
+  dialog.detail .detail-close { width: 2rem; height: 2rem; border-radius: 3px !important; background: transparent !important; border: 1px solid rgba(190,214,232,.3) !important; color: #cfe0ee !important; box-shadow: none !important; }
+  dialog.detail .detail-close:hover { color: #efc65c !important; border-color: rgba(239,198,92,.6) !important; transform: none !important; }
+  /* resume window: hairline bar, nodes instead of traffic lights */
+  dialog.resume-win .bar { background: transparent !important; border-bottom: 1px solid rgba(190,214,232,.18); }
+  dialog.resume-win .bar i, dialog.resume-win .rw-close i { width: 6px !important; height: 6px !important; border-radius: 0 !important; background: rgba(226,238,250,.45) !important; box-shadow: 0 0 6px rgba(190,214,232,.3); }
+  dialog.resume-win .rw-close i { background: #efc65c !important; box-shadow: 0 0 8px 1px rgba(239,198,92,.4); }
+  dialog.resume-win .bar > i:nth-of-type(1), dialog.resume-win .bar > i:nth-of-type(2) { background: rgba(226,238,250,.45) !important; }
+  dialog.resume-win .rw-close { padding: 8px; margin: -8px -2px -8px -8px; border-radius: 3px !important; }
+  dialog.resume-win .bar { gap: .7rem !important; }
+  dialog.resume-win .rw-body { background: #0a1520; }
+  dialog.detail .detail-close:focus-visible, dialog.resume-win .rw-close:focus-visible { outline: 1px solid rgba(239,198,92,.8) !important; outline-offset: 3px; }
+  dialog.detail .detail-close:focus:not(:focus-visible) { outline: 0; }
+  dialog.detail .track { border: 1px solid rgba(190,214,232,.28) !important; background: transparent !important; border-radius: 2px !important; box-shadow: none !important; }
+  dialog.detail .track i { border-radius: 0 !important; box-shadow: none !important; }
+  dialog.resume-win .bar > i, dialog.resume-win .bar > i:nth-of-type(1), dialog.resume-win .bar > i:nth-of-type(2) { background: rgba(226,238,250,.5) !important; width: 6px !important; height: 6px !important; border-radius: 0 !important; }
+  dialog.resume-win .bar .rw-close i { background: #efc65c !important; width: 6px !important; height: 6px !important; border-radius: 0 !important; opacity: 1 !important; }
+  dialog.resume-win .bar i { border: 0 !important; padding: 0 !important; outline: 0 !important; box-sizing: content-box !important; min-width: 0 !important; }
+  /* zain.jpg window bar */
+  main .profile-win .bar { background: rgba(8,19,31,.85) !important; border-bottom: 1px solid rgba(190,214,232,.18) !important; gap: .7rem !important; padding: .7rem 1rem !important; }
+  main .profile-win .bar i { width: 6px !important; height: 6px !important; border-radius: 0 !important; border: 0 !important; background: rgba(226,238,250,.5) !important; box-shadow: 0 0 6px rgba(190,214,232,.3) !important; opacity: 1 !important; }
+  main .profile-win .bar i:nth-of-type(1) { background: #efc65c !important; box-shadow: 0 0 8px 1px rgba(239,198,92,.4) !important; }
+  main .profile-win .bar span { color: #a9b8c6 !important; margin-left: .3rem !important; font: 400 .85rem "IBM Plex Mono", ui-monospace, monospace !important; }
+  /* hover: no extra shading, only the gold outline and nodes */
+  .project-grid .project.summary, .project-grid .project.summary:not(.featured), .project-grid .project.summary:nth-child(6), .project-grid .project.summary:hover { box-shadow: none !important; }
+  main .project.summary:hover, main .skills > div:hover, #contact .icon-link:hover { filter: none !important; }
+  main #projects .project-grid .project.summary, main #projects .project-grid .project.summary:hover, main #skills .skills > div:hover { box-shadow: none !important; transform: none !important; }
+  /* nav + AI disclosure popup in the constellation style */
+  nav { background: linear-gradient(#e2eefa,#e2eefa) left 0 top 0/5px 5px no-repeat, linear-gradient(#e2eefa,#e2eefa) right 0 bottom 0/5px 5px no-repeat, rgba(8,18,30,.94) !important; background-origin: border-box !important; background-clip: border-box !important; border: 1px solid rgba(190,214,232,.24) !important; border-radius: 3px !important; box-shadow: none !important; }
+  nav a.brand strong::before { content: none !important; display: none !important; }
+  nav a.brand strong { text-transform: none !important; font: 400 1.15rem "Zilla Slab", Georgia, serif !important; letter-spacing: .01em !important; }
+  nav ul a { color: #cfdbe6 !important; transition: color .2s; }
+  nav ul a:hover, nav ul a:focus-visible { color: #efc65c !important; }
+  .ai-tip { background: linear-gradient(#e2eefa,#e2eefa) left 0 top 0/5px 5px no-repeat, linear-gradient(#e2eefa,#e2eefa) right 0 bottom 0/5px 5px no-repeat, rgba(8,18,30,.97) !important; background-origin: border-box !important; background-clip: border-box !important; border: 1px solid rgba(190,214,232,.24) !important; border-radius: 3px !important; box-shadow: 0 0 30px rgba(0,0,0,.4) !important; color: #c6d3df !important; }
+  /* nav links: text just turns gold on hover */
+  nav ul a, nav ul a:hover, nav ul a:focus-visible, nav ul a:active { background: none !important; background-image: none !important; border-color: transparent !important; box-shadow: none !important; transform: none !important; }
+  nav ul a:hover, nav ul a:focus-visible { color: #efc65c !important; }
+  /* very subtle float on hover (uses the independent `translate` property so older transform rules can't cancel it) */
+  main #projects .project-grid .project.summary, main #skills .skills > div, #contact .icon-link { transition: translate .45s cubic-bezier(.2,.8,.2,1), border-color .3s, background .3s !important; }
+  main #projects .project-grid .project.summary:hover, main #skills .skills > div:hover, #contact .icon-link:hover { translate: 0 -4px; animation: tileFloat 3.6s ease-in-out .45s infinite; }
+  @keyframes tileFloat { 0%, 100% { translate: 0 -4px; } 50% { translate: 0 -6px; } }
+  @media (prefers-reduced-motion: reduce) { main #projects .project-grid .project.summary:hover, main #skills .skills > div:hover, #contact .icon-link:hover { animation: none; translate: none; } }
+  #contact .icon-link:hover, #contact .icon-link:focus-visible { color: #efc65c !important; box-shadow: none !important; }
+  #contact .icon-link:hover svg, #contact .icon-link:focus-visible svg { color: #efc65c !important; }
+
+  /* Christmas, constellation edition: candy-cane hairline outlines with red + green corner nodes */
+  html.xmas main .project.summary, html.xmas main .skills > div, html.xmas main .about-grid p, html.xmas header p.lead, html.xmas #contact .icon-link, html.xmas main .editor.profile-win { background: linear-gradient(#ff5656,#ff5656) left 0 top 0/5px 5px no-repeat, linear-gradient(#56f082,#56f082) right 0 bottom 0/5px 5px no-repeat, rgba(8,19,31,.58) !important; background-origin: border-box !important; background-clip: border-box !important; border: 1px solid transparent !important; border-image: repeating-linear-gradient(135deg,#f7f6f1 0 4px,#d3283c 4px 8px) 1 !important; box-shadow: none !important; }
+  html.xmas nav, html.xmas .ai-tip, html.xmas dialog.detail .project, html.xmas dialog.resume-win .editor { background: linear-gradient(#ff5656,#ff5656) left 0 top 0/5px 5px no-repeat, linear-gradient(#56f082,#56f082) right 0 bottom 0/5px 5px no-repeat, rgba(8,18,30,.96) !important; background-origin: border-box !important; background-clip: border-box !important; border: 1px solid transparent !important; border-image: repeating-linear-gradient(135deg,#f7f6f1 0 4px,#d3283c 4px 8px) 1 !important; box-shadow: none !important; }
+  html.xmas main .project.summary.featured { border-image: repeating-linear-gradient(135deg,#f7f6f1 0 4px,#d3283c 4px 8px) 1 !important; }
+  html.xmas main #projects .project-grid .project.summary:hover, html.xmas main #skills .skills > div:hover, html.xmas #contact .icon-link:hover { box-shadow: none !important; }
+  html.xmas main section .wrap > h2::before, html.xmas #contact .wrap > h2::before, html.xmas dialog.detail h4::before, html.xmas .skills h3::before { background: #ff5656; box-shadow: 0 0 9px 2px rgba(255,86,86,.35); }
+  html.xmas main section .wrap > h2::after, html.xmas #contact .wrap > h2::after, html.xmas dialog.detail h4::after { background: linear-gradient(90deg, rgba(255,86,86,.4), rgba(86,240,130,.3), rgba(86,240,130,0)); }
+  html.xmas dialog.resume-win .rw-close i { background: #ff5656 !important; box-shadow: 0 0 8px 1px rgba(255,86,86,.4); }
 </style>
 </head>
 <body id="top">
@@ -1094,15 +1207,10 @@
     <div class="wrap">
     <h1 aria-label="Zain Khan"><span>Zain</span> <span class="o">Khan</span></h1>
     <p class="lead">Information Science &amp; Computer Science Student at CU Boulder.</p>
-    <div class="editor">
-      <div class="bar"><i></i><i></i><i></i><span>portfolio.sql</span></div>
-      <pre id="typed" aria-label="SELECT name, role, location FROM me WHERE status = 'open to opportunities';"></pre>
-    </div>
-    <div class="result" id="heroResult">
-      <table>
-        <thead><tr><th>name</th><th>role</th><th>location</th></tr></thead>
-        <tbody><tr><td>Zain Khan</td><td>Information Science &amp; Computer Science Student</td><td>Boulder</td></tr></tbody>
-      </table>
+    <div class="sqlstars" id="sqlstars">
+      <svg class="sl" aria-hidden="true"><path/><path/></svg>
+      <div id="typed" aria-label="SELECT name, role, location FROM me WHERE status = 'open to opportunities';"></div>
+      <span class="ds" style="left:46%;top:6%"></span><span class="ds" style="left:78%;top:18%"></span><span class="ds" style="left:64%;top:78%"></span><span class="ds" style="left:92%;top:60%"></span><span class="ds" style="left:30%;top:92%"></span>
     </div>
   </div>
 </header>
@@ -1407,37 +1515,61 @@
   // 1. Hero query types itself out, then the result table slides in
   var lines = [
     [['kw', 'SELECT'], ['', ' name, role, location']],
-    [['kw', 'FROM'], ['', '   me']],
-    [['kw', 'WHERE'], ['', '  status = '], ['str', "'open to opportunities'"], ['', ';']]
+    [['kw', 'FROM'], ['', ' me']],
+    [['kw', 'WHERE'], ['', ' status = '], ['str', "'open to opportunities'"], ['', ';']]
   ];
   async function typeHero() {
     var out = document.getElementById('typed');
-    // If this ever runs twice, only the newest run is allowed to keep typing
+    if (!out) return;
+    var box = document.getElementById('sqlstars'), paths = box.querySelectorAll('.sl path');
     var token = window.__heroRun = (window.__heroRun || 0) + 1;
     out.textContent = '';
     var cur = document.createElement('span');
     cur.className = 'cursor';
-    out.appendChild(cur);
+    var stars = [];
+    function center(el) {
+      var r = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+      return [r.left - b.left + r.width / 2, r.top - b.top + r.height / 2];
+    }
+    function link(n) {
+      if (n < 1) return;
+      var p = center(stars[n - 1]), q = center(stars[n]);
+      paths[n - 1].setAttribute('d', 'M' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ' L' + q[0].toFixed(1) + ' ' + q[1].toFixed(1));
+    }
+    window.__sqlRelink = function () { for (var n = 1; n < stars.length; n++) link(n); };
     await sleep(500);
     if (window.__heroRun !== token) return;
     for (var l = 0; l < lines.length; l++) {
+      var ln = document.createElement('div');
+      ln.className = 'ln';
+      ln.style.setProperty('--dx', [0, 5.5, 1.5][l]);
+      var st = document.createElement('i');
+      st.className = 'st' + (l === lines.length - 1 ? ' gold' : '');
+      ln.appendChild(st);
+      var txt = document.createElement('span');
+      txt.className = 'tx';
+      ln.appendChild(txt);
+      out.appendChild(ln);
+      stars.push(st);
+      st.classList.add('on');
+      if (l > 0) { link(l); paths[l - 1].classList.add('on'); }
+      txt.appendChild(cur);
       for (var s = 0; s < lines[l].length; s++) {
         var seg = lines[l][s];
         var el = document.createElement('span');
         el.className = seg[0];
-        out.insertBefore(el, cur);
+        txt.insertBefore(el, cur);
         for (var c = 0; c < seg[1].length; c++) {
           el.textContent += seg[1][c];
           await sleep(35);
           if (window.__heroRun !== token) return;
         }
       }
-      if (l < lines.length - 1) out.insertBefore(document.createTextNode('\n'), cur);
     }
-    await sleep(350);
-    document.getElementById('heroResult').classList.add('show');
+    box.classList.add('done');
   }
   typeHero();
+  window.addEventListener('resize', function () { if (window.__sqlRelink) window.__sqlRelink(); });
 
   // 2. "Run query" buttons reveal result rows one by one
   document.querySelectorAll('.run').forEach(function (btn) {
