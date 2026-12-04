@@ -1220,6 +1220,38 @@
   html.xmas .cat-tag { color: #f4f1e8 !important; }
   html.xmas .cat-tag::before { background: #ff5656; box-shadow: 0 0 7px 1px rgba(255,86,86,.35); }
   main .project.summary.featured .cat-tag, .project-grid .project.summary.featured .cat-tag { padding: 0 !important; margin-left: 0 !important; }
+
+  /* page-to-page navigation: every section is a page with a down chevron */
+  header.hero, main > section:not(#contact):not(#skills) { position: relative; min-height: 100vh; min-height: 100svh; box-sizing: border-box; }
+  header.hero { min-height: calc(100vh - var(--navh, 65px)); min-height: calc(100svh - var(--navh, 65px)); }
+  main > section:not(#contact):not(#skills) { display: flex; flex-direction: column; justify-content: center; }
+  main > section:not(#contact):not(#skills) > .wrap { width: 100%; }
+  header.hero, main > section:not(#contact):not(#skills) { padding-bottom: 6rem !important; }
+  main > section#skills { padding-bottom: 1.5rem !important; position: relative; padding-top: calc(7rem + var(--sk-extra, 0px)) !important; }
+  .pg-down { position: absolute; left: 50%; bottom: 1.4rem; translate: -50% 0; width: 3rem; height: 3rem; display: grid; place-items: center; padding: 0; background: none; border: 0; cursor: pointer; color: rgba(190,214,232,.5); transition: color .3s; z-index: 2; }
+  .pg-down svg { width: 1.7rem; height: 1.7rem; animation: pgBob 3.2s ease-in-out infinite; }
+  .pg-down:hover, .pg-down:focus-visible { color: #efc65c; }
+  .pg-down:focus-visible { outline: 1px solid rgba(239,198,92,.7); outline-offset: 2px; border-radius: 3px; }
+  @keyframes pgBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+  html.xmas .pg-down:hover { color: #ff7a7a; }
+  @media (prefers-reduced-motion: reduce) { .pg-down svg { animation: none; } }
+  @media (pointer: coarse) { html { scroll-snap-type: y proximity; } header.hero, main > section { scroll-snap-align: start; } }
+  /* projects page: slightly tighter so the page fits closer to one screen */
+  main > section#projects { padding: 5rem 0 4.5rem !important; }
+  main > section#projects > .wrap > h2 { margin-bottom: 1.6rem !important; padding-top: 0 !important; font-size: clamp(2.4rem, 6vw, 4.6rem) !important; }
+  .pg-up { position: absolute; left: 50%; top: calc(var(--navh, 65px) + .2rem); translate: -50% 0; width: 3rem; height: 3rem; display: grid; place-items: center; padding: 0; background: none; border: 0; cursor: pointer; color: rgba(190,214,232,.5); transition: color .3s; z-index: 2; }
+  .pg-up svg { width: 1.7rem; height: 1.7rem; animation: pgBobUp 3.2s ease-in-out infinite; }
+  .pg-up:hover, .pg-up:focus-visible { color: #efc65c; }
+  .pg-up:focus-visible { outline: 1px solid rgba(239,198,92,.7); outline-offset: 2px; border-radius: 3px; }
+  #skills .pg-up { top: calc(var(--navh, 65px) + 2.4rem); }
+  @media (max-width: 760px) {
+    main > section#about, main > section#projects, main > section#skills { padding-top: calc(var(--navh, 100px) + 3.2rem) !important; }
+    #skills .pg-up { top: calc(var(--navh, 100px) + .2rem); }
+    .pg-down { bottom: .8rem; }
+  }
+  @keyframes pgBobUp { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  html.xmas .pg-up:hover { color: #ff7a7a; }
+  @media (prefers-reduced-motion: reduce) { .pg-up svg { animation: none; } }
 </style>
 </head>
 <body id="top">
@@ -1907,6 +1939,94 @@
   var on = FORCE || (d.getMonth() === 11 && (d.getDate() === 24 || d.getDate() === 25));
   if (!on) return;
   document.documentElement.classList.add('xmas');
+})();
+</script>
+<script>
+/* page navigation: down chevrons + one-page-at-a-time scrolling on desktop */
+(function () {
+  var pages = [document.querySelector('header.hero'), document.getElementById('about'), document.getElementById('projects'), document.getElementById('skills')];
+  if (pages.some(function (p) { return !p; })) return;
+  var sk = document.getElementById('skills');
+  function setNav() {
+    document.documentElement.style.setProperty('--navh', pages[0].offsetTop + 'px');
+    /* on tall windows, push the Skills content down so Skills lands at the top of the window and the Projects arrow isn't left showing above it */
+    sk.style.removeProperty('--sk-extra');
+    var y = 0, el = sk; while (el) { y += el.offsetTop; el = el.offsetParent; }
+    var after = document.documentElement.scrollHeight - y;
+    var extra = Math.max(0, Math.round(window.innerHeight - after));
+    if (extra) sk.style.setProperty('--sk-extra', extra + 'px');
+  }
+  setNav(); window.addEventListener('resize', setNav); window.addEventListener('load', setNav);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setNav);
+  var names = ['About me', 'Projects', 'Skills'], upNames = ['the top', 'the top', 'About me', 'Projects'];
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function top(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+  function current() {
+    var c = 0;
+    for (var i = 0; i < pages.length; i++) if (pages[i].getBoundingClientRect().top <= window.innerHeight * .4) c = i;
+    return c;
+  }
+  var busyUntil = 0, lastWheel = 0;
+  function go(i) {
+    if (i < 0 || i >= pages.length) return;
+    busyUntil = Date.now() + 900;
+    var y = i === 0 ? 0 : Math.max(0, top(pages[i])), h = pages[i].offsetHeight, over = h - window.innerHeight;
+    if (i > 0 && over > 0 && over <= window.innerHeight * .4 && pages[i].querySelector('.pg-down')) y += over;   /* a bit taller than the window: land low enough that the chevron shows */
+    window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  for (var i = 0; i < pages.length - 1; i++) {
+    (function (n) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'pg-down'; b.setAttribute('aria-label', 'Go to ' + names[n]);
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg>';
+      b.addEventListener('click', function () { go(n + 1); });
+      pages[n].appendChild(b);
+    })(i);
+  }
+  for (var k = 1; k < pages.length; k++) {
+    (function (n) {
+      var u = document.createElement('button');
+      u.type = 'button'; u.className = 'pg-up'; u.setAttribute('aria-label', 'Go back to ' + upNames[n]);
+      u.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l8-8 8 8"/></svg>';
+      u.addEventListener('click', function () { go(n - 1); });
+      pages[n].appendChild(u);
+    })(k);
+  }
+  /* strict paging only for mouse / trackpad / keyboard; touch keeps normal swipe scrolling */
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+  function inDialog() { return document.querySelector('dialog[open]'); }
+  /* returns true when the move was handled as a page jump */
+  function step(dir) {
+    var c = current(), r = pages[c].getBoundingClientRect(), vh = window.innerHeight;
+    if (dir > 0) {
+      if (c === pages.length - 1) return false;
+      if (r.bottom > vh + 40) return false;      /* page taller than the window: keep scrolling inside it */
+      go(c + 1); return true;
+    }
+    if (r.top < -6) return false;
+    if (c === 0) return false;
+    go(c - 1); return true;
+  }
+  window.addEventListener('wheel', function (e) {
+    if (inDialog() || e.ctrlKey || Math.abs(e.deltaY) < 4 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    var now = Date.now(), fresh = now - lastWheel > 140; lastWheel = now;
+    if (now < busyUntil) { e.preventDefault(); return; }
+    var c = current(), r = pages[c].getBoundingClientRect();
+    var dir = e.deltaY > 0 ? 1 : -1;
+    var canScrollInside = dir > 0 ? (r.bottom > window.innerHeight + 40 && c !== pages.length - 1 ? true : c === pages.length - 1) : r.top < -6;
+    if (canScrollInside) return;
+    e.preventDefault();
+    if (fresh) step(dir);
+  }, { passive: false });
+  window.addEventListener('keydown', function (e) {
+    if (inDialog() || e.altKey || e.ctrlKey || e.metaKey) return;
+    var t = e.target, tag = t && t.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+    var dir = (e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)) ? 1 : (e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)) ? -1 : 0;
+    if (!dir) return;
+    if (Date.now() < busyUntil) { e.preventDefault(); return; }
+    if (step(dir)) e.preventDefault();
+  });
 })();
 </script>
 </body>
