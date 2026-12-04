@@ -1966,13 +1966,30 @@
     for (var i = 0; i < pages.length; i++) if (pages[i].getBoundingClientRect().top <= window.innerHeight * .4) c = i;
     return c;
   }
-  var busyUntil = 0, lastWheel = 0;
+  var busyUntil = 0, lastWheel = 0, lastAbs = 0, raf = 0;
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  /* our own eased scroll: steady speed, no fighting with the browser's smooth-scroll */
+  function glide(y) {
+    var root = document.documentElement, from = window.scrollY, max = root.scrollHeight - window.innerHeight;
+    y = Math.max(0, Math.min(max, y));
+    var dist = y - from;
+    if (reduce || Math.abs(dist) < 2) { root.style.scrollBehavior = 'auto'; window.scrollTo(0, y); root.style.removeProperty('scroll-behavior'); busyUntil = Date.now() + 120; return; }
+    var dur = Math.max(520, Math.min(900, 420 + Math.abs(dist) * .28)), t0 = performance.now();
+    cancelAnimationFrame(raf);
+    root.style.scrollBehavior = 'auto';
+    busyUntil = Date.now() + dur + 60;
+    (function tick(now) {
+      var k = Math.min(1, (now - t0) / dur);
+      window.scrollTo(0, from + dist * ease(k));
+      if (k < 1) raf = requestAnimationFrame(tick);
+      else { root.style.removeProperty('scroll-behavior'); busyUntil = Date.now() + 60; }
+    })(t0);
+  }
   function go(i) {
     if (i < 0 || i >= pages.length) return;
-    busyUntil = Date.now() + 900;
     var y = i === 0 ? 0 : Math.max(0, top(pages[i])), h = pages[i].offsetHeight, over = h - window.innerHeight;
     if (i > 0 && over > 0 && over <= window.innerHeight * .4 && pages[i].querySelector('.pg-down')) y += over;   /* a bit taller than the window: land low enough that the chevron shows */
-    window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    glide(y);
   }
   for (var i = 0; i < pages.length - 1; i++) {
     (function (n) {
@@ -2009,7 +2026,7 @@
   }
   window.addEventListener('wheel', function (e) {
     if (inDialog() || e.ctrlKey || Math.abs(e.deltaY) < 4 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    var now = Date.now(), fresh = now - lastWheel > 140; lastWheel = now;
+    var now = Date.now(), ad = Math.abs(e.deltaY), fresh = (now - lastWheel > 160) || (ad > lastAbs * 1.35 + 8); lastWheel = now; lastAbs = ad;
     if (now < busyUntil) { e.preventDefault(); return; }
     var c = current(), r = pages[c].getBoundingClientRect();
     var dir = e.deltaY > 0 ? 1 : -1;
