@@ -1704,7 +1704,7 @@
 <script>
 (function () {
   var c = document.getElementById('pxBg'), x = c.getContext('2d');
-  var W = 512, H = 288, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var H = 288, W = Math.min(720, Math.max(96, Math.round(H * innerWidth / innerHeight))), reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   c.width = W; c.height = H;
   var pal = [[8,17,29],[11,29,45],[13,42,60],[15,58,74],[20,76,88]];
   var B = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
@@ -1775,6 +1775,41 @@
       x.fillStyle = 'rgba(' + col + ',' + a.toFixed(3) + ')';
       x.fillRect(st.x, st.y, 1, 1);
     }
+    /* real constellations: Big Dipper + Little Dipper (around Polaris), Cassiopeia, Orion */
+    if (!window.__real) {
+      var P = function (ra, dec, mag) { return { ra: ra, dec: dec, m: mag }; };
+      window.__real = [
+        { type: 'polar', cx: .80, cy: .35, sc: 2.3, rot: 108, stars: [
+          P(2.530, 89.26, 2.0), P(17.54, 86.59, 4.3), P(16.77, 82.04, 4.2), P(15.73, 77.79, 4.3), P(16.29, 75.76, 4.9), P(15.35, 71.83, 3.0), P(14.85, 74.16, 2.1),
+          P(11.06, 61.75, 1.8), P(11.03, 56.38, 2.4), P(11.90, 53.69, 2.4), P(12.26, 57.03, 3.3), P(12.90, 55.96, 1.8), P(13.40, 54.93, 2.2), P(13.79, 49.31, 1.9),
+          P(.675, 56.54, 2.2), P(.153, 59.15, 2.3), P(.945, 60.72, 2.5), P(1.43, 60.24, 2.7), P(1.907, 63.67, 3.4) ] },
+        { type: 'eq', cx: .14, cy: .60, sc: 3.4, ra0: 5.6, stars: [
+          P(5.919, 7.407, .5), P(5.419, 6.349, 1.6), P(5.585, 9.934, 3.4), P(5.533, -.299, 2.2), P(5.604, -1.202, 1.7), P(5.679, -1.943, 1.8), P(5.796, -9.67, 2.1), P(5.242, -8.202, .2),
+          P(5.408, 9.29, 4.4), P(5.64, 9.93, 4.6) ] }
+      ];
+      window.__realPts = [];
+    }
+    var st_s = function (i, g) { return 1.1 + ((i * 7 + g * 3) % 5) * .35; };
+    (function () {
+      var kx = 1, fz = Math.min(1, W / 380), R = window.__real;
+      for (var g = 0; g < R.length; g++) {
+        var G = R[g];
+        for (var i2 = 0; i2 < G.stars.length; i2++) {
+          var S = G.stars[i2], px, py;
+          if (G.type === 'polar') {
+            var rr = (90 - S.dec) * G.sc * fz, ph = (S.ra * 15 + G.rot) * Math.PI / 180;
+            px = G.cx * W + kx * rr * Math.cos(ph); py = G.cy * H - rr * Math.sin(ph);
+          } else {
+            px = G.cx * W - kx * (S.ra - G.ra0) * 15 * Math.cos(S.dec * Math.PI / 180) * G.sc * fz; py = G.cy * H - S.dec * G.sc * fz;
+          }
+          px = Math.round(px); py = Math.round(py);
+          if (px < 0 || py < 0 || px >= W || py >= H) continue;
+          var tw2 = .6 + .4 * Math.sin(t * st_s(i2, g) + i2 * 1.7 + g), al = Math.min(.55, (.2 + (4.6 - S.m) * .075) * tw2);
+          var rc = xm ? (i2 % 2 ? '86,240,130' : '255,120,120') : '225,240,255';
+          x.fillStyle = 'rgba(' + rc + ',' + al.toFixed(3) + ')'; x.fillRect(px, py, 1, 1);
+        }
+      }
+    })();
     if (t > nextShoot) {
       var ang = .35 + rnd() * .45, dir = rnd() < .5 ? 1 : -1;
       shoots.push({ x: dir > 0 ? rnd() * W * .6 : W * .4 + rnd() * W * .6, y: rnd() * H * .35, vx: Math.cos(ang) * dir * 95, vy: Math.sin(ang) * 95, t0: t, life: 1.5 });
@@ -1821,7 +1856,18 @@
   if (reduce) return;
   var last = 0;
   asp = innerWidth / innerHeight;
-  addEventListener('resize', function () { asp = innerWidth / innerHeight; });
+  var rzT;
+  addEventListener('resize', function () {
+    asp = innerWidth / innerHeight;
+    clearTimeout(rzT);
+    rzT = setTimeout(function () {
+      var nW = Math.min(720, Math.max(96, Math.round(H * innerWidth / innerHeight)));
+      if (nW === W) return;
+      for (var q2 = 0; q2 < stars.length; q2++) stars[q2].x = Math.min(nW - 1, Math.floor(stars[q2].x * nW / W));
+      shoots.length = 0; W = nW; c.width = W; c.height = H; img = x.createImageData(W, H);
+      x.imageSmoothingEnabled = false;
+    }, 120);
+  });
   addEventListener('mousemove', function (e) { tx = e.clientX / innerWidth; ty = e.clientY / innerHeight; }, { passive: true });
   function loop(ms) {
     mx += (tx - mx) * .05; my += (ty - my) * .05;
