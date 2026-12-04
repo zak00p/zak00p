@@ -1244,11 +1244,7 @@
   .pg-up:hover, .pg-up:focus-visible { color: #efc65c; }
   .pg-up:focus-visible { outline: 1px solid rgba(239,198,92,.7); outline-offset: 2px; border-radius: 3px; }
   #skills .pg-up { top: calc(var(--navh, 65px) + 2.4rem); }
-  @media (max-width: 760px) {
-    main > section#about, main > section#projects, main > section#skills { padding-top: calc(var(--navh, 100px) + 3.2rem) !important; }
-    #skills .pg-up { top: calc(var(--navh, 100px) + .2rem); }
-    .pg-down { bottom: .8rem; }
-  }
+  @media (max-width: 760px), (pointer: coarse) { .pg-down, .pg-up { display: none !important; } }
   @keyframes pgBobUp { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
   html.xmas .pg-up:hover { color: #ff7a7a; }
   @media (prefers-reduced-motion: reduce) { .pg-up svg { animation: none; } }
