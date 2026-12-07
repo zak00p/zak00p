@@ -879,6 +879,154 @@
   dialog.resume-win .bar .rw-dl:hover, dialog.resume-win .bar .rw-dl:focus-visible { color: #f6e3a8 !important; border-color: rgba(239,198,92,.9) !important; outline: 0; }
   html.xmas dialog.resume-win .bar .rw-dl { color: #f7f6f1 !important; border: 1px solid transparent !important; border-image: repeating-linear-gradient(135deg,#f7f6f1 0 4px,#d3283c 4px 8px) 1 !important; background: linear-gradient(#ff5656,#ff5656) left 0 top 0/4px 4px no-repeat, linear-gradient(#56f082,#56f082) right 0 bottom 0/4px 4px no-repeat, rgba(8,19,31,.58) !important; background-origin: border-box !important; }
   dialog.resume-win .bar .rw-dl span { color: inherit !important; font: inherit !important; opacity: 1 !important; }
+
+  /* ===== minimal / airy layout: one narrow centered column, quiet headings, lots of space ===== */
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  .pg-down, .pg-up { display: none !important; }
+  main .wrap, header.hero > .wrap, header.hero .wrap { max-width: 800px !important; margin: 0 auto !important; padding-left: clamp(1.25rem, 6vw, 2rem) !important; padding-right: clamp(1.25rem, 6vw, 2rem) !important; }
+  /* sections flow naturally */
+  header.hero, main > section:not(#contact):not(#skills), main > section { min-height: 0 !important; padding-bottom: 0 !important; }
+  header.hero { padding: 5rem 0 3rem !important; }
+  header.hero .hi { margin-bottom: .5rem; }
+  header.hero h1 { font-size: clamp(3.2rem, 11vw, 5.6rem) !important; line-height: .98 !important; }
+  header.hero .lead-row { margin-top: 1.4rem; }
+  main > section { padding-top: 4.5rem !important; }
+  #projects { padding-top: 4.5rem !important; padding-bottom: 0 !important; }
+  #skills { padding-top: 4.5rem !important; padding-bottom: 0 !important; }
+  #contact { padding-top: 4.5rem !important; padding-bottom: 3rem !important; }
+  /* quiet section labels */
+  section .wrap > h2, #contact .wrap > h2 { font: 500 .8rem/1.2 "IBM Plex Mono", ui-monospace, monospace !important; letter-spacing: .22em !important; text-transform: uppercase !important; color: rgba(239,198,92,.85) !important; margin: 0 0 1.6rem !important; display: block !important; }
+  section .wrap > h2::after, #contact .wrap > h2::after { display: none !important; }
+  /* about */
+  .about-grid { display: grid !important; grid-template-columns: 190px 1fr !important; gap: 2rem !important; align-items: start !important; }
+  .about-grid .profile-win { max-width: 190px; }
+  .about-card .intro { font-size: 1.05rem; }
+  .traits { grid-template-columns: 1fr !important; background: none !important; border: 0 !important; gap: .9rem !important; }
+  .traits li { background: none !important; padding: 0 !important; }
+  .traits li:hover { background: none !important; }
+  /* projects: two calm columns */
+  .project-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 1.4rem !important; }
+  .project-grid .project.featured { grid-column: 1 / -1; }
+  .project.summary { padding: 1.5rem 1.6rem 1.4rem !important; }
+  .project .feat-stats { display: none !important; }
+  .project .meta { font-size: .8rem !important; opacity: .75; }
+  .project .blurb { font-size: .95rem; line-height: 1.55; }
+  /* skills */
+  .skills { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 1.2rem !important; }
+  .skills > div { padding: 1.2rem 1.4rem !important; grid-column: auto !important; }
+  /* contact + footer */
+  footer .wrap { max-width: 800px !important; }
+  nav .wrap { max-width: none !important; }
+  @media (max-width: 680px) {
+    .about-grid, .project-grid, .skills { grid-template-columns: 1fr !important; }
+    .about-grid .profile-win { max-width: 170px; }
+    header.hero { padding-top: 3.5rem !important; }
+  }
+  main section .wrap > h2, main #projects .wrap > h2, main #skills .wrap > h2, main #contact .wrap > h2, main #about .wrap > h2 { font: 500 .8rem/1.2 "IBM Plex Mono", ui-monospace, monospace !important; letter-spacing: .22em !important; text-transform: uppercase !important; color: rgba(239,198,92,.85) !important; margin: 0 0 1.6rem !important; padding: 0 !important; }
+  main section .wrap > h2::before, main #contact .wrap > h2::before, main #projects .wrap > h2::before { content: none !important; display: none !important; }
+  .skills > div:last-child:nth-child(odd) { grid-column: 1 / -1 !important; }
+  .project.featured .blurb { max-width: none !important; }
+  main > section#projects > .wrap > h2 { font-size: .8rem !important; margin-bottom: 1.6rem !important; line-height: 1.2 !important; }
+  .project-grid .project.featured { grid-template-columns: 1fr !important; }
+  .project.featured > * { grid-column: 1 !important; }
+  nav::before, nav::after { display: none !important; }
+  /* about: photo window stretches to the same height as the text card */
+  .about-grid { grid-template-columns: 230px 1fr !important; align-items: stretch !important; }
+  .about-grid .profile-win { max-width: none !important; display: flex !important; flex-direction: column; height: 100%; }
+  .about-grid .profile-win img { flex: 1 1 auto; min-height: 0; width: 100% !important; height: 100% !important; object-fit: cover; object-position: 50% 30%; aspect-ratio: auto !important; }
+  .about-grid { grid-template-columns: 290px 1fr !important; gap: 1.5rem !important; }
+  .about-card { gap: .75rem !important; padding: 1.3rem 1.5rem !important; }
+  .about-card .intro { font-size: 1rem !important; line-height: 1.5 !important; }
+  .traits { gap: .7rem !important; }
+  .traits span { font-size: .95rem; line-height: 1.45; }
+  .about-grid .profile-win img { object-position: 50% 25%; }
+  @media (max-width: 680px) { .about-grid { grid-template-columns: 1fr !important; } .about-grid .profile-win { max-width: 220px !important; height: auto; } .about-grid .profile-win img { height: auto !important; aspect-ratio: 1 / 1 !important; } }
+  /* nav: small box, right side, links only */
+  nav a.brand { display: none !important; }
+  nav { width: max-content !important; max-width: calc(100% - 1.5rem); margin-left: auto !important; margin-right: clamp(.75rem, 3vw, 2.5rem) !important; }
+  nav .wrap { max-width: none !important; width: auto !important; justify-content: flex-end !important; padding: .45rem 1.1rem !important; }
+  nav ul { gap: .3rem; }
+  nav { margin-left: auto !important; margin-right: auto !important; }
+  nav .wrap { justify-content: center !important; }
+  /* hero centered */
+  header.hero .wrap { text-align: center; }
+  header.hero h1 { text-align: center; }
+  header.hero .lead-row { justify-content: center !important; }
+  header.hero .sqlstars { width: fit-content !important; max-width: 100%; margin-left: auto !important; margin-right: auto !important; text-align: left; }
+  header.hero .hi { max-width: none !important; width: 100% !important; text-align: center !important; }
+  header.hero .wrap { text-align: center !important; }
+  header.hero h1, header.hero .hi { text-align: center !important; }
+  header.hero .lead-row { justify-content: center !important; }
+  header.hero .sqlstars { margin-left: auto !important; margin-right: auto !important; text-align: left; }
+  /* compact project cards (the detail windows are untouched) */
+  #projects .project-grid { gap: 1rem !important; grid-template-columns: 1fr 1fr !important; }
+  #projects .project-grid .project.featured { grid-column: auto !important; }
+  #projects article.project.summary { padding: 1rem 1.15rem 1rem !important; min-height: 0 !important; display: flex !important; flex-direction: column; gap: .15rem; }
+  #projects article.project.summary .meta { display: none !important; }
+  #projects article.project.summary h3 { font-size: 1.1rem !important; line-height: 1.25 !important; margin: .25rem 0 0 !important; }
+  #projects article.project.summary .blurb { font-size: .9rem !important; line-height: 1.45 !important; margin: .3rem 0 .7rem !important; display: block !important; -webkit-line-clamp: unset !important; flex: 1 1 auto; }
+  #projects article.project.summary .more { align-self: flex-start; padding: .2rem .65rem !important; font-size: .85rem !important; margin: 0 !important; }
+  #projects article.project.summary .cat-tag { font-size: .72rem !important; }
+  #projects article.project.summary:last-child { grid-column: auto !important; display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: flex-start; grid-template-columns: none !important; opacity: .8; }
+  #projects article.project.summary:last-child > * { grid-column: auto !important; }
+  #projects article.project.summary:last-child h3 { margin-top: .25rem !important; }
+  #projects article.project.summary:last-child .blurb { margin: .3rem 0 0 !important; flex: 0 0 auto; }
+  #projects article.project.summary:last-child .cat-tag { align-self: flex-start !important; margin: 0 !important; position: static !important; translate: none !important; left: auto !important; }
+  /* smaller cards in three columns; featured stays big; coming soon is just a label */
+  #projects .project-grid { grid-template-columns: repeat(3, 1fr) !important; gap: .9rem !important; }
+  #projects .project-grid .project.featured { grid-column: 1 / -1 !important; padding: 1.6rem 1.8rem 1.5rem !important; }
+  #projects .project-grid .project.featured h3 { font-size: 1.7rem !important; margin-top: .5rem !important; }
+  #projects .project-grid .project.featured .meta { display: block !important; font-size: .82rem !important; margin-top: .3rem; }
+  #projects .project-grid .project.featured .blurb { font-size: 1.02rem !important; margin: .7rem 0 1.1rem !important; max-width: 60ch; flex: 0 0 auto; }
+  #projects .project-grid .project.featured .more { font-size: .92rem !important; padding: .3rem .85rem !important; }
+  #projects article.project.summary:not(.featured) { padding: .8rem .9rem .85rem !important; }
+  #projects article.project.summary:not(.featured) h3 { font-size: .98rem !important; }
+  #projects article.project.summary:not(.featured) .blurb { font-size: .82rem !important; line-height: 1.4 !important; margin: .25rem 0 .55rem !important; }
+  #projects article.project.summary:not(.featured) .more { font-size: .78rem !important; padding: .15rem .5rem !important; }
+  #projects article.project.summary:not(.featured) .cat-tag { font-size: .66rem !important; }
+  #projects article.project.coming { grid-column: span 2 !important; display: grid !important; place-items: center; text-align: center; opacity: .75; padding: .8rem !important; }
+  #projects article.project.coming h3 { margin: 0 !important; font-size: .98rem !important; color: rgba(226,238,250,.8); }
+  @media (max-width: 680px) { #projects .project-grid { grid-template-columns: 1fr 1fr !important; } #projects article.project.coming { grid-column: 1 / -1 !important; } }
+  @media (max-width: 460px) { #projects .project-grid { grid-template-columns: 1fr !important; } }
+  #projects article.project.summary.coming:last-child { grid-column: span 2 !important; display: grid !important; place-items: center !important; align-items: center !important; text-align: center; padding: .8rem !important; }
+  @media (max-width: 680px) { #projects article.project.summary.coming:last-child { grid-column: 1 / -1 !important; } }
+  #projects article.project.summary.coming:last-child { align-self: stretch !important; height: auto !important; }
+  /* tighter spacing + resume button always beside the banner */
+  header.hero { padding: 3.2rem 0 1.6rem !important; }
+  header.hero h1 { margin-bottom: 0 !important; }
+  header.hero .lead-row { flex-wrap: nowrap !important; margin-top: 1rem !important; gap: .6rem !important; align-items: center !important; width: 100%; }
+  header.hero .lead-row .lead { flex: 0 1 auto !important; min-width: 0 !important; margin: 0 !important; }
+  header.hero .lead-row .resume-btn { flex: 0 0 auto !important; }
+  header.hero .sqlstars { margin-top: .6rem !important; }
+  main > section, #projects, #skills { padding-top: 2.6rem !important; }
+  #contact { padding-top: 2.6rem !important; padding-bottom: 2rem !important; }
+  main section .wrap > h2, main #projects .wrap > h2, main #skills .wrap > h2, main #contact .wrap > h2, main #about .wrap > h2, main > section#projects > .wrap > h2 { margin-bottom: .9rem !important; }
+  .about-grid { gap: 1rem !important; }
+  #projects .project-grid { gap: .6rem !important; }
+  .skills { gap: .6rem !important; }
+  .skills > div { padding: .9rem 1.1rem !important; }
+  .skills > div h3 { margin-bottom: .3rem !important; }
+  #projects article.project.summary:not(.featured) { padding: .7rem .8rem .75rem !important; }
+  #projects .project-grid .project.featured { padding: 1.3rem 1.5rem 1.2rem !important; }
+  #projects .project-grid .project.featured .blurb { margin: .5rem 0 .8rem !important; }
+  #projects .project-grid .project.featured h3 { margin-top: .3rem !important; }
+  .flatirons { margin-top: 0 !important; }
+  footer { margin-top: 0 !important; }
+  main > section#about, main > section#projects, main > section#skills, main > section#contact { padding-top: 2.6rem !important; margin-top: 0 !important; margin-bottom: 0 !important; padding-bottom: 0 !important; }
+  main > section#skills { padding-bottom: 0 !important; }
+  main > section#contact { padding-bottom: 2rem !important; }
+  /* hero banner stays on one line: text scales down with the screen width */
+  header.hero .lead-row .lead { white-space: nowrap !important; padding: .55rem .9rem !important; font-size: clamp(.5rem, 2.6vw, 1.1rem); }
+  @media (max-width: 680px) { header.hero .lead-row .lead { padding: .45rem .6rem !important; } header.hero .lead-row .resume-btn { width: 2rem !important; height: 2rem !important; } header.hero .lead-row .resume-btn svg { width: .95rem !important; height: .95rem !important; } header.hero .lead-row { gap: .4rem !important; } }
+  /* about me: compact, photo roughly square, traits in two columns */
+  .about-grid { grid-template-columns: 265px 1fr !important; gap: 1rem !important; align-items: stretch !important; }
+  .about-card { padding: 1.1rem 1.3rem !important; gap: .6rem !important; }
+  .about-card .intro { font-size: .95rem !important; line-height: 1.45 !important; }
+  .traits { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: .6rem 1.1rem !important; margin: .1rem 0 0 !important; }
+  .traits b { font-size: .68rem !important; }
+  .traits span { font-size: .85rem !important; line-height: 1.4 !important; }
+  .about-card .status { padding-top: .6rem !important; font-size: .75rem !important; }
+  @media (max-width: 680px) { .about-grid { grid-template-columns: 1fr !important; } .traits { grid-template-columns: 1fr !important; } .about-grid .profile-win { max-width: 220px !important; height: auto !important; } .about-grid .profile-win img { height: auto !important; aspect-ratio: 1 / 1 !important; } }
 </style>
 </head>
 <body id="top">
@@ -947,7 +1095,7 @@
         <span class="cat-tag">Featured &middot; Machine Learning</span>
         <h3>Predicting Car Fuel Economy</h3>
         <p class="meta">Dataset: Auto MPG &nbsp;|&nbsp; Tools: Python, scikit-learn</p>
-        <p class="blurb">Trained linear and polynomial regression models on 398 cars from the 1970s and 80s to predict miles per gallon. The polynomial model explained about 89% of the variation in fuel economy on cars it had never seen.</p>
+        <p class="blurb">Regression models that predict a car&rsquo;s fuel economy. The best one explained 89% of the variation on unseen cars.</p>
         <button class="more" type="button" aria-haspopup="dialog">View details <span aria-hidden="true">&rarr;</span></button>
         <div class="feat-stats" aria-label="Key results">
           <div><b>89%</b><span>of fuel economy variation explained on unseen cars</span></div>
@@ -960,7 +1108,7 @@
         <span class="cat-tag">SQL</span>
         <h3>Camera Database Schema</h3>
         <p class="meta">Database: SQLite &nbsp;|&nbsp; Tools: SQL</p>
-        <p class="blurb">Designed a relational database for camera bodies, lenses and lens mounts, with six tables and a join table that tracks which lenses fit which bodies.</p>
+        <p class="blurb">A relational database of camera bodies, lenses and mounts that shows which lenses fit which cameras.</p>
         <button class="more" type="button" aria-haspopup="dialog">View details <span aria-hidden="true">&rarr;</span></button>
       </article>
 
@@ -968,7 +1116,7 @@
         <span class="cat-tag">Excel</span>
         <h3>Auto MPG: Tables and Pivot Tables</h3>
         <p class="meta">Dataset: Auto MPG &nbsp;|&nbsp; Tools: Excel Tables, PivotTables</p>
-        <p class="blurb">Cleaned 398 cars from the 1970s and 80s and summarized them with an Excel Table and two PivotTables.</p>
+        <p class="blurb">398 cars cleaned and summarized with an Excel Table and two PivotTables.</p>
         <button class="more" type="button" aria-haspopup="dialog">View details <span aria-hidden="true">&rarr;</span></button>
       </article>
 
@@ -976,7 +1124,7 @@
         <span class="cat-tag">Neural Network</span>
         <h3>Predicting Diamond Prices</h3>
         <p class="meta">Dataset: Diamonds &nbsp;|&nbsp; Tools: Python, scikit-learn</p>
-        <p class="blurb">Trained a neural network on about 54,000 diamonds to predict price from size and quality. It explained about 97.5% of the variation in price on diamonds it had never seen.</p>
+        <p class="blurb">A neural network that predicts diamond prices and explained 97.5% of the variation on unseen diamonds.</p>
         <button class="more" type="button" aria-haspopup="dialog">View details <span aria-hidden="true">&rarr;</span></button>
       </article>
 
@@ -984,13 +1132,11 @@
           <span class="cat-tag">AI Product</span>
           <h3>BridgeforgeAI</h3>
           <p class="meta">Product: Forge</p>
-          <p class="blurb">Forge is AI automation for tasks, built for small trade businesses like HVAC, plumbing and electrical companies. It answers calls and website chats around the clock in English and Spanish, books jobs on the owner&rsquo;s calendar and sends confirmation texts.</p>
+          <p class="blurb">AI that answers calls and chats for small trade businesses, in English and Spanish, and books their jobs.</p>
           <a class="more" href="https://bridgeforgeai.com/" target="_blank" rel="noopener noreferrer" style="text-decoration:none">Visit site <span aria-hidden="true">&rarr;</span></a>
         </article>
-        <article class="project summary reveal" style="cursor:default">
-        <span class="cat-tag">Coming soon</span>
-        <h3>More to come</h3>
-        <p class="blurb" style="margin-top:.6rem">More projects will be added here soon.</p>
+        <article class="project summary reveal coming" style="cursor:default">
+        <h3>Coming soon</h3>
       </article>
 
       </div>
@@ -1637,7 +1783,7 @@
 /* page navigation: down chevrons + one-page-at-a-time scrolling on desktop */
 (function () {
   var pages = [document.querySelector('header.hero'), document.getElementById('about'), document.getElementById('projects'), document.getElementById('skills')];
-  if (pages.some(function (p) { return !p; })) return;
+  return; /* minimal version: normal free scrolling, no page-by-page jumps or arrows */
   var sk = document.getElementById('skills');
   function setNav() {
     document.documentElement.style.setProperty('--navh', pages[0].offsetTop + 'px');
@@ -1736,6 +1882,26 @@
     if (Date.now() < busyUntil) { e.preventDefault(); return; }
     if (step(dir)) e.preventDefault();
   });
+})();
+</script>
+<script>
+/* keep the hero banner on one line: shrink its font just enough to fit the row */
+(function () {
+  var row = document.querySelector('.lead-row'), lead = row && row.querySelector('.lead'), btn = row && row.querySelector('.resume-btn');
+  if (!lead || !btn) return;
+  function fit() {
+    lead.style.fontSize = '';
+    var max = parseFloat(getComputedStyle(lead).fontSize), size = max;
+    var room = row.clientWidth - btn.offsetWidth - parseFloat(getComputedStyle(row).columnGap || 8) - 2;
+    var cs = getComputedStyle(lead), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+    lead.style.display = 'inline-block';
+    var w = lead.scrollWidth;
+    lead.style.display = '';
+    if (w + 0 > room) { size = Math.max(9, Math.floor(max * room / w * 10) / 10); }
+    lead.style.fontSize = size + 'px';
+  }
+  fit(); window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 </script>
 </body>
