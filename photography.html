@@ -164,12 +164,18 @@
   .gview .gstack .exhibit { flex: var(--inv) 1 0; display: flex; flex-direction: column; }
   .gview .gstack .exhibit .frame { flex: 1; min-height: 0; }
   .gview .gstack .exhibit .photo { width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: auto; }
+  /* every photo in a row fills the row's full height, so top and bottom edges line up exactly */
+  .gview .grow > .exhibit { display: flex; flex-direction: column; }
+  .gview .grow > .exhibit .frame { flex: 1; min-height: 0; }
+  .gview .grow > .exhibit .photo { width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: auto; }
   @media (max-width: 40rem) {
     .gview .grow, .gview .gstack { flex-direction: column; gap: 1.1rem; }
     .gview .grow { margin-bottom: 1.1rem; }
     .gview .exhibit, .gview .gstack .exhibit { flex: none; width: 100%; }
     .gview .gstack .exhibit .frame { flex: none; }
     .gview .gstack .exhibit .photo { height: auto; aspect-ratio: var(--ar); }
+    .gview .grow > .exhibit .frame { flex: none; }
+    .gview .grow > .exhibit .photo { height: auto; aspect-ratio: var(--ar); }
   }
 </style>
 </head>
