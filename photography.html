@@ -159,6 +159,9 @@
   .gview .gallery { display: block; padding-bottom: clamp(2rem, 5vw, 3.5rem); }
   .gview .gallery[hidden] { display: none; }
   .about[hidden] { display: none; }
+  /* a gallery with a single photo shows it at a comfortable size, centered */
+  .gview .grow:only-child { justify-content: center; }
+  .gview .grow:only-child > .exhibit { flex: 0 1 min(100%, 680px); }
   .gview .grow { display: flex; gap: 1.1rem; margin-bottom: 1.1rem; align-items: stretch; }
   .gview .exhibit { flex: var(--arn) 1 0; max-width: none; min-width: 0; margin: 0; }
   .gview .gstack { display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; }
@@ -405,6 +408,7 @@
     // Photos are organized into galleries. Any photo not listed here lands in "More photos".
     var galleries = [
       { id: 'australia-new-zealand', title: 'Australia & New Zealand 2026', files: ['environments-opera', 'animals-dolphin', 'environments-rainbow', 'environments-lighthouse', 'environments-fog', 'environments-lotr', 'people-lotrr', 'people-art', 'animals-cat', 'animals-puppy', 'environments-pane', 'people-hair', 'environments-bridge', 'people-tank'] },
+      { id: 'alaska-canada', title: 'Alaska & Canada 2024', files: ['animals-birb'] },
       { id: 'more-photos', title: 'More photos', files: null, cover: 'environments-hammock' }
     ];
     var oldPanels = Array.prototype.slice.call(document.querySelectorAll('main.gallery'));
@@ -430,7 +434,7 @@
       var cover = byFile[g.cover || g.files[0]].querySelector('img');
       card.innerHTML = '<span class="cover"><img src="' + cover.getAttribute('src') + '" alt="" loading="lazy"></span><span class="gname"></span><span class="gn"></span>';
       card.querySelector('.gname').textContent = g.title;
-      card.querySelector('.gn').textContent = g.files.length + ' photos';
+      card.querySelector('.gn').textContent = g.files.length + (g.files.length === 1 ? ' photo' : ' photos');
       card.addEventListener('click', function () { show(g.id); window.scrollTo(0, 0); });
       list.appendChild(card);
       g.panel = panel; g.n = g.files.length;
@@ -480,7 +484,7 @@
       list.hidden = !!cur; view.hidden = !cur;
       var about = document.querySelector('.about'); if (about) about.hidden = !!cur;
       galleries.forEach(function (g) { g.panel.hidden = g !== cur; });
-      if (cur) { gtitle.textContent = cur.title; gcount.textContent = cur.n + ' photos'; }
+      if (cur) { gtitle.textContent = cur.title; gcount.textContent = cur.n + (cur.n === 1 ? ' photo' : ' photos'); }
       try { history.replaceState(null, '', cur ? '#' + cur.id : location.pathname + location.search); } catch (e) {}
     }
     document.getElementById('gback').addEventListener('click', function () { show(null); window.scrollTo(0, 0); });
