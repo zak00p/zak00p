@@ -157,7 +157,7 @@
     .js .reveal, .result, .output tbody tr { opacity: 1; transform: none; }
   }
   .about-grid { display: grid; grid-template-columns: minmax(0, 20rem) 1fr; gap: 2.4rem; align-items: center; }
-  .about-grid p { margin: 0; }
+  .about-grid .about-card { margin: 0; }
   .profile-win img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; pointer-events: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   .profile-win { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
   @media (max-width: 40rem) {
@@ -383,7 +383,7 @@
   section .wrap > h2 { counter-increment: sec; position: relative; display: block; margin: 0 0 2.4rem; padding-top: 1rem; border-top: 6px solid var(--ink); font-size: clamp(2.2rem, 8vw, 6rem); line-height: 1; text-transform: uppercase; color: var(--ink); }
   section .wrap > h2::before { content: "0" counter(sec); position: absolute; right: 0; font: 400 clamp(1.6rem, 4vw, 3rem) "Alfa Slab One", "Rockwell", Georgia, serif; color: transparent; -webkit-text-stroke: 2px var(--acid); }
   p { max-width: 64ch; }
-  .about-grid p { background: var(--glass); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); border: 2px solid var(--bd); padding: 1.5rem 1.7rem; }
+  .about-grid .about-card { background: var(--glass); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%); border: 2px solid var(--bd); padding: 1.5rem 1.7rem; }
   .project-grid { counter-reset: proj; }
   .project.summary { counter-increment: proj; position: relative; transition: transform .15s, box-shadow .15s; padding: 2.4rem 1.7rem 1.7rem; }
   .project.summary::before { content: "0" counter(proj); position: absolute; top: .5rem; right: 1rem; font: 400 1.5rem "Alfa Slab One", "Rockwell", Georgia, serif; color: transparent; -webkit-text-stroke: 1.5px rgba(238,240,234,.8); }
@@ -434,7 +434,7 @@
   body::before, body::after { display: none !important; }
   body { background-color: #0f1a26; background-image: none; }
   nav, .result, .project, .skills div, .icon-link, .editor, .fig, .stat, .output { background: #172536; }
-  .hero p.lead, .about-grid p { background: #172536; }
+  .hero p.lead, .about-grid .about-card { background: #172536; }
   dialog.detail .project { background: #0f1a26; }
   dialog.detail::backdrop { background: rgba(0,0,0,.82); }
   .fig, .stat, .output { background: #1c2d42; }
@@ -456,11 +456,11 @@
   .skills div { box-shadow: 8px 8px 0 var(--acid); }
   .skills div:nth-child(even) { box-shadow: 8px 8px 0 #c4513a; }
   .profile-win { box-shadow: 10px 10px 0 var(--acid); }
-  .about-grid p { box-shadow: 8px 8px 0 #eef0ea; }
+  .about-grid .about-card { box-shadow: 8px 8px 0 #eef0ea; }
   .result { box-shadow: 8px 8px 0 var(--acid); }
   .hero p.lead { box-shadow: 6px 6px 0 var(--acid); }
   footer a, .foot-c { color: #0f1a26; background: none; font-weight: 500; }
-  .project.summary, .skills div, .result, .about-grid p, .editor, .profile-win { outline: none; }
+  .project.summary, .skills div, .result, .about-grid .about-card, .editor, .profile-win { outline: none; }
   .project.summary:focus-visible, .more:focus-visible, a:focus-visible { outline: 3px solid var(--acid); outline-offset: 3px; }
   .bar { background: #e3e6dc; border-bottom-color: #e3e6dc; }
   .bar i:nth-child(1) { background: #c4513a; }
@@ -500,7 +500,7 @@
   table.hm td { padding-inline: .05rem; }
   table.hm td:hover { box-shadow: 3px 3px 0 #070d15; outline-color: #eef0ea; }
   .hero h1 .o { stroke-linejoin: round; font-kerning: none; }
-  .project.summary, .skills div, .result, .about-grid p, .editor, .profile-win, .fig, .stat, .output, .detail, .contact a, .icon-link { border-radius: 16px !important; }
+  .project.summary, .skills div, .result, .about-grid .about-card, .editor, .profile-win, .fig, .stat, .output, .detail, .contact a, .icon-link { border-radius: 16px !important; }
   .editor, .profile-win, .output, .fig, .stat { overflow: hidden; }
   .more, .run, .cat-tag, .detail-close { border-radius: 10px !important; }
   .hero p, .hero .tag { border-radius: 14px; }
@@ -559,7 +559,7 @@
   .run svg { flex: none; width: .9rem; height: .9rem; }
   .fig svg .diag { stroke: #efc65c; }
   nav ul a::before, section .wrap > h2::before, #contact .wrap > h2::before, .project.summary::before { content: none !important; display: none !important; }
-  p.lead, .editor, .result, .editor.profile-win, .about-grid p, .skills > div, .skills div, dialog.detail .project { box-shadow: 8px 8px 0 #070d15 !important; }
+  p.lead, .editor, .result, .editor.profile-win, .about-grid .about-card, .skills > div, .skills div, dialog.detail .project { box-shadow: 8px 8px 0 #070d15 !important; }
   .stat, .fig, .output, .output.static { box-shadow: 5px 5px 0 #070d15 !important; }
   .icon-link { box-shadow: 3px 3px 0 #070d15 !important; }
   .icon-link:hover { box-shadow: 5px 5px 0 #070d15 !important; }
@@ -610,7 +610,7 @@
   .webring, .webring span, .webring a { color: rgba(140,160,178,.38) !important; transition: color .2s; }
   .webring:hover a, .webring a:focus-visible { color: rgba(180,192,204,.85) !important; }
   .webring a:hover { color: #efc65c !important; }
-  html.xmas nav, html.xmas .project.summary, html.xmas .skills div, html.xmas .result, html.xmas .about-grid p, html.xmas .hero p.lead, html.xmas .icon-link, html.xmas .editor { --pc: #172536; border: 4px solid transparent !important; background-image: linear-gradient(var(--pc), var(--pc)), repeating-linear-gradient(135deg, #f7f6f1 0 7px, #d3283c 7px 14px) !important; background-origin: border-box !important; background-clip: padding-box, border-box !important; }
+  html.xmas nav, html.xmas .project.summary, html.xmas .skills div, html.xmas .result, html.xmas .about-grid .about-card, html.xmas .hero p.lead, html.xmas .icon-link, html.xmas .editor { --pc: #172536; border: 4px solid transparent !important; background-image: linear-gradient(var(--pc), var(--pc)), repeating-linear-gradient(135deg, #f7f6f1 0 7px, #d3283c 7px 14px) !important; background-origin: border-box !important; background-clip: padding-box, border-box !important; }
   html.xmas .fig, html.xmas .stat, html.xmas .output { --pc: #1c2d42; border: 3px solid transparent !important; background-image: linear-gradient(var(--pc), var(--pc)), repeating-linear-gradient(135deg, #f7f6f1 0 6px, #d3283c 6px 12px) !important; background-origin: border-box !important; background-clip: padding-box, border-box !important; }
   html.xmas dialog.detail .project { --pc: #0f1a26; border: 4px solid transparent !important; background-image: linear-gradient(var(--pc), var(--pc)), repeating-linear-gradient(135deg, #f7f6f1 0 7px, #d3283c 7px 14px) !important; background-origin: border-box !important; background-clip: padding-box, border-box !important; }
   html.xmas .icon-link { border-width: 3px !important; }
@@ -730,7 +730,7 @@
     .sqlstars .ln { height: 2.4rem; line-height: 2.4rem; padding-left: calc(1.8rem + var(--dx) * .5ch); }
     .sqlstars .ln .st { left: calc(.7rem + var(--dx) * .5ch); }
   }
-  main .project.summary, main .skills > div, main .about-grid p, header .hero p.lead, header p.lead, main .editor.profile-win, #contact .icon-link { background: linear-gradient(rgba(226,238,250,.8),rgba(226,238,250,.8)) left 0 top 0/5px 5px no-repeat, linear-gradient(rgba(226,238,250,.8),rgba(226,238,250,.8)) right 0 bottom 0/5px 5px no-repeat, rgba(8,19,31,.58) !important; background-origin: border-box !important; background-clip: border-box !important; border: 1px solid rgba(190,214,232,.2) !important; border-radius: 3px !important; box-shadow: none !important; outline: 0 !important; -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); transition: border-color .3s, background .3s !important; }
+  main .project.summary, main .skills > div, main .about-grid .about-card, header .hero p.lead, header p.lead, main .editor.profile-win, #contact .icon-link { background: linear-gradient(rgba(226,238,250,.8),rgba(226,238,250,.8)) left 0 top 0/5px 5px no-repeat, linear-gradient(rgba(226,238,250,.8),rgba(226,238,250,.8)) right 0 bottom 0/5px 5px no-repeat, rgba(8,19,31,.58) !important; background-origin: border-box !important; background-clip: border-box !important; border: 1px solid rgba(190,214,232,.2) !important; border-radius: 3px !important; box-shadow: none !important; outline: 0 !important; -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); transition: border-color .3s, background .3s !important; }
   main .project.summary:hover, main .skills > div:hover, #contact .icon-link:hover { background: linear-gradient(#efc65c,#efc65c) left 0 top 0/5px 5px no-repeat, linear-gradient(#efc65c,#efc65c) right 0 bottom 0/5px 5px no-repeat, rgba(8,19,31,.58) !important; background-origin: border-box !important; background-clip: border-box !important; border-color: rgba(239,198,92,.5) !important; transform: none !important; box-shadow: none !important; }
   main .editor.profile-win { overflow: hidden; }
   main .project.summary.featured { border-color: rgba(239,198,92,.28) !important; }
@@ -786,7 +786,7 @@
   }
   #contact .icon-link:hover, #contact .icon-link:focus-visible { color: #efc65c !important; box-shadow: none !important; }
   #contact .icon-link:hover svg, #contact .icon-link:focus-visible svg { color: #efc65c !important; }
-  html.xmas main .project.summary, html.xmas main .skills > div, html.xmas main .about-grid p, html.xmas header p.lead, html.xmas #contact .icon-link, html.xmas main .editor.profile-win { background: linear-gradient(#ff5656,#ff5656) left 0 top 0/5px 5px no-repeat, linear-gradient(#56f082,#56f082) right 0 bottom 0/5px 5px no-repeat, rgba(8,19,31,.58) !important; background-origin: border-box !important; background-clip: border-box !important; border: 1px solid transparent !important; border-image: repeating-linear-gradient(135deg,#f7f6f1 0 4px,#d3283c 4px 8px) 1 !important; box-shadow: none !important; }
+  html.xmas main .project.summary, html.xmas main .skills > div, html.xmas main .about-grid .about-card, html.xmas header p.lead, html.xmas #contact .icon-link, html.xmas main .editor.profile-win { background: linear-gradient(#ff5656,#ff5656) left 0 top 0/5px 5px no-repeat, linear-gradient(#56f082,#56f082) right 0 bottom 0/5px 5px no-repeat, rgba(8,19,31,.58) !important; background-origin: border-box !important; background-clip: border-box !important; border: 1px solid transparent !important; border-image: repeating-linear-gradient(135deg,#f7f6f1 0 4px,#d3283c 4px 8px) 1 !important; box-shadow: none !important; }
   html.xmas nav, html.xmas dialog.detail .project, html.xmas dialog.resume-win .editor { background: linear-gradient(#ff5656,#ff5656) left 0 top 0/5px 5px no-repeat, linear-gradient(#56f082,#56f082) right 0 bottom 0/5px 5px no-repeat, rgba(8,18,30,.96) !important; background-origin: border-box !important; background-clip: border-box !important; border: 1px solid transparent !important; border-image: repeating-linear-gradient(135deg,#f7f6f1 0 4px,#d3283c 4px 8px) 1 !important; box-shadow: none !important; }
   html.xmas main .project.summary.featured { border-image: repeating-linear-gradient(135deg,#f7f6f1 0 4px,#d3283c 4px 8px) 1 !important; }
   html.xmas main #projects .project-grid .project.summary:hover, html.xmas main #skills .skills > div:hover, html.xmas #contact .icon-link:hover { box-shadow: none !important; }
@@ -845,6 +845,27 @@
   @media (prefers-reduced-motion: reduce) {
     .pg-up svg { animation: none; }
   }
+
+  /* about me: what a few projects taught me */
+  .about-card { display: grid; align-content: center; gap: 1rem; }
+  .about-card p { margin: 0; }
+  .about-card .kicker { font: 500 .72rem/1.2 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: #efc65c; }
+  .about-card .intro { font-size: 1.12rem; line-height: 1.5; }
+  .traits { list-style: none; margin: .3rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(190,214,232,.14); border: 1px solid rgba(190,214,232,.14); }
+  .traits li { display: grid; gap: .3rem; align-content: start; padding: 1rem 1.1rem; background: rgba(8,18,30,.85); transition: background .2s; }
+  .traits li:hover { background: rgba(16,30,46,.95); }
+  .traits b { font: 500 .78rem/1.2 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: #efc65c; }
+  .traits span { color: rgba(226,238,250,.82); line-height: 1.5; }
+  html.xmas .traits b { color: #56f082; }
+  @media (max-width: 600px) { .traits { grid-template-columns: 1fr; } }
+  .about-card .status { display: flex; align-items: center; gap: .6rem; padding-top: .9rem; border-top: 1px solid rgba(190,214,232,.2); font: 500 .8rem/1.2 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .06em; color: #efc65c; }
+  .about-card .status i { width: 6px; height: 6px; background: #efc65c; box-shadow: 0 0 10px rgba(239,198,92,.7); }
+  html.xmas .about-card .kicker, html.xmas .about-card .status { color: #56f082; }
+  html.xmas .about-card .status i { background: #56f082; box-shadow: 0 0 10px rgba(86,240,130,.7); }
+  .about-grid { align-items: start !important; }
+  .hero .hi { margin: 0 0 .35rem; font: 500 .8rem/1.2 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .16em; text-transform: uppercase; color: #efc65c; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+  html.xmas .hero .hi { color: #56f082; }
+  @media (min-width: 900px) { #skills .skills { grid-template-columns: repeat(6, 1fr); } #skills .skills > div { grid-column: span 2; } #skills .skills > div:nth-child(n+4) { grid-column: span 3; } }
 </style>
 </head>
 <body id="top">
@@ -866,6 +887,7 @@
 
 <header class="hero">
     <div class="wrap">
+    <p class="hi">Hi, I&rsquo;m</p>
     <h1 aria-label="Zain Khan"><span>Zain</span> <span class="o">Khan</span></h1>
     <div class="lead-row">
       <p class="lead">Information Science &amp; Computer Science Student at CU Boulder.</p>
@@ -888,7 +910,17 @@
           <div class="bar"><i></i><i></i><i></i><span>zain.jpg</span></div>
           <img src="profile.jpg" width="695" height="695" alt="Zain Khan standing next to a red car in front of pine trees and mountains" draggable="false">
         </div>
-        <p>I am an Information Science and Computer Science student at CU Boulder. I am extremely passionate about working with data and creating ways to understand it. Outside of school and work I’m a photographer. It’s a big reason I love exploring new places and meeting new people, and it’s the main way I do both. Currently open to data and analytics roles.</p>
+        <div class="about-card">
+          <p class="kicker">Hi, I&rsquo;m Zain</p>
+          <p class="intro">An Information Science student at CU Boulder with a CS minor, who would rather understand how something works than just use it.</p>
+          <ul class="traits">
+            <li><b>Curious by default</b><span>A dataset, a computer, a new city: I want to see what&rsquo;s underneath.</span></li>
+            <li><b>Hands-on</b><span>I learn fastest by opening it up, breaking it and fixing it.</span></li>
+            <li><b>A people person</b><span>I like meeting new people and hearing how they see things.</span></li>
+            <li><b>Always exploring</b><span>New places, new tools, new ways to look at a problem.</span></li>
+          </ul>
+          <p class="status"><i></i>Open to data &amp; analytics roles</p>
+        </div>
       </div>
     </div>
   </section>
@@ -959,6 +991,7 @@
         <div><h3>Programming</h3><p>Python, Java, C++</p></div>
         <div><h3>Data &amp; Analysis</h3><p>SQL, pandas, scikit-learn, regression modeling, relational schema design, Excel, Tableau</p></div>
         <div><h3>Systems &amp; IT</h3><p>Windows, macOS, Linux, hardware troubleshooting, virtualized environments</p></div>
+        <div><h3>Communication</h3><p>Customer support, sales, troubleshooting, teamwork</p></div>
         <div><h3>Security</h3><p>System hardening, ethical hacking basics, Linux terminal</p></div>
       </div>
     </div>
