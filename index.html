@@ -1027,14 +1027,36 @@
   .traits span { font-size: .85rem !important; line-height: 1.4 !important; }
   .about-card .status { padding-top: .6rem !important; font-size: .75rem !important; }
   @media (max-width: 680px) { .about-grid { grid-template-columns: 1fr !important; } .traits { grid-template-columns: 1fr !important; } .about-grid .profile-win { max-width: 220px !important; height: auto !important; } .about-grid .profile-win img { height: auto !important; aspect-ratio: 1 / 1 !important; } }
+  /* hero fills the first screen so About and everything below start off-screen */
+  header.hero { min-height: 100vh !important; min-height: 100svh !important; box-sizing: border-box !important; display: flex !important; flex-direction: column !important; justify-content: center !important; }
+  header.hero > .wrap { width: 100%; }
+  /* faint scroll cue at the bottom of the hero; removed for good once the user scrolls */
+  .scroll-cue { position: fixed; left: 50%; bottom: 1.4rem; width: 26px; height: 26px; margin-left: -13px; opacity: .3; pointer-events: none; transition: opacity .4s ease; animation: cueBob 2.4s ease-in-out infinite; z-index: 2; }
+  .scroll-cue svg { width: 100%; height: 100%; display: block; }
+  .scroll-cue.gone { opacity: 0 !important; }
+  @keyframes cueBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+  @media (prefers-reduced-motion: reduce) { .scroll-cue { animation: none; } }
+  header.hero { position: relative !important; }
+  /* reserve the typed query's final width so it doesn't shift while typing */
+  .sqlstars #typed { width: calc(41ch + 2.6rem) !important; max-width: 100%; box-sizing: content-box; }
+  /* nav: no bar; four faint links sit on the hero, above "Hi, I'm" */
+  header.hero nav { position: static !important; width: auto !important; max-width: none !important; margin: 0 0 1.6rem !important; padding: 0 !important; background: none !important; background-image: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; animation: none !important; }
+  header.hero nav .wrap { padding: 0 !important; justify-content: center !important; max-width: none !important; }
+  header.hero nav .nav-right, header.hero nav ul { justify-content: center; }
+  header.hero nav ul { gap: 1.4rem !important; }
+  header.hero nav ul a { color: #e9e4d6 !important; opacity: .42; font-size: .8rem !important; padding: .2rem .1rem !important; transition: opacity .25s, color .25s; }
+  header.hero nav ul a:hover, header.hero nav ul a:focus-visible { opacity: 1; color: #efc65c !important; }
 </style>
 </head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="khOutline" x="-2%" y="-5%" width="104%" height="110%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="1.9" result="inner"/><feComposite in="SourceGraphic" in2="inner" operator="out"/></filter><filter id="khOutlineSm" x="-2%" y="-5%" width="104%" height="110%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="erode" radius="0.7" result="inner"/><feComposite in="SourceGraphic" in2="inner" operator="out"/></filter></svg>
 
-<nav>
+
+
+<header class="hero">
+    <div class="wrap">
+    <nav>
   <div class="wrap">
-    <a class="brand" href="#top"><strong>Zain Khan</strong></a>
     <div class="nav-right">
       <ul>
         <li><a href="#about">About</a></li>
@@ -1045,9 +1067,6 @@
     </div>
   </div>
 </nav>
-
-<header class="hero">
-    <div class="wrap">
     <p class="hi">Hi, I&rsquo;m</p>
     <h1 aria-label="Zain Khan"><span>Zain</span> <span class="o">Khan</span></h1>
     <div class="lead-row">
@@ -1147,11 +1166,10 @@
     <div class="wrap">
       <h2 class="reveal">Skills</h2>
       <div class="skills reveal">
-        <div><h3>Programming</h3><p>Python, Java, C++</p></div>
-        <div><h3>Data &amp; Analysis</h3><p>SQL, pandas, scikit-learn, regression modeling, relational schema design, Excel, Tableau</p></div>
-        <div><h3>Systems &amp; IT</h3><p>Windows, macOS, Linux, hardware troubleshooting, virtualized environments</p></div>
-        <div><h3>Communication</h3><p>Customer support, sales, troubleshooting, teamwork</p></div>
-        <div><h3>Security</h3><p>System hardening, ethical hacking basics, Linux terminal</p></div>
+        <div><h3>Professional</h3><p>Customer service, sales, troubleshooting, communication, teamwork, data entry, inventory tracking</p></div>
+        <div><h3>Data &amp; Machine Learning</h3><p>Python, SQL, pandas, scikit-learn, machine learning, Excel, Tableau</p></div>
+        <div><h3>Systems &amp; Networking</h3><p>Windows, macOS, Linux, hardware, networking, virtualization</p></div>
+        <div><h3>Security</h3><p>System hardening, ethical hacking, Linux terminal, virtualized environments</p></div>
       </div>
     </div>
   </section>
@@ -1902,6 +1920,26 @@
   }
   fit(); window.addEventListener('resize', fit);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
+<script>
+/* faint "V" scroll cue: shown on load, hidden permanently at the first scroll */
+(function () {
+  var hero = document.querySelector('header.hero');
+  if (!hero) return;
+  var cue = document.createElement('div');
+  cue.className = 'scroll-cue'; cue.setAttribute('aria-hidden', 'true');
+  cue.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#e9e4d6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,8 12,17 20,8"/></svg>';
+  document.body.appendChild(cue);
+  var done = false;
+  function hide() {
+    if (done) return;
+    if ((window.scrollY || document.documentElement.scrollTop) < 8 && arguments[0] && arguments[0].type === 'scroll') return;
+    done = true; cue.classList.add('gone');
+    ['scroll', 'wheel', 'touchmove', 'keydown'].forEach(function (t) { window.removeEventListener(t, hide); });
+    setTimeout(function () { cue.remove(); }, 500);
+  }
+  ['scroll', 'wheel', 'touchmove', 'keydown'].forEach(function (t) { window.addEventListener(t, hide, { passive: true }); });
 })();
 </script>
 </body>
