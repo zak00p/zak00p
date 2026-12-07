@@ -127,6 +127,24 @@
   /* Light deterrents against saving photos: no drag, no long-press menu, images ignore the pointer */
   img.photo, .lb-stage img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; pointer-events: none; }
   .frame, .lb-stage { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+
+  /* Galleries: cover cards on the landing view, then a gallery opens on its own */
+  .galleries { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 22rem)); justify-content: center; gap: 1.6rem; padding-bottom: clamp(2rem, 5vw, 3.5rem); }
+  .galleries[hidden], .gview[hidden] { display: none; }
+  .gcard { appearance: none; background: none; border: 0; padding: 0; margin: 0; text-align: left; cursor: pointer; color: inherit; font: inherit; animation: hang .6s ease both; }
+  .gcard .cover { display: block; aspect-ratio: 4 / 5; overflow: hidden; box-shadow: 0 2px 4px rgba(var(--sh),.10), 0 14px 30px -12px rgba(var(--sh),.28); transition: box-shadow .5s ease, transform .5s ease; position: relative; }
+  .gcard .cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s ease; pointer-events: none; -webkit-user-drag: none; }
+  .gcard:hover .cover, .gcard:focus-visible .cover { transform: translateY(-3px); box-shadow: 0 1px 1px rgba(var(--sh),.12), 0 16px 30px -8px rgba(var(--sh),.26), 0 40px 64px -24px rgba(var(--sh),.28); }
+  .gcard:hover .cover img { transform: scale(1.03); }
+  .gcard:focus-visible { outline: 1px solid var(--ink); outline-offset: 6px; }
+  .gcard .gname { display: block; margin-top: .9rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.2rem, 2.6vw, 1.45rem); color: var(--ink); }
+  .gcard .gn { display: block; margin-top: .15rem; font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+  .gview { text-align: center; }
+  .gback { appearance: none; background: none; border: 0; cursor: pointer; font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--muted); padding: .4rem .2rem; margin-bottom: .8rem; transition: color .2s; }
+  .gback:hover, .gback:focus-visible { color: var(--ink); outline: none; }
+  .gtitle { margin: 0; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: clamp(1.6rem, 4vw, 2.3rem); color: var(--ink); }
+  .gcount { margin: .3rem 0 clamp(1.5rem, 3.5vw, 2.4rem); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+  .gview .gallery { text-align: left; }
 </style>
 </head>
 <body>
@@ -155,14 +173,13 @@
     <div class="bar" aria-hidden="true"></div>
       </header>
 
-  <div class="tabs" role="tablist" aria-label="Photography categories">
-    <button class="tab" role="tab" id="tab-people" aria-controls="panel-people" aria-selected="false" tabindex="0" data-tab="people">People</button>
-    <button class="tab" role="tab" id="tab-environments" aria-controls="panel-environments" aria-selected="false" tabindex="-1" data-tab="environments">Environments</button>
-    <button class="tab" role="tab" id="tab-cars" aria-controls="panel-cars" aria-selected="false" tabindex="-1" data-tab="cars">Cars</button>
-    <button class="tab" role="tab" id="tab-animals" aria-controls="panel-animals" aria-selected="false" tabindex="-1" data-tab="animals">Animals</button>
+  <section class="galleries" id="galleries" aria-label="Galleries"></section>
+  <div class="gview" id="gview" hidden>
+    <button class="gback" id="gback" type="button">&larr; All galleries</button>
+    <h2 class="gtitle" id="gtitle"></h2>
+    <p class="gcount" id="gcount"></p>
+    <div id="gpanels"></div>
   </div>
-
-  <main class="gallery" id="panel-all" aria-label="All photographs"></main>
 
   <main class="gallery" id="panel-people" role="tabpanel" aria-labelledby="tab-people" tabindex="0" hidden>
     <figure class="exhibit" style="--ar:1600/2400;--arn:0.6667">
@@ -352,42 +369,49 @@
 </script>
 <script>
   (function () {
-    var names = ['people', 'environments', 'cars', 'animals'];
-    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-    var all = document.getElementById('panel-all');
-    var current = null;
-    // Build the combined gallery: the photos from every category, mixed together
-    (function () {
-      var lists = names.map(function (n) { return Array.prototype.slice.call(document.querySelectorAll('#panel-' + n + ' .exhibit')); });
-      var longest = Math.max.apply(null, lists.map(function (l) { return l.length; }));
-      for (var i = 0; i < longest; i++) lists.forEach(function (l) { if (l[i]) all.appendChild(l[i].cloneNode(true)); });
-    })();
-    function show(name, focus) {
-      current = name;
-      all.hidden = !!name;
-      tabs.forEach(function (t) {
-        var key = t.getAttribute('data-tab'), on = key === name;
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        document.getElementById('panel-' + key).hidden = !on;
-        if (on && focus) t.focus();
-      });
-      try { history.replaceState(null, '', name ? '#' + name : location.pathname + location.search); } catch (e) {}
-    }
-    tabs.forEach(function (t, i) {
-      t.tabIndex = 0;
-      t.addEventListener('click', function () {
-        var key = t.getAttribute('data-tab');
-        show(current === key ? null : key);
-      });
-      t.addEventListener('keydown', function (e) {
-        var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
-        if (n === null) return;
-        e.preventDefault();
-        show(tabs[(n + tabs.length) % tabs.length].getAttribute('data-tab'), true);
+    // Photos are organized into galleries. Any photo not listed here lands in "More photos".
+    var galleries = [
+      { id: 'australia-new-zealand', title: 'Australia & New Zealand', files: ['environments-opera', 'animals-dolphin', 'environments-rainbow', 'environments-lighthouse', 'environments-fog', 'environments-lotr', 'people-lotrr', 'people-art', 'animals-cat', 'animals-puppy'] },
+      { id: 'more-photos', title: 'More photos', files: null, cover: 'environments-hammock' }
+    ];
+    var oldPanels = Array.prototype.slice.call(document.querySelectorAll('main.gallery'));
+    var byFile = {}, order = [];
+    oldPanels.forEach(function (p) {
+      Array.prototype.slice.call(p.querySelectorAll('.exhibit')).forEach(function (ex) {
+        var m = ex.querySelector('img').getAttribute('src').match(/([^\/]+)\.jpg$/);
+        byFile[m[1]] = ex; order.push(m[1]);
       });
     });
-    var h = location.hash.slice(1);
-    if (names.indexOf(h) > -1) show(h); else show(null);
+    var used = {};
+    galleries.forEach(function (g) { if (g.files) g.files.forEach(function (f) { used[f] = 1; }); });
+    galleries.forEach(function (g) { if (!g.files) g.files = order.filter(function (f) { return !used[f]; }); });
+    var list = document.getElementById('galleries'), view = document.getElementById('gview'), panels = document.getElementById('gpanels');
+    var gtitle = document.getElementById('gtitle'), gcount = document.getElementById('gcount');
+    galleries.forEach(function (g) {
+      var panel = document.createElement('main');
+      panel.className = 'gallery'; panel.id = 'gal-' + g.id; panel.hidden = true; panel.setAttribute('aria-label', g.title);
+      g.files.forEach(function (f) { if (byFile[f]) panel.appendChild(byFile[f]); });
+      panels.appendChild(panel);
+      var card = document.createElement('button');
+      card.type = 'button'; card.className = 'gcard';
+      var cover = byFile[g.cover || g.files[0]].querySelector('img');
+      card.innerHTML = '<span class="cover"><img src="' + cover.getAttribute('src') + '" alt="" loading="lazy"></span><span class="gname"></span><span class="gn"></span>';
+      card.querySelector('.gname').textContent = g.title;
+      card.querySelector('.gn').textContent = g.files.length + ' photos';
+      card.addEventListener('click', function () { show(g.id); window.scrollTo(0, 0); });
+      list.appendChild(card);
+      g.panel = panel; g.n = g.files.length;
+    });
+    oldPanels.forEach(function (p) { p.remove(); });
+    function show(id) {
+      var cur = galleries.filter(function (g) { return g.id === id; })[0];
+      list.hidden = !!cur; view.hidden = !cur;
+      galleries.forEach(function (g) { g.panel.hidden = g !== cur; });
+      if (cur) { gtitle.textContent = cur.title; gcount.textContent = cur.n + ' photos'; }
+      try { history.replaceState(null, '', cur ? '#' + cur.id : location.pathname + location.search); } catch (e) {}
+    }
+    document.getElementById('gback').addEventListener('click', function () { show(null); window.scrollTo(0, 0); });
+    show(location.hash.slice(1));
   })();
 </script>
 
