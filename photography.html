@@ -145,6 +145,9 @@
   .gtitle { margin: 0; font-family: var(--serif); font-weight: 400; font-style: italic; font-size: clamp(1.6rem, 4vw, 2.3rem); color: var(--ink); }
   .gcount { margin: .3rem 0 clamp(1.5rem, 3.5vw, 2.4rem); font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
   .gview .gallery { text-align: left; }
+  /* Subtle gold border on the photos that won a photography contest */
+  .exhibit:has(img[src*="environments-opera"]) .frame,
+  .exhibit:has(img[src*="environments-fog"]) .frame { outline: 1px solid rgba(201,162,75,.8); outline-offset: 4px; }
 </style>
 </head>
 <body>
