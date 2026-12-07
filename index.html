@@ -874,6 +874,11 @@
   dialog.detail .pg4 a { color: #efc65c; text-decoration: underline; text-underline-offset: 3px; }
   html.xmas dialog.detail .pg4 h5, html.xmas dialog.detail .pg4 a { color: #56f082; }
   @media (max-width: 640px) { dialog.detail .pg4 { grid-template-columns: 1fr; } }
+  /* resume download button: same hairline + corner-node style as the other buttons */
+  dialog.resume-win .bar .rw-dl { margin-left: auto; display: inline-flex; align-items: center; gap: .45rem; color: #efc65c !important; font: 500 .8rem "IBM Plex Mono", ui-monospace, monospace !important; letter-spacing: .04em; padding: .3rem .75rem !important; border-radius: 3px !important; border: 1px solid rgba(239,198,92,.45) !important; background: linear-gradient(#efc65c,#efc65c) left 0 top 0/4px 4px no-repeat, linear-gradient(#efc65c,#efc65c) right 0 bottom 0/4px 4px no-repeat, rgba(8,19,31,.58) !important; background-origin: border-box !important; transition: color .2s, border-color .2s; filter: none !important; }
+  dialog.resume-win .bar .rw-dl:hover, dialog.resume-win .bar .rw-dl:focus-visible { color: #f6e3a8 !important; border-color: rgba(239,198,92,.9) !important; outline: 0; }
+  html.xmas dialog.resume-win .bar .rw-dl { color: #f7f6f1 !important; border: 1px solid transparent !important; border-image: repeating-linear-gradient(135deg,#f7f6f1 0 4px,#d3283c 4px 8px) 1 !important; background: linear-gradient(#ff5656,#ff5656) left 0 top 0/4px 4px no-repeat, linear-gradient(#56f082,#56f082) right 0 bottom 0/4px 4px no-repeat, rgba(8,19,31,.58) !important; background-origin: border-box !important; }
+  dialog.resume-win .bar .rw-dl span { color: inherit !important; font: inherit !important; opacity: 1 !important; }
 </style>
 </head>
 <body id="top">
