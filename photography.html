@@ -148,6 +148,13 @@
   /* Subtle gold border on the photos that won a photography contest */
   .exhibit:has(img[src*="environments-opera"]) .frame,
   .exhibit:has(img[src*="environments-fog"]) .frame { outline: 1px solid rgba(201,162,75,.8); outline-offset: 4px; }
+  /* Reactive shine on the contest-winning photos: a soft glint follows the cursor */
+  .frame.award { --mx: 50%; --my: 50%; --shine: 0; }
+  .frame.award::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: var(--shine); transition: opacity .35s ease;
+    background: radial-gradient(circle 9rem at var(--mx) var(--my), rgba(255,240,190,.5), rgba(255,215,130,.2) 45%, transparent 70%),
+                linear-gradient(115deg, transparent calc(var(--mx) - 14%), rgba(255,255,255,.22) var(--mx), transparent calc(var(--mx) + 14%)); mix-blend-mode: screen; }
+  .exhibit:hover .frame.award { outline-color: rgba(228,188,96,1); box-shadow: 0 0 18px rgba(228,188,96,.28), 0 16px 30px -8px rgba(var(--sh),.26); }
+  @media (hover: none), (prefers-reduced-motion: reduce) { .frame.award::before { display: none; } }
 </style>
 </head>
 <body>
@@ -374,7 +381,7 @@
   (function () {
     // Photos are organized into galleries. Any photo not listed here lands in "More photos".
     var galleries = [
-      { id: 'australia-new-zealand', title: 'Australia & New Zealand 2026', files: ['environments-opera', 'animals-dolphin', 'environments-rainbow', 'environments-lighthouse', 'environments-fog', 'environments-lotr', 'people-lotrr', 'people-art', 'animals-cat', 'animals-puppy', 'environments-pane', 'people-hair', 'environments-bridge'] },
+      { id: 'australia-new-zealand', title: 'Australia & New Zealand 2026', files: ['environments-opera', 'animals-dolphin', 'environments-rainbow', 'environments-lighthouse', 'environments-fog', 'environments-lotr', 'people-lotrr', 'people-art', 'animals-cat', 'animals-puppy', 'environments-pane', 'people-hair', 'environments-bridge', 'people-tank'] },
       { id: 'more-photos', title: 'More photos', files: null, cover: 'environments-hammock' }
     ];
     var oldPanels = Array.prototype.slice.call(document.querySelectorAll('main.gallery'));
@@ -418,6 +425,23 @@
   })();
 </script>
 
+<script>
+  (function () {
+    var key = ['environments-opera', 'environments-fog'];
+    document.querySelectorAll('.exhibit').forEach(function (ex) {
+      var img = ex.querySelector('img'), fr = ex.querySelector('.frame');
+      if (!img || !fr || !key.some(function (k) { return img.getAttribute('src').indexOf(k) > -1; })) return;
+      fr.classList.add('award');
+      fr.addEventListener('pointermove', function (e) {
+        var r = fr.getBoundingClientRect();
+        fr.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+        fr.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+        fr.style.setProperty('--shine', 1);
+      });
+      fr.addEventListener('pointerleave', function () { fr.style.setProperty('--shine', 0); });
+    });
+  })();
+</script>
 <script>
   (function () {
     var lb = document.getElementById('lb'), stage = document.getElementById('lbStage'), cap = document.getElementById('lbCap');
