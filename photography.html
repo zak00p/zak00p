@@ -359,6 +359,42 @@
       <div class="frame" tabindex="0" role="button" aria-label="View larger"><img class="photo" src="photos/animals-puppy.jpg" width="1753" height="2400" alt="White puppy running on a sandy dune with a green ball" loading="lazy"></div>
       <figcaption><span class="m">Sony A7C II &middot; Sony 24&ndash;70mm f/2.8 GM II</span></figcaption>
     </figure>
+      <figure class="exhibit" style="--ar:2400/817;--arn:2.9376">
+      <div class="frame" tabindex="0" role="button" aria-label="View larger"><img class="photo" src="photos/DSC06616.jpg" width="2400" height="817" alt="Brooklyn Bridge and Manhattan Bridge at golden hour" loading="lazy"></div>
+      <figcaption></figcaption>
+    </figure>
+    <figure class="exhibit" style="--ar:1994/2400;--arn:0.8308">
+      <div class="frame" tabindex="0" role="button" aria-label="View larger"><img class="photo" src="photos/DSC06634.jpg" width="1994" height="2400" alt="Portrait leaning on a railing in front of the Brooklyn Bridge" loading="lazy"></div>
+      <figcaption></figcaption>
+    </figure>
+    <figure class="exhibit" style="--ar:2400/1597;--arn:1.5028">
+      <div class="frame" tabindex="0" role="button" aria-label="View larger"><img class="photo" src="photos/DSC06649.jpg" width="2400" height="1597" alt="Profile portrait in front of the Brooklyn Bridge" loading="lazy"></div>
+      <figcaption></figcaption>
+    </figure>
+    <figure class="exhibit" style="--ar:2400/1700;--arn:1.4118">
+      <div class="frame" tabindex="0" role="button" aria-label="View larger"><img class="photo" src="photos/DSC06833.jpg" width="2400" height="1700" alt="Seagull in flight seen from below against a blue sky" loading="lazy"></div>
+      <figcaption></figcaption>
+    </figure>
+    <figure class="exhibit" style="--ar:1600/2400;--arn:0.6667">
+      <div class="frame" tabindex="0" role="button" aria-label="View larger"><img class="photo" src="photos/DSC06926.jpg" width="1600" height="2400" alt="Portrait through street steam in New York" loading="lazy"></div>
+      <figcaption></figcaption>
+    </figure>
+    <figure class="exhibit" style="--ar:2400/1439;--arn:1.6678">
+      <div class="frame" tabindex="0" role="button" aria-label="View larger"><img class="photo" src="photos/DSC07170.jpg" width="2400" height="1439" alt="Skateboarder at night in Washington Square Park" loading="lazy"></div>
+      <figcaption></figcaption>
+    </figure>
+    <figure class="exhibit" style="--ar:2400/940;--arn:2.5532">
+      <div class="frame" tabindex="0" role="button" aria-label="View larger"><img class="photo" src="photos/DSC07319.jpg" width="2400" height="940" alt="Man in a green coat crossing a crosswalk, seen from above" loading="lazy"></div>
+      <figcaption></figcaption>
+    </figure>
+    <figure class="exhibit" style="--ar:1648/2400;--arn:0.6867">
+      <div class="frame" tabindex="0" role="button" aria-label="View larger"><img class="photo" src="photos/DSCF0768.jpg" width="1648" height="2400" alt="Subway drummer in black and white" loading="lazy"></div>
+      <figcaption></figcaption>
+    </figure>
+    <figure class="exhibit" style="--ar:2400/1960;--arn:1.2245">
+      <div class="frame" tabindex="0" role="button" aria-label="View larger"><img class="photo" src="photos/DSCF0815.jpg" width="2400" height="1960" alt="Raccoon peeking out of a tree hollow in Central Park" loading="lazy"></div>
+      <figcaption></figcaption>
+    </figure>
   </main>
 
   <section class="about" aria-labelledby="about-h">
@@ -407,6 +443,7 @@
   (function () {
     // Photos are organized into galleries. Any photo not listed here lands in "More photos".
     var galleries = [
+      { id: 'new-york', title: 'New York 2026', files: ['DSC06616', 'DSC06634', 'DSC06649', 'DSC06833', 'DSC06926', 'DSC07170', 'DSC07319', 'DSCF0768', 'DSCF0815'] },
       { id: 'australia-new-zealand', title: 'Australia & New Zealand 2026', files: ['environments-opera', 'animals-dolphin', 'environments-rainbow', 'environments-lighthouse', 'environments-fog', 'environments-lotr', 'people-lotrr', 'people-art', 'animals-cat', 'animals-puppy', 'environments-pane', 'people-hair', 'environments-bridge', 'people-tank'] },
       { id: 'alaska-canada', title: 'Alaska & Canada 2024', files: ['animals-birb'] },
       { id: 'northern-colorado', title: 'Northern Colorado', files: ['environments-flatirons', 'environments-falls', 'environments-hammock', 'animals-deer', 'animals-bee', 'environments-flower', 'environments-summit', 'environments-field'], cover: 'environments-hammock' },
@@ -445,7 +482,7 @@
     // Mosaic: tidy rows where pairs of wide photos stack on top of each other beside taller photos
     function collage(panel) {
       var items = Array.prototype.slice.call(panel.querySelectorAll('.exhibit'));
-      var info = items.map(function (ex) { return { ex: ex, ar: parseFloat((ex.getAttribute('style').match(/--arn:\s*([\d.]+)/) || [0, 1])[1]), used: false, keep: /environments-(opera|fog)|people-lotrr/.test(ex.querySelector('img').getAttribute('src')), solo: /environments-opera|people-lotrr/.test(ex.querySelector('img').getAttribute('src')), big: /environments-fog/.test(ex.querySelector('img').getAttribute('src')) }; });
+      var info = items.map(function (ex) { return { ex: ex, ar: parseFloat((ex.getAttribute('style').match(/--arn:\s*([\d.]+)/) || [0, 1])[1]), used: false, keep: /environments-(opera|fog)|people-lotrr|DSC06616|DSC07319/.test(ex.querySelector('img').getAttribute('src')), solo: /environments-opera|people-lotrr|DSC06616|DSC07319/.test(ex.querySelector('img').getAttribute('src')), big: /environments-fog/.test(ex.querySelector('img').getAttribute('src')) }; });
       var units = [];
       info.forEach(function (it, i) {
         if (it.used) return;
